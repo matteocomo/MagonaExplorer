@@ -1,128 +1,108 @@
 # Magona Explorer
 
-Guida indipendente e non ufficiale alla **Macchia della Magona** (Bibbona, LI): mappa interattiva dei sentieri MTB, schede dei percorsi, meteo e stato del terreno, servizi e regolamento.
+**La guida pratica alla Macchia della Magona, da consultare prima e durante l’uscita in mountain bike.**
 
-> Progetto statico, senza backend né build. Le informazioni sono indicative: verifica sempre fonti ufficiali, segnaletica e condizioni reali prima di partire.
+🌐 **Sito online:** https://matteocomo.github.io/MagonaExplorer/
+📦 **Repository:** https://github.com/matteocomo/MagonaExplorer
 
-**Demo:** `https://<utente>.github.io/<repo>/` — sostituire con l’URL reale dopo la pubblicazione.
+Magona Explorer è uno strumento gratuito, senza account e senza app da installare: apri il sito dal browser, anche da smartphone, e trovi in un unico posto mappa dei sentieri, schede dei percorsi, meteo, stato del terreno, punti utili e regole di sicurezza.
 
-## Funzionalità
+> Progetto indipendente e non ufficiale. Le informazioni sono indicative: prima di partire verifica sempre segnaletica, divieti, ordinanze e condizioni reali sul posto.
 
-- **Mappa interattiva** con MapLibre GL JS: stili Liberty, Positron e Satellite (Esri World Imagery + strade/etichette), rilievo 3D opzionale limitato all’area della Magona, filtri per sentieri/acqua/parcheggi/interesse.
-- **Ricerca** locale di sentieri e punti d’interesse, più ricerca di luoghi tramite Photon (OpenStreetMap).
-- **Sentieri**: elenco con card e tracciati SVG, pagine dedicate generate, profilo altimetrico quando disponibile, download GPX.
-- **Meteo**: widget in home e pagina completa con indice del terreno; cache locale condivisa e limite delle richieste a Open-Meteo.
-- **Punti d’interesse** con marker vettoriali, legenda e popup singolo.
-- **Accessibilità e UX**: skip link, menu accessibile, focus visibile, rispetto di `prefers-reduced-motion`, layout responsive.
-- **Sito statico**: nessun database, nessuna build, deploy diretto su GitHub Pages o altro hosting statico.
+## A cosa serve
 
-## Stack
+- **Organizzare un’uscita** nella Macchia della Magona, scegliendo i percorsi in base a difficoltà, lunghezza e dislivello.
+- **Orientarti** con la mappa interattiva, i tracciati e i punti d’interesse.
+- **Capire il terreno** con il meteo recente e l’indice orientativo di umidità/fango.
+- **Trovare servizi e punti utili** vicino ai sentieri.
+- **Consultare le indicazioni di sicurezza** e i rimandi alle fonti ufficiali.
 
-- HTML, CSS e JavaScript vanilla; `js/map-engine.js` è un modulo ES.
-- [MapLibre GL JS](https://maplibre.org/) 6.17.0 via CDN (unpkg).
-- Cartografia: [OpenFreeMap](https://openfreemap.org/) / OpenMapTiles / OpenStreetMap (ODbL), Esri ArcGIS World Imagery per il satellite.
-- Meteo: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
-- Ricerca luoghi: [Photon di komoot](https://github.com/komoot/photon) (server demo).
-- Rilievo 3D: [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) (Mapzen/Tilezen).
-- Tool dati: Python 3, solo libreria standard.
+## Come usare il sito
 
-## Struttura del progetto
+### Home
+La home offre un riepilogo del meteo in Magona e i collegamenti principali:
+- **Esplora il territorio** apre la mappa interattiva;
+- **Mappa interattiva**, **Catalogo sentieri**, **Servizi e punti utili**, **Regolamento e sicurezza** portano alle sezioni dedicate;
+- il pulsante **Meteo completo e stato del terreno** apre la pagina meteo dettagliata.
 
-```text
-.
-├── index.html            # home + widget meteo
-├── mappa.html            # mappa interattiva
-├── sentieri.html         # elenco sentieri
-├── meteo.html            # meteo e stato del terreno
-├── servizi.html          # servizi e punti utili
-├── regolamento.html      # regolamento e sicurezza
-├── privacy.html          # note legali, privacy, crediti
-├── 404.html
-├── css/                  # fogli di stile
-├── js/                   # script del sito
-├── data/
-│   ├── trails/           # indice, GeoJSON e JSON generati
-│   ├── altimetrie/       # tabelle di quota per punto
-│   ├── poi.geojson       # punti d’interesse
-│   └── README.md         # documentazione del flusso dati
-├── sentieri/             # pagine generate + GPX pubblicati
-└── tools/                # script Python di import/generazione
-```
+### Mappa
+- **Cerca** un sentiero, un punto d’interesse, un comune o un luogo con il campo di ricerca.
+- **Scegli la mappa di base** da *Aspetto e informazioni*: Liberty (standard), Positron (più chiara) o Satellite (immagini aeree con strade ed etichette).
+- **Attiva il rilievo 3D** per vedere il terreno in rilievo; è disponibile solo nell’area della Magona e dintorni.
+- **Mostra o nascondi i livelli**: sentieri, punti acqua, parcheggi, punti d’interesse.
+- **Clicca o tocca un sentiero** per evidenziarlo e aprire la scheda; clicca un marcatore per il popup del punto. Cliccare di nuovo lo stesso marcatore chiude il popup.
+- Usa il pulsante della **posizione** per centrare la mappa sulla tua posizione (la posizione non viene salvata).
+- **Espandi la mappa** a schermo intero per più spazio; “Ritorna alla vista iniziale” ripristina l’inquadratura.
+- Fuori dallo schermo intero lo zoom con rotellina richiede `Ctrl`/`⌘` (o due dita su touch); in schermo intero è libero.
 
-## Avvio locale
+### Sentieri
+- Il **Catalogo sentieri** mostra le schede con difficoltà, lunghezza calcolata, tipologia e descrizione.
+- Ogni percorso ha una **pagina dedicata** con dati tecnici, tracciato, profilo altimetrico (dove disponibile) e link per scaricare il **GPX**.
+- Le tracce servono a farsi un’idea del percorso: non certificano condizioni, accessi o percorribilità attuali.
 
-Dalla cartella principale:
+### Meteo e stato del terreno
+- La pagina **Meteo** mostra condizioni attuali, previsioni orarie e giornaliere.
+- L’**indice del terreno** stima quanto il fondo possa essere umido o fangoso in base alla pioggia recente e ad altri dati: è un’indicazione, non una misura del fango reale.
+- I dati arrivano da Open-Meteo e possono essere riutilizzati dalla cache per evitare richieste ripetute. Il pulsante “Aggiorna” può essere limitato per qualche istante se hai appena aggiornato.
 
-```bash
-python3 -m http.server 8000
-```
+### Servizi, regolamento e sicurezza
+- I **punti utili** (acqua, parcheggi, punti d’interesse) sono mostrati sulla mappa e nella sezione Servizi.
+- La categoria “acqua” è riservata a fontanelle potabili verificate: le fontane non potabili sono indicate come punti d’interesse. Porta sempre acqua con te.
+- **Regolamento e sicurezza** raccoglie indicazioni pratiche e rimandi a Comune, Regione e ente gestore.
+- **Note legali e privacy** spiega quali servizi esterni vengono contattati e come vengono trattati i dati.
 
-Apri `http://localhost:8000/`. Non aprire i file con `file://`: i browser bloccano il caricamento di JSON/GeoJSON locali. Serve una connessione a Internet per tile cartografici, meteo e ricerca luoghi.
+### Smartphone e tablet
+Il sito è responsive. Per un uso più comodo: espandi la mappa, usa due dita per spostarti e ingrandire, e tieni il telefono in verticale per leggere le schede.
 
-## Pubblicazione su GitHub Pages
+## Prima di partire
 
-1. Verifica e committa tutti i file necessari, inclusi i dati e le pagine generate in `data/trails/` e `sentieri/`.
-2. Crea il repository e fai push del branch `main`.
-3. Su GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, cartella `/ (root)`.
-4. Attendi la pubblicazione e apri l’URL indicato. Non serve alcuna build.
-5. Dopo gli aggiornamenti, usa un hard refresh (Ctrl+Shift+R) se il browser mostra file in cache.
+- Controlla **meteo e stato del terreno**, ma non fidarti solo della stima: guarda il cielo e chiedi informazioni sul posto.
+- Verifica **divieti, chiusure, periodi di caccia, rischio incendi e ordinanze** presso Comune, Regione e ente gestore.
+- Scarica il **GPX** e tieni una traccia alternativa; il sito richiede connessione a Internet per mappa, meteo e ricerca.
+- Porta **acqua**, kit di riparazione, telefono carico e protezioni. Valuta le tue capacità e l’attrezzatura.
+- Rispetta pedoni, cavalli, fauna e segnaletica; resta sui sentieri e non lasciare rifiuti.
+- In caso di emergenza chiama il **112**.
 
-Il sito usa percorsi relativi, quindi funziona anche in una sottocartella di GitHub Pages. Se in futuro aggiungi file o cartelle con nomi che iniziano con `_`, aggiungi un file vuoto `.nojekyll`.
+## Affidabilità dei dati
 
-## Dati, GPX e rigenerazione
+- **Sentieri**: le tracce derivano da GPX e dati curati del progetto. Non sono certificate e le condizioni cambiano con stagioni, lavori, pioggia e frequentazione.
+- **Meteo e terreno**: i dati arrivano da Open-Meteo; l’indice del terreno è una stima orientativa, non una rilevazione sul campo.
+- **Punti d’interesse**: derivano in parte da OpenStreetMap e possono essere incompleti o non aggiornati. La presenza di un punto sulla mappa non garantisce accesso o potabilità.
+- **Cartografia**: mappe vettoriali e satellite sono fornite da servizi esterni; l’attribuzione è mostrata sulla mappa e nella pagina Note legali.
+- Il sito **non è uno strumento di navigazione certificato**: non usarlo come unico riferimento per orientarti.
 
-I GPX grezzi vanno in `data/gpx/`, cartella ignorata da git. I file pubblicati sono in `sentieri/<id>.gpx` e le pagine in `sentieri/<id>.html`. Flusso tipico:
+## Segnalazioni
 
-```bash
-python3 tools/genera-dati-sentieri.py     # pulisce i GPX, genera GeoJSON/JSON e indice
-python3 tools/importa-schede-sentieri.py  # importa i dati da data/schede-sentieri.csv
-python3 tools/importa-altimetrie.py       # aggiunge le quote da data/altimetrie/
-python3 tools/genera-pagine-sentieri.py   # rigenera le schede HTML
-```
+Hai trovato un errore, una traccia non percorribile, un’attribuzione mancante o un problema di accessibilità? Apri una segnalazione su GitHub:
 
-Dettagli, colonne CSV e regole sui tracciati sono in [`data/README.md`](data/README.md). Prima di pubblicare una traccia verifica provenienza, diritti d’uso e percorribilità.
+https://github.com/matteocomo/MagonaExplorer/issues
 
-## Meteo: cache e limiti
+Per le questioni di privacy e i contatti ufficiali fai riferimento alla pagina **Note legali e privacy** del sito.
 
-- Cache in `localStorage` con durata 30 minuti, condivisa tra home e pagina Meteo.
-- Massimo una richiesta di rete al minuto per browser.
-- Attesa breve se una pagina viene abbandonata durante il caricamento.
-- Dopo un errore, nessuna nuova richiesta per 5 minuti: se disponibile viene usata la cache.
-- Le costanti sono in `js/weather.js`.
+## Per chi vuole riusare il progetto
 
-## Attribuzioni e servizi esterni
+Il sito è un progetto statico (HTML/CSS/JavaScript) senza backend né build: può essere usato come base o modello per altre guide locali, cambiando dati, testi e stili.
 
-- **Cartografia vettoriale**: OpenFreeMap © OpenMapTiles; dati © OpenStreetMap contributors, licenza ODbL 1.0.
+- Avvio locale: dalla cartella del progetto `python3 -m http.server 8000`, poi apri `http://localhost:8000/`.
+- I dati dei sentieri e le pagine delle schede si rigenerano con gli script in `tools/` (Python 3, sola libreria standard). Il flusso completo è descritto in [`data/README.md`](data/README.md).
+- La mappa usa MapLibre GL JS, OpenFreeMap/OpenStreetMap, Esri per il satellite, Open-Meteo, Photon e i Terrain Tiles AWS.
+- Prima di riutilizzare dati, tracce GPX o immagini, verifica provenienza, diritti e licenze.
+
+## Attribuzioni
+
+- **Cartografia vettoriale**: OpenFreeMap © OpenMapTiles; dati © OpenStreetMap contributors (ODbL 1.0).
 - **Satellite**: immagini e cartografia di riferimento © Esri, Maxar, Earthstar Geographics.
-- **Meteo**: Open-Meteo.com, licenza CC BY 4.0.
-- **Ricerca luoghi**: Photon di komoot su dati OpenStreetMap; il server demo non garantisce disponibilità e può limitare il traffico.
+- **Meteo**: Open-Meteo.com (CC BY 4.0).
+- **Ricerca luoghi**: Photon di komoot su dati OpenStreetMap.
 - **Rilievo 3D**: Terrain Tiles on AWS (Mapzen/Tilezen).
+- **Libreria mappa**: MapLibre GL JS.
 
-Il sito non usa cookie, analytics o profilazione. Usa solo `localStorage` per la cache meteo e lo stato dell’ultima richiesta. Il testo cercato e l’indirizzo IP vengono inviati ai servizi esterni quando usi ricerca, mappa o meteo: le informazioni complete sono in `privacy.html`.
-
-## Prima di pubblicare: checklist
-
-- [ ] Completare i placeholder in `privacy.html`: indirizzo email di contatto e fonte/licenza delle tracce GPX.
-- [ ] Scegliere una licenza per il codice e per i contenuti (vedi sotto).
-- [ ] Committare i file generati necessari al sito statico (`data/trails/`, `sentieri/*.html`, `sentieri/*.gpx`).
-- [ ] Non pubblicare GPX grezzi (`data/gpx/`), cartelle di lavoro personali o file di riferimento esterni.
-- [ ] Verificare i termini d’uso di Esri per un sito pubblico e l’eventuale traffico elevato; per Photon, usare un’istanza propria se il traffico cresce.
-- [ ] Provare il sito con un server locale e controllare link, mappa, meteo e moduli su desktop e mobile.
-- [ ] Far verificare le note legali/privacy se il sito diventa pubblico e raccoglie segnalazioni.
+Il sito non usa cookie, analytics o profilazione. Usa solo `localStorage` per la cache meteo e lo stato dell’ultima richiesta. I dettagli su servizi esterni e privacy sono in `privacy.html`.
 
 ## Licenza
 
-Al momento **non è presente un file LICENSE**: senza una licenza esplicita valgono i diritti d’autore. Prima della pubblicazione si suggerisce di scegliere:
+Il progetto è pubblicato per la consultazione e l’uso dello strumento. **Non è inclusa una licenza esplicita per il riuso del codice e dei contenuti**: se vuoi riutilizzare il progetto, apri una issue per concordare licenza e attribuzione. I dati di terzi restano soggetti alle licenze dei rispettivi fornitori; le tracce GPX sono pubblicate a scopo informativo e i diritti restano dei rispettivi titolari.
 
-- **Codice** (HTML/CSS/JS/tool Python): ad esempio licenza MIT.
-- **Testi e grafiche originali**: ad esempio CC BY-SA 4.0.
-- **Tracce GPX**: diritti da verificare e dichiarare; non pubblicarle senza autorizzazione.
-- **Dati di terzi**: restano soggetti alle licenze dei rispettivi fornitori (ODbL, CC BY 4.0, termini Esri, ecc.).
+## Stato del progetto
 
-## Crediti
-
-Progetto indipendente, non ufficiale e senza fini di lucro, non affiliato a enti, parchi o amministrazioni. Ringraziamenti ai progetti open source e ai fornitori di dati elencati sopra.
-
-## Contributi
-
-Segnalazioni e pull request sono benvenute per errori, accessibilità, dati e miglioramenti del codice. Per nuove tracce o punti d’interesse indica sempre la fonte e verifica di avere il diritto di pubblicarli.
+Progetto indipendente, non ufficiale, gratuito e senza fini di lucro, non affiliato a enti, parchi o amministrazioni. Contenuti e funzionalità possono cambiare; per errori e miglioramenti usa le segnalazioni su GitHub.
