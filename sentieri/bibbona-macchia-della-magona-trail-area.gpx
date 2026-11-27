@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Bibbona - Macchia Della Magona Trail Area</name>
+	</metadata>
+	<trk>
+		<name>Bibbona - Macchia Della Magona Trail Area</name>
+		<trkseg>
+			<trkpt lat="43.26962" lon="10.59914"/>
+			<trkpt lat="43.26971" lon="10.60037"/>
+			<trkpt lat="43.26943" lon="10.60175"/>
+			<trkpt lat="43.26931" lon="10.60262"/>
+			<trkpt lat="43.26915" lon="10.60514"/>
+			<trkpt lat="43.26903" lon="10.60568"/>
+			<trkpt lat="43.26914" lon="10.60684"/>
+			<trkpt lat="43.26846" lon="10.60762"/>
+			<trkpt lat="43.26778" lon="10.60847"/>
+			<trkpt lat="43.26749" lon="10.60979"/>
+			<trkpt lat="43.26705" lon="10.61075"/>
+			<trkpt lat="43.26667" lon="10.61233"/>
+			<trkpt lat="43.26638" lon="10.61554"/>
+			<trkpt lat="43.26673" lon="10.61632"/>
+			<trkpt lat="43.26709" lon="10.61869"/>
+			<trkpt lat="43.26799" lon="10.62237"/>
+			<trkpt lat="43.26812" lon="10.62305"/>
+			<trkpt lat="43.26822" lon="10.62371"/>
+			<trkpt lat="43.26867" lon="10.62482"/>
+		</trkseg>
+	</trk>
+</gpx>

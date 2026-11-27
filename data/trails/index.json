@@ -1,0 +1,144 @@
+{
+  "trails": [
+    {
+      "id": "percorso-1",
+      "geojson": "percorso-1.geojson",
+      "metadata": "percorso-1.json"
+    },
+    {
+      "id": "percorso-1-b",
+      "geojson": "percorso-1-b.geojson",
+      "metadata": "percorso-1-b.json"
+    },
+    {
+      "id": "percorso-2",
+      "geojson": "percorso-2.geojson",
+      "metadata": "percorso-2.json"
+    },
+    {
+      "id": "percorso-2-bis",
+      "geojson": "percorso-2-bis.geojson",
+      "metadata": "percorso-2-bis.json"
+    },
+    {
+      "id": "percorso-3",
+      "geojson": "percorso-3.geojson",
+      "metadata": "percorso-3.json"
+    },
+    {
+      "id": "percorso-3-b",
+      "geojson": "percorso-3-b.geojson",
+      "metadata": "percorso-3-b.json"
+    },
+    {
+      "id": "percorso-4",
+      "geojson": "percorso-4.geojson",
+      "metadata": "percorso-4.json"
+    },
+    {
+      "id": "percorso-5",
+      "geojson": "percorso-5.geojson",
+      "metadata": "percorso-5.json"
+    },
+    {
+      "id": "percorso-6",
+      "geojson": "percorso-6.geojson",
+      "metadata": "percorso-6.json"
+    },
+    {
+      "id": "percorso-7",
+      "geojson": "percorso-7.geojson",
+      "metadata": "percorso-7.json"
+    },
+    {
+      "id": "percorso-7-bis",
+      "geojson": "percorso-7-bis.geojson",
+      "metadata": "percorso-7-bis.json"
+    },
+    {
+      "id": "percorso-8",
+      "geojson": "percorso-8.geojson",
+      "metadata": "percorso-8.json"
+    },
+    {
+      "id": "percorso-9",
+      "geojson": "percorso-9.geojson",
+      "metadata": "percorso-9.json"
+    },
+    {
+      "id": "percorso-10",
+      "geojson": "percorso-10.geojson",
+      "metadata": "percorso-10.json"
+    },
+    {
+      "id": "percorso-11",
+      "geojson": "percorso-11.geojson",
+      "metadata": "percorso-11.json"
+    },
+    {
+      "id": "percorso-12",
+      "geojson": "percorso-12.geojson",
+      "metadata": "percorso-12.json"
+    },
+    {
+      "id": "percorso-13",
+      "geojson": "percorso-13.geojson",
+      "metadata": "percorso-13.json"
+    },
+    {
+      "id": "percorso-13-bis",
+      "geojson": "percorso-13-bis.geojson",
+      "metadata": "percorso-13-bis.json"
+    },
+    {
+      "id": "percorso-14",
+      "geojson": "percorso-14.geojson",
+      "metadata": "percorso-14.json"
+    },
+    {
+      "id": "bibbona-campo-di-sasso",
+      "geojson": "bibbona-campo-di-sasso.geojson",
+      "metadata": "bibbona-campo-di-sasso.json"
+    },
+    {
+      "id": "bibbona-macchia-della-magona-trail-area",
+      "geojson": "bibbona-macchia-della-magona-trail-area.geojson",
+      "metadata": "bibbona-macchia-della-magona-trail-area.json"
+    },
+    {
+      "id": "casale-marittimo",
+      "geojson": "casale-marittimo.geojson",
+      "metadata": "casale-marittimo.json"
+    },
+    {
+      "id": "cascate-di-caselli",
+      "geojson": "cascate-di-caselli.geojson",
+      "metadata": "cascate-di-caselli.json"
+    },
+    {
+      "id": "caselli",
+      "geojson": "caselli.geojson",
+      "metadata": "caselli.json"
+    },
+    {
+      "id": "dalla-sassa-a-poggio-al-pruno",
+      "geojson": "dalla-sassa-a-poggio-al-pruno.geojson",
+      "metadata": "dalla-sassa-a-poggio-al-pruno.json"
+    },
+    {
+      "id": "gnomo",
+      "geojson": "gnomo.geojson",
+      "metadata": "gnomo.json"
+    },
+    {
+      "id": "golazze-aperte-riserva-caselli",
+      "geojson": "golazze-aperte-riserva-caselli.geojson",
+      "metadata": "golazze-aperte-riserva-caselli.json"
+    },
+    {
+      "id": "laghetto-tenuta-caselli",
+      "geojson": "laghetto-tenuta-caselli.geojson",
+      "metadata": "laghetto-tenuta-caselli.json"
+    }
+  ]
+}

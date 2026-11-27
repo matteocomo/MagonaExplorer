@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Bibbona - Campo Di Sasso</name>
+	</metadata>
+	<trk>
+		<name>Bibbona - Campo Di Sasso</name>
+		<trkseg>
+			<trkpt lat="43.2667" lon="10.61192"/>
+			<trkpt lat="43.26523" lon="10.61303"/>
+			<trkpt lat="43.26476" lon="10.61331"/>
+			<trkpt lat="43.26426" lon="10.61353"/>
+			<trkpt lat="43.26353" lon="10.61415"/>
+			<trkpt lat="43.26306" lon="10.61511"/>
+			<trkpt lat="43.26276" lon="10.61545"/>
+			<trkpt lat="43.26278" lon="10.61602"/>
+			<trkpt lat="43.26237" lon="10.61675"/>
+			<trkpt lat="43.26206" lon="10.61662"/>
+			<trkpt lat="43.26164" lon="10.61617"/>
+			<trkpt lat="43.26138" lon="10.61619"/>
+			<trkpt lat="43.26099" lon="10.61696"/>
+			<trkpt lat="43.26049" lon="10.61758"/>
+			<trkpt lat="43.26001" lon="10.61801"/>
+			<trkpt lat="43.25941" lon="10.61818"/>
+			<trkpt lat="43.25874" lon="10.61861"/>
+			<trkpt lat="43.25816" lon="10.61939"/>
+			<trkpt lat="43.25777" lon="10.62037"/>
+			<trkpt lat="43.25771" lon="10.62106"/>
+			<trkpt lat="43.25746" lon="10.62109"/>
+			<trkpt lat="43.25728" lon="10.62078"/>
+			<trkpt lat="43.25713" lon="10.6201"/>
+			<trkpt lat="43.25672" lon="10.61916"/>
+			<trkpt lat="43.25637" lon="10.61872"/>
+			<trkpt lat="43.25599" lon="10.61879"/>
+			<trkpt lat="43.25583" lon="10.61949"/>
+			<trkpt lat="43.25582" lon="10.62014"/>
+			<trkpt lat="43.25567" lon="10.62057"/>
+			<trkpt lat="43.25546" lon="10.62106"/>
+			<trkpt lat="43.25541" lon="10.62237"/>
+			<trkpt lat="43.25544" lon="10.62445"/>
+			<trkpt lat="43.25557" lon="10.62627"/>
+			<trkpt lat="43.25577" lon="10.62682"/>
+		</trkseg>
+	</trk>
+</gpx>

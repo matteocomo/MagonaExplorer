@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Percorso 11</name>
+	</metadata>
+	<trk>
+		<name>Percorso 11</name>
+		<trkseg>
+			<trkpt lat="43.26027" lon="10.66063"/>
+			<trkpt lat="43.26055" lon="10.66028"/>
+			<trkpt lat="43.26084" lon="10.66008"/>
+			<trkpt lat="43.26101" lon="10.65993"/>
+			<trkpt lat="43.26126" lon="10.65985"/>
+			<trkpt lat="43.26143" lon="10.65996"/>
+			<trkpt lat="43.2617" lon="10.66022"/>
+			<trkpt lat="43.26177" lon="10.66027"/>
+			<trkpt lat="43.26191" lon="10.6603"/>
+			<trkpt lat="43.26208" lon="10.66031"/>
+			<trkpt lat="43.26241" lon="10.66052"/>
+			<trkpt lat="43.26277" lon="10.66051"/>
+			<trkpt lat="43.26285" lon="10.66053"/>
+			<trkpt lat="43.2629" lon="10.6605"/>
+			<trkpt lat="43.26305" lon="10.66035"/>
+			<trkpt lat="43.26313" lon="10.66032"/>
+			<trkpt lat="43.26331" lon="10.66038"/>
+			<trkpt lat="43.26339" lon="10.66048"/>
+			<trkpt lat="43.26343" lon="10.66057"/>
+			<trkpt lat="43.26349" lon="10.66061"/>
+			<trkpt lat="43.26354" lon="10.66067"/>
+			<trkpt lat="43.26359" lon="10.66068"/>
+			<trkpt lat="43.26375" lon="10.66088"/>
+			<trkpt lat="43.26385" lon="10.66091"/>
+			<trkpt lat="43.26411" lon="10.66089"/>
+			<trkpt lat="43.26439" lon="10.66091"/>
+			<trkpt lat="43.26471" lon="10.661"/>
+			<trkpt lat="43.26487" lon="10.66096"/>
+			<trkpt lat="43.26501" lon="10.66107"/>
+			<trkpt lat="43.26516" lon="10.66104"/>
+			<trkpt lat="43.2653" lon="10.66105"/>
+			<trkpt lat="43.26536" lon="10.66107"/>
+			<trkpt lat="43.26549" lon="10.66124"/>
+			<trkpt lat="43.26549" lon="10.66135"/>
+			<trkpt lat="43.26556" lon="10.66145"/>
+			<trkpt lat="43.26583" lon="10.66204"/>
+			<trkpt lat="43.26584" lon="10.66211"/>
+			<trkpt lat="43.26588" lon="10.66218"/>
+			<trkpt lat="43.26597" lon="10.66227"/>
+			<trkpt lat="43.26603" lon="10.66228"/>
+			<trkpt lat="43.26615" lon="10.66238"/>
+			<trkpt lat="43.26632" lon="10.6626"/>
+			<trkpt lat="43.26638" lon="10.66265"/>
+			<trkpt lat="43.26655" lon="10.66292"/>
+			<trkpt lat="43.26662" lon="10.66306"/>
+			<trkpt lat="43.26677" lon="10.66318"/>
+			<trkpt lat="43.26686" lon="10.66321"/>
+			<trkpt lat="43.26705" lon="10.66333"/>
+			<trkpt lat="43.26721" lon="10.66338"/>
+			<trkpt lat="43.2674" lon="10.66356"/>
+			<trkpt lat="43.26749" lon="10.66373"/>
+			<trkpt lat="43.26788" lon="10.66407"/>
+			<trkpt lat="43.268" lon="10.66405"/>
+			<trkpt lat="43.26813" lon="10.66393"/>
+			<trkpt lat="43.26835" lon="10.66354"/>
+			<trkpt lat="43.26863" lon="10.6633"/>
+			<trkpt lat="43.26872" lon="10.66312"/>
+			<trkpt lat="43.26881" lon="10.66289"/>
+			<trkpt lat="43.26889" lon="10.66266"/>
+			<trkpt lat="43.26899" lon="10.66199"/>
+			<trkpt lat="43.269" lon="10.66135"/>
+			<trkpt lat="43.26913" lon="10.66083"/>
+			<trkpt lat="43.26924" lon="10.66047"/>
+			<trkpt lat="43.26928" lon="10.66013"/>
+			<trkpt lat="43.26935" lon="10.65987"/>
+			<trkpt lat="43.26953" lon="10.65947"/>
+		</trkseg>
+	</trk>
+</gpx>

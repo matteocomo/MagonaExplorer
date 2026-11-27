@@ -1,0 +1,45 @@
+{
+  "id": "percorso-1",
+  "name": "Percorso 1",
+  "area": "Macchia della Magona, Bibbona (LI)",
+  "description": "Percorso di circa 1,8 km con +79 m / −10 m, classificato come accesso o doppia traccia. Adatto a mountain bike, e-bike e gravel, oltre che a cavallo, escursionismo e trail running. Segnaletica sempre facile da seguire; percorribile in entrambe le direzioni.",
+  "computed": {
+    "pointCount": 48,
+    "segmentCount": 1,
+    "lengthKm": 1.79,
+    "lengthMethod": "Somma delle distanze geodetiche fra punti consecutivi (Haversine), senza semplificazione.",
+    "ascentM": 86,
+    "descentM": 22,
+    "elevationMethod": "Somma grezza delle differenze fra quote consecutive, senza filtro; valori non validati."
+  },
+  "sourceMetrics": {
+    "status": "dichiarato",
+    "lengthKm": 1.8,
+    "ascentM": 79.0,
+    "descentM": 10.0,
+    "difficulty": "Accesso o doppia traccia",
+    "type": "Singletrack",
+    "bikeType": "Gravel"
+  },
+  "surface": null,
+  "lastVerified": null,
+  "source": {
+    "name": "Scheda del percorso",
+    "url": "../../sentieri/percorso-1.gpx"
+  },
+  "endpointNote": "Il marcatore verde indica il primo punto e quello rosso l'ultimo punto ordinato nel GPX; non sono waypoint o accessi ufficiali.",
+  "access": {
+    "activities": [
+      "Mountain bike",
+      "E-bike",
+      "Gravel",
+      "Cavallo",
+      "Escursionismo",
+      "Trail running"
+    ],
+    "direction": "Entrambe le direzioni (direzione consigliata indicata)",
+    "visibility": "Sempre facile da seguire",
+    "dogsAllowed": "Ammessi",
+    "ebikeAllowed": "Ammesse fino a Classe 3"
+  }
+}

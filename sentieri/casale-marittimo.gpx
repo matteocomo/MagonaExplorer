@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Casale Marittimo</name>
+	</metadata>
+	<trk>
+		<name>Casale Marittimo</name>
+		<trkseg>
+			<trkpt lat="43.29106" lon="10.63737"/>
+			<trkpt lat="43.29087" lon="10.63707"/>
+			<trkpt lat="43.29064" lon="10.63698"/>
+			<trkpt lat="43.29029" lon="10.63688"/>
+			<trkpt lat="43.29004" lon="10.63707"/>
+			<trkpt lat="43.28974" lon="10.6377"/>
+			<trkpt lat="43.28927" lon="10.63823"/>
+			<trkpt lat="43.2888" lon="10.63861"/>
+			<trkpt lat="43.28831" lon="10.63879"/>
+			<trkpt lat="43.28812" lon="10.6394"/>
+			<trkpt lat="43.28779" lon="10.63987"/>
+			<trkpt lat="43.28749" lon="10.63979"/>
+			<trkpt lat="43.28669" lon="10.63985"/>
+			<trkpt lat="43.28622" lon="10.64001"/>
+			<trkpt lat="43.28564" lon="10.64054"/>
+			<trkpt lat="43.28509" lon="10.6414"/>
+			<trkpt lat="43.28493" lon="10.64184"/>
+			<trkpt lat="43.28497" lon="10.64251"/>
+			<trkpt lat="43.28531" lon="10.64314"/>
+			<trkpt lat="43.28516" lon="10.64355"/>
+			<trkpt lat="43.28496" lon="10.64455"/>
+			<trkpt lat="43.28484" lon="10.64493"/>
+			<trkpt lat="43.28516" lon="10.64524"/>
+			<trkpt lat="43.28543" lon="10.64628"/>
+			<trkpt lat="43.28582" lon="10.64701"/>
+			<trkpt lat="43.28597" lon="10.64741"/>
+			<trkpt lat="43.28579" lon="10.64784"/>
+			<trkpt lat="43.28523" lon="10.64857"/>
+			<trkpt lat="43.28494" lon="10.6493"/>
+			<trkpt lat="43.28516" lon="10.64995"/>
+			<trkpt lat="43.28501" lon="10.65038"/>
+			<trkpt lat="43.28467" lon="10.65016"/>
+			<trkpt lat="43.28439" lon="10.64983"/>
+			<trkpt lat="43.2841" lon="10.64898"/>
+		</trkseg>
+	</trk>
+</gpx>

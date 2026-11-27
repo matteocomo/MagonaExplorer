@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Gnomo</name>
+	</metadata>
+	<trk>
+		<name>Gnomo</name>
+		<trkseg>
+			<trkpt lat="43.2841" lon="10.64898"/>
+			<trkpt lat="43.28382" lon="10.64885"/>
+			<trkpt lat="43.28357" lon="10.64884"/>
+			<trkpt lat="43.28301" lon="10.64854"/>
+			<trkpt lat="43.28288" lon="10.64841"/>
+			<trkpt lat="43.28285" lon="10.64825"/>
+			<trkpt lat="43.28218" lon="10.64787"/>
+			<trkpt lat="43.2821" lon="10.64743"/>
+			<trkpt lat="43.28202" lon="10.64671"/>
+			<trkpt lat="43.28195" lon="10.64626"/>
+			<trkpt lat="43.28167" lon="10.64576"/>
+			<trkpt lat="43.28118" lon="10.6447"/>
+			<trkpt lat="43.28098" lon="10.64438"/>
+			<trkpt lat="43.28085" lon="10.6441"/>
+			<trkpt lat="43.28074" lon="10.64397"/>
+			<trkpt lat="43.28059" lon="10.64397"/>
+			<trkpt lat="43.28034" lon="10.64405"/>
+		</trkseg>
+	</trk>
+</gpx>

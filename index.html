@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Una guida indipendente e gratuita al ciclismo nella Macchia della Magona, a Bibbona: mappa, sentieri, meteo, servizi e sicurezza.">
+    <meta name="theme-color" content="#183128">
+    <title>Magona Explorer — Guida indipendente alla Macchia della Magona</title>
+    <link rel="stylesheet" href="css/home.css">
+    <script src="js/site.js" defer></script>
+    <script src="js/weather.js" defer></script>
+    <script src="js/home.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <header>
+        <div class="content">
+            <div class="logo-group">
+                <a class="site-logo" href="index.html" aria-label="Magona Explorer, home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 14h4l-2 3h12l-2-3h4L12 3ZM12 17v4"></path></svg>
+                </a>
+                <div>
+                    <p class="site-name">Magona Explorer</p>
+                    <p>Una guida indipendente al territorio</p>
+                </div>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="site-menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-labelledby="site-menu-title" aria-hidden="true" inert>
+        <div class="site-menu-backdrop" aria-hidden="true"></div>
+        <div class="site-menu-panel">
+            <div class="site-menu-heading">
+                <div><p>Navigazione</p><h2 id="site-menu-title">Magona Explorer</h2></div>
+                <button type="button" class="menu-close" id="menu-close" aria-label="Chiudi il menu">&times;</button>
+            </div>
+            <nav aria-label="Sezioni del sito">
+                <ul class="site-menu-links">
+                    <li><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"></path></svg><span>Home</span></a></li>
+                    <li><a href="mappa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15"></path></svg><span>Mappa</span></a></li>
+                    <li><a href="sentieri.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 9 6l4 8 2-4 6 9H3ZM7 19l3-5"></path></svg><span>Sentieri</span></a></li>
+                    <li><a href="meteo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18ZM8 21h.01M12 21h.01M16 21h.01"></path></svg><span>Meteo</span></a></li>
+                    <li><a href="servizi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="m6 17 4-7 4 7H6Zm8 0 3-8h-2M9 10h3"></path></svg><span>Servizi</span></a></li>
+                    <li><a href="regolamento.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM14 3v5h5M8 13h8M8 17h5"></path></svg><span>Regolamento</span></a></li>
+                </ul>
+            </nav>
+            <p class="site-menu-note">Scopri la Magona, rispettando la natura.</p>
+        </div>
+    </div>
+
+    <main id="contenuto">
+        <section class="hero home-hero" aria-labelledby="home-title">
+            <div class="hero-media" aria-hidden="true"></div>
+            <div class="hero-content">
+                <h1 id="home-title">La Magona, un sentiero alla volta.</h1>
+                <p>Una guida indipendente, gratuita e informativa per esplorare in bici la Macchia della Magona, con rispetto per la natura.</p>
+                <a href="mappa.html" class="btn btn-primary mt-4">Esplora il territorio</a>
+            </div>
+            <aside class="weather-card" aria-labelledby="weather-title">
+                <div class="weather-heading">
+                    <div><h2 id="weather-title">Meteo in Magona</h2></div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18ZM8 21h.01M12 21h.01M16 21h.01"></path></svg>
+                </div>
+                <div id="weather-result" aria-live="polite">
+                    <p class="weather-loading">Caricamento delle condizioni meteo…</p>
+                </div>
+                <noscript><p class="weather-note">Attiva JavaScript per consultare le condizioni meteo.</p></noscript>
+                <p class="weather-note">Stima indicativa basata sulla pioggia delle ultime 48 ore, non una rilevazione del terreno. Verifica sempre sul posto.</p>
+                <p class="weather-action"><a class="btn btn-primary weather-button" href="meteo.html">Meteo completo e stato del terreno <span aria-hidden="true">→</span></a></p>
+                <p class="weather-source">Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (<a href="https://open-meteo.com/en/license" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · elaborazione del progetto</p>
+            </aside>
+        </section>
+
+        <section class="home-section" aria-labelledby="explore-title">
+            <div class="home-section-inner">
+                <h2 id="explore-title">Da dove vuoi iniziare?</h2>
+                <p class="section-intro">Organizza la tua uscita e scopri il territorio, un percorso alla volta.</p>
+                <div class="home-area-grid">
+                    <a class="home-area-card" href="mappa.html">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15"></path></svg></span>
+                        <h3>Mappa interattiva</h3>
+                        <p>Esplora la rete sentieristica, le fontane, i parcheggi e i punti d’interesse.</p>
+                        <span class="card-link">Vai alla mappa <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="home-area-card" href="sentieri.html">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 9 6l4 8 2-4 6 9H3ZM7 19l3-5"></path></svg></span>
+                        <h3>Catalogo sentieri</h3>
+                        <p>Consulta schede tecniche, difficoltà, lunghezze calcolate e tracce GPX da scaricare.</p>
+                        <span class="card-link">Scopri i sentieri <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="home-area-card" href="servizi.html">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="m6 17 4-7 4 7H6Zm8 0 3-8h-2M9 10h3"></path></svg></span>
+                        <h3>Servizi e punti utili</h3>
+                        <p>Consulta i punti d’interesse sulla mappa; la sezione servizi è in aggiornamento.</p>
+                        <span class="card-link">Vedi i punti utili <span aria-hidden="true">→</span></span>
+                    </a>
+                    <a class="home-area-card" href="regolamento.html">
+                        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3ZM9 12l2 2 4-4"></path></svg></span>
+                        <h3>Regolamento e sicurezza</h3>
+                        <p>Consulta le indicazioni di sicurezza e i rimandi alle fonti ufficiali.</p>
+                        <span class="card-link">Leggi le indicazioni <span aria-hidden="true">→</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-section safety-section" aria-labelledby="safety-title">
+            <div class="home-section-inner safety-banner">
+                <h2 id="safety-title">La sicurezza viene prima del percorso</h2>
+                <p>La Macchia della Magona è un’area naturale protetta: rimani sui sentieri e rispetta la segnaletica sul posto, dando sempre la precedenza a pedoni e cavalli. Presta attenzione a eventuali tagli boschivi, chiusure e periodi di caccia.</p>
+                <p>Verifica sempre divieti, ordinanze e condizioni presso gli enti competenti prima di partire. Le informazioni del sito possono essere incomplete o non aggiornate: ogni uscita è sotto la responsabilità di chi la intraprende; il sito non assume responsabilità per danni o incidenti.</p>
+                <a href="regolamento.html">Approfondisci regolamento e sicurezza <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <a class="site-footer-brand-name" href="index.html">Magona Explorer</a>
+                    <p>Una guida indipendente per conoscere la Macchia della Magona e viverla con rispetto.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Collegamenti rapidi">
+                    <h2>Esplora</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="mappa.html">Mappa</a></li>
+                        <li><a href="sentieri.html">Sentieri</a></li>
+                        <li><a href="meteo.html">Meteo</a></li>
+                        <li><a href="servizi.html">Servizi</a></li>
+                        <li><a href="regolamento.html">Regolamento</a></li>
+                        <li><a href="privacy.html">Note legali e privacy</a></li>
+                    </ul>
+                </nav>
+                <div class="site-footer-feedback">
+                    <h2>In caso di emergenza</h2>
+                    <p>Numero unico europeo</p>
+                    <a class="emergency-number" href="tel:112">112</a>
+                </div>
+            </div>
+            <div class="site-footer-bottom">
+                <p>Progetto indipendente, non ufficiale e senza fini di lucro, non affiliato a enti, parchi o amministrazioni. Contenuti a scopo informativo: verifica sempre le fonti ufficiali.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

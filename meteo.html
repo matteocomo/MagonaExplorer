@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Meteo e condizioni del terreno nella Macchia della Magona: pioggia recente, asciugatura, umidità del suolo e rischio ghiaccio per la mountain bike.">
+    <meta name="theme-color" content="#183128">
+    <title>Meteo e terreno — Magona Explorer</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/meteo.css">
+    <script src="js/site.js" defer></script>
+    <script src="js/weather.js" defer></script>
+    <script src="js/terreno.js" defer></script>
+    <script src="js/meteo.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <header>
+        <div class="content">
+            <div class="logo-group">
+                <a class="site-logo" href="index.html" aria-label="Magona Explorer, home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 14h4l-2 3h12l-2-3h4L12 3ZM12 17v4"></path></svg>
+                </a>
+                <div><p class="site-name">Magona Explorer</p><p>Una guida indipendente al territorio</p></div>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="site-menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-labelledby="site-menu-title" aria-hidden="true" inert>
+        <div class="site-menu-backdrop" aria-hidden="true"></div>
+        <div class="site-menu-panel">
+            <div class="site-menu-heading">
+                <div><p>Navigazione</p><h2 id="site-menu-title">Magona Explorer</h2></div>
+                <button type="button" class="menu-close" id="menu-close" aria-label="Chiudi il menu">&times;</button>
+            </div>
+            <nav aria-label="Sezioni del sito">
+                <ul class="site-menu-links">
+                    <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"></path></svg><span>Home</span></a></li>
+                    <li><a href="mappa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15"></path></svg><span>Mappa</span></a></li>
+                    <li><a href="sentieri.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 9 6l4 8 2-4 6 9H3ZM7 19l3-5"></path></svg><span>Sentieri</span></a></li>
+                    <li><a href="meteo.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18ZM8 21h.01M12 21h.01M16 21h.01"></path></svg><span>Meteo</span></a></li>
+                    <li><a href="servizi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="m6 17 4-7 4 7H6Zm8 0 3-8h-2M9 10h3"></path></svg><span>Servizi</span></a></li>
+                    <li><a href="regolamento.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM14 3v5h5M8 13h8M8 17h5"></path></svg><span>Regolamento</span></a></li>
+                </ul>
+            </nav>
+            <p class="site-menu-note">Scopri la Magona, rispettando la natura.</p>
+        </div>
+    </div>
+
+
+    <main id="contenuto">
+        <section class="meteo-hero" aria-labelledby="meteo-title">
+            <div class="meteo-hero-inner">
+                <h1 id="meteo-title">Meteo e stato del terreno</h1>
+                <p class="meteo-intro">Pioggia recente, asciugatura e umidità del suolo per capire com’è messo il fondo prima di uscire in mountain bike.</p>
+                <div class="meteo-hero-actions">
+                    <a class="btn meteo-btn-light" href="sentieri.html">Scegli un sentiero</a>
+                    <a class="meteo-hero-link" href="mappa.html">Apri la mappa <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="meteo-toolbar">
+                    <p class="meteo-updated" id="meteo-updated" role="status" aria-live="polite">Caricamento dei dati meteo…</p>
+                    <button type="button" class="btn meteo-refresh" id="meteo-refresh" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 1 0 .6 4M20 5v6h-6"></path></svg>
+                        <span id="meteo-refresh-label">Aggiorna</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="meteo-section" aria-labelledby="stato-title">
+            <div class="meteo-section-inner">
+                <div class="meteo-section-head">
+                    <div>
+                        <h2 id="stato-title">Stato del terreno</h2>
+                    </div>
+                    <span class="meteo-badge meteo-badge-neutral">Stima modellistica</span>
+                </div>
+                <div class="meteo-dashboard" id="meteo-dashboard" aria-busy="true">
+                    <div id="meteo-status">
+                        <div class="meteo-panel meteo-loading-card">
+                            <p>Sto leggendo pioggia recente e umidità del suolo…</p>
+                        </div>
+                    </div>
+                    <div id="meteo-current">
+                        <div class="meteo-current-card meteo-loading-card">
+                            <p>Caricamento delle condizioni attuali…</p>
+                        </div>
+                    </div>
+                </div>
+                <noscript><p class="meteo-note">Attiva JavaScript per consultare meteo e condizioni del terreno.</p></noscript>
+            </div>
+        </section>
+
+
+        <section class="meteo-section" aria-labelledby="ore-title">
+            <div class="meteo-section-inner">
+                <div class="meteo-section-head">
+                    <div>
+                        <h2 id="ore-title">Prossime 24 ore</h2>
+                    </div>
+                    <p class="meteo-section-note">Scorri per vedere tutte le ore.</p>
+                </div>
+                <div class="meteo-hourly" id="meteo-hourly">
+                    <p class="meteo-loading">Caricamento delle ore successive…</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="meteo-section" aria-labelledby="giorni-title">
+            <div class="meteo-section-inner">
+                <div class="meteo-section-head">
+                    <div>
+                        <h2 id="giorni-title">Prossimi giorni</h2>
+                    </div>
+                    <p class="meteo-section-note">Minime, massime, pioggia e vento.</p>
+                </div>
+                <div class="meteo-daily" id="meteo-daily">
+                    <p class="meteo-loading">Caricamento delle previsioni giornaliere…</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="meteo-section meteo-notes-section" aria-labelledby="note-title">
+            <div class="meteo-section-inner">
+                <h2 id="note-title">Un aiuto, non una misura</h2>
+                <div class="meteo-notes-grid">
+                    <article class="meteo-note">
+                        <h3>Punteggio fango</h3>
+                        <p>Da 0, terreno asciutto, a 100, molto fangoso. Somma la pioggia delle ultime ore e dei giorni precedenti, dando più peso agli eventi recenti e intensi.</p>
+                    </article>
+                    <article class="meteo-note">
+                        <h3>Asciugatura</h3>
+                        <p>Evapotraspirazione, sole, vento e aria secca vengono stimati dopo l’ultima pioggia. Il bosco asciuga meno di un prato aperto, quindi il contributo è ridotto.</p>
+                    </article>
+                    <article class="meteo-note">
+                        <h3>Rischio ghiaccio</h3>
+                        <p>Se la minima prevista scende sotto 2 °C, il livello diventa “Rischio ghiaccio” anche se il punteggio del fango è basso. Radici, assi e tratti in ombra possono gelare.</p>
+                    </article>
+                </div>
+                <p class="meteo-disclaimer">Le condizioni sono una stima indicativa basata su dati meteo, non una rilevazione del fondo. Pioggia, drenaggio e lavori possono cambiare la situazione da un sentiero all’altro: verifica sempre sul posto e rispetta eventuali chiusure.</p>
+                <p class="meteo-attribution">Dati meteo: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (<a href="https://open-meteo.com/en/license" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>); elaborazione del progetto. Previsioni indicative, soggette a cambiamenti.</p>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <a class="site-footer-brand-name" href="index.html">Magona Explorer</a>
+                    <p>Una guida indipendente per conoscere la Macchia della Magona e viverla con rispetto.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Collegamenti rapidi">
+                    <h2>Esplora</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="mappa.html">Mappa</a></li>
+                        <li><a href="sentieri.html">Sentieri</a></li>
+                        <li><a href="meteo.html">Meteo</a></li>
+                        <li><a href="servizi.html">Servizi</a></li>
+                        <li><a href="regolamento.html">Regolamento</a></li>
+                        <li><a href="privacy.html">Note legali e privacy</a></li>
+                    </ul>
+                </nav>
+                <div class="site-footer-feedback">
+                    <h2>In caso di emergenza</h2>
+                    <p>Numero unico europeo</p>
+                    <a class="emergency-number" href="tel:112">112</a>
+                </div>
+            </div>
+            <div class="site-footer-bottom"><p>Progetto indipendente, non ufficiale e senza fini di lucro, non affiliato a enti, parchi o amministrazioni. Contenuti a scopo informativo: verifica sempre le fonti ufficiali.</p></div>
+        </div>
+    </footer>
+</body>
+</html>
+

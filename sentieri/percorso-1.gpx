@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Percorso 1</name>
+	</metadata>
+	<trk>
+		<name>Percorso 1</name>
+		<trkseg>
+			<trkpt lat="43.29117" lon="10.63734"><ele>166.1</ele></trkpt>
+			<trkpt lat="43.29105" lon="10.63708"><ele>167.5</ele></trkpt>
+			<trkpt lat="43.2909" lon="10.63682"><ele>168.5</ele></trkpt>
+			<trkpt lat="43.29072" lon="10.63664"><ele>169.6</ele></trkpt>
+			<trkpt lat="43.29059" lon="10.63639"><ele>169.1</ele></trkpt>
+			<trkpt lat="43.29044" lon="10.63626"><ele>167.9</ele></trkpt>
+			<trkpt lat="43.28985" lon="10.63631"><ele>170.8</ele></trkpt>
+			<trkpt lat="43.28981" lon="10.63611"><ele>172.5</ele></trkpt>
+			<trkpt lat="43.28985" lon="10.63584"><ele>172.5</ele></trkpt>
+			<trkpt lat="43.28965" lon="10.63552"><ele>175</ele></trkpt>
+			<trkpt lat="43.28895" lon="10.63489"><ele>168.9</ele></trkpt>
+			<trkpt lat="43.2888" lon="10.63462"><ele>168.5</ele></trkpt>
+			<trkpt lat="43.28864" lon="10.63412"><ele>169.2</ele></trkpt>
+			<trkpt lat="43.28839" lon="10.63342"><ele>166.1</ele></trkpt>
+			<trkpt lat="43.28819" lon="10.63328"><ele>166.5</ele></trkpt>
+			<trkpt lat="43.28768" lon="10.63306"><ele>165</ele></trkpt>
+			<trkpt lat="43.28741" lon="10.63276"><ele>162.5</ele></trkpt>
+			<trkpt lat="43.28708" lon="10.63268"><ele>163.5</ele></trkpt>
+			<trkpt lat="43.28653" lon="10.63279"><ele>164.6</ele></trkpt>
+			<trkpt lat="43.28585" lon="10.63308"><ele>167.3</ele></trkpt>
+			<trkpt lat="43.28531" lon="10.63342"><ele>171.6</ele></trkpt>
+			<trkpt lat="43.28485" lon="10.63374"><ele>176.9</ele></trkpt>
+			<trkpt lat="43.28447" lon="10.63376"><ele>180.4</ele></trkpt>
+			<trkpt lat="43.28402" lon="10.63366"><ele>185</ele></trkpt>
+			<trkpt lat="43.28378" lon="10.63354"><ele>183.6</ele></trkpt>
+			<trkpt lat="43.28369" lon="10.63379"><ele>185.9</ele></trkpt>
+			<trkpt lat="43.28369" lon="10.63434"><ele>193.5</ele></trkpt>
+			<trkpt lat="43.2835" lon="10.63466"><ele>196.1</ele></trkpt>
+			<trkpt lat="43.28336" lon="10.63485"><ele>198.6</ele></trkpt>
+			<trkpt lat="43.28339" lon="10.6357"><ele>208.4</ele></trkpt>
+			<trkpt lat="43.28322" lon="10.6359"><ele>208.6</ele></trkpt>
+			<trkpt lat="43.28292" lon="10.63592"><ele>211.7</ele></trkpt>
+			<trkpt lat="43.28278" lon="10.63567"><ele>210</ele></trkpt>
+			<trkpt lat="43.28253" lon="10.63548"><ele>212.1</ele></trkpt>
+			<trkpt lat="43.28231" lon="10.63524"><ele>212.9</ele></trkpt>
+			<trkpt lat="43.28227" lon="10.63491"><ele>213.1</ele></trkpt>
+			<trkpt lat="43.28228" lon="10.63464"><ele>212.5</ele></trkpt>
+			<trkpt lat="43.28205" lon="10.63448"><ele>215.7</ele></trkpt>
+			<trkpt lat="43.28175" lon="10.6341"><ele>219.8</ele></trkpt>
+			<trkpt lat="43.28144" lon="10.63387"><ele>222.8</ele></trkpt>
+			<trkpt lat="43.28103" lon="10.63388"><ele>225.1</ele></trkpt>
+			<trkpt lat="43.28083" lon="10.63401"><ele>227.8</ele></trkpt>
+			<trkpt lat="43.2803" lon="10.63423"><ele>232.5</ele></trkpt>
+			<trkpt lat="43.28006" lon="10.63423"><ele>233.5</ele></trkpt>
+			<trkpt lat="43.27988" lon="10.63407"><ele>233.6</ele></trkpt>
+			<trkpt lat="43.27969" lon="10.63376"><ele>232.9</ele></trkpt>
+			<trkpt lat="43.2796" lon="10.63358"><ele>231.4</ele></trkpt>
+			<trkpt lat="43.27941" lon="10.63337"><ele>230.1</ele></trkpt>
+		</trkseg>
+	</trk>
+</gpx>

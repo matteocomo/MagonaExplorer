@@ -1,0 +1,103 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Terminino",
+        "categoria": "interesse",
+        "descrizione": "Località della Macchia della Magona, a pochi metri dai Percorsi 5 e 10.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/4525969510"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.658225, 43.27247]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Passo delle Golazze Aperte",
+        "categoria": "interesse",
+        "descrizione": "Valico a 477 m lungo il Percorso 10, nel tratto finale verso le Golazze Aperte.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/602490212"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.667939, 43.240718]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Golazze Aperte",
+        "categoria": "interesse",
+        "descrizione": "Punto panoramico a circa 400 m dal Percorso 10, oltre il Passo delle Golazze Aperte.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/2293544758"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.66904, 43.23736]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Poggio al Pruno",
+        "categoria": "interesse",
+        "descrizione": "Cima di 619 m a circa 430 m dal Percorso 10; la vetta non è toccata dalla traccia.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/546170892"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.673136, 43.250229]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Carbonaione",
+        "categoria": "interesse",
+        "descrizione": "Area picnic lungo il Percorso 10.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/602519355"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.66436, 43.253804]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Fonte al Rame",
+        "categoria": "interesse",
+        "descrizione": "Località lungo il Percorso 7, nei pressi del Botro della Fonte al Fico. La fonte non è classificata come acqua potabile in OpenStreetMap.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/546145677"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.630316, 43.268501]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Fonte dell'Aquila",
+        "categoria": "interesse",
+        "descrizione": "Fontana monumentale presso il parcheggio Fonte dell'Aquila, a circa 1,6 km dal Percorso 9. Acqua non potabile secondo OpenStreetMap.",
+        "fonte": "OpenStreetMap (ODbL)",
+        "osm": "node/1289146393"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [10.618145, 43.232928]
+      }
+    }
+  ]
+}

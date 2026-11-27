@@ -1,0 +1,30 @@
+{
+  "id": "percorso-7-bis",
+  "name": "Percorso 7 Bis",
+  "area": "Macchia della Magona, Bibbona (LI)",
+  "description": "Il GPX non contiene una descrizione del percorso né informazioni sul fondo. Nessun anello o collegamento è stato aggiunto alla geometria.",
+  "computed": {
+    "pointCount": 148,
+    "segmentCount": 1,
+    "lengthKm": 2.22,
+    "lengthMethod": "Somma delle distanze geodetiche fra punti consecutivi (Haversine), senza semplificazione.",
+    "ascentM": 63,
+    "descentM": 188,
+    "elevationMethod": "Somma grezza delle differenze fra quote consecutive, senza filtro; valori non validati."
+  },
+  "sourceMetrics": {
+    "status": "preliminare",
+    "lengthKm": 2.25,
+    "ascentM": 22,
+    "descentM": 148,
+    "difficulty": "Blu",
+    "type": "Singletrack"
+  },
+  "surface": null,
+  "lastVerified": null,
+  "source": {
+    "name": "Scheda del percorso",
+    "url": "../../sentieri/percorso-7-bis.gpx"
+  },
+  "endpointNote": "Il marcatore verde indica il primo punto e quello rosso l'ultimo punto ordinato nel GPX; non sono waypoint o accessi ufficiali."
+}

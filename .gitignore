@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.bak
+*.pre-restore.bak
+data/gpx/
+.directory
+riferimenti/

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Dalla Sassa a Poggio al Pruno</name>
+	</metadata>
+	<trk>
+		<name>Dalla Sassa a Poggio al Pruno</name>
+		<trkseg>
+			<trkpt lat="43.25942" lon="10.69216"/>
+			<trkpt lat="43.25895" lon="10.69188"/>
+			<trkpt lat="43.25875" lon="10.69167"/>
+			<trkpt lat="43.25819" lon="10.69138"/>
+			<trkpt lat="43.25791" lon="10.69111"/>
+			<trkpt lat="43.25778" lon="10.69101"/>
+			<trkpt lat="43.25766" lon="10.69087"/>
+			<trkpt lat="43.25749" lon="10.69085"/>
+			<trkpt lat="43.2574" lon="10.69078"/>
+			<trkpt lat="43.25731" lon="10.69047"/>
+			<trkpt lat="43.2571" lon="10.69008"/>
+			<trkpt lat="43.25691" lon="10.68956"/>
+			<trkpt lat="43.25658" lon="10.68902"/>
+			<trkpt lat="43.25638" lon="10.6886"/>
+			<trkpt lat="43.2562" lon="10.68806"/>
+			<trkpt lat="43.25615" lon="10.68769"/>
+			<trkpt lat="43.25616" lon="10.68744"/>
+			<trkpt lat="43.25612" lon="10.68728"/>
+			<trkpt lat="43.25606" lon="10.68718"/>
+			<trkpt lat="43.2558" lon="10.68706"/>
+			<trkpt lat="43.2557" lon="10.68694"/>
+			<trkpt lat="43.25571" lon="10.6868"/>
+			<trkpt lat="43.25587" lon="10.6866"/>
+			<trkpt lat="43.25589" lon="10.6864"/>
+			<trkpt lat="43.25567" lon="10.68561"/>
+			<trkpt lat="43.2556" lon="10.68517"/>
+			<trkpt lat="43.25545" lon="10.68448"/>
+			<trkpt lat="43.25502" lon="10.6829"/>
+			<trkpt lat="43.25485" lon="10.68179"/>
+			<trkpt lat="43.25476" lon="10.68164"/>
+			<trkpt lat="43.2545" lon="10.6815"/>
+			<trkpt lat="43.25398" lon="10.68107"/>
+			<trkpt lat="43.25365" lon="10.68089"/>
+			<trkpt lat="43.25359" lon="10.68083"/>
+			<trkpt lat="43.25355" lon="10.68069"/>
+			<trkpt lat="43.25356" lon="10.68058"/>
+			<trkpt lat="43.25366" lon="10.68044"/>
+			<trkpt lat="43.25396" lon="10.68027"/>
+			<trkpt lat="43.25418" lon="10.6801"/>
+			<trkpt lat="43.2543" lon="10.67989"/>
+			<trkpt lat="43.25435" lon="10.67969"/>
+			<trkpt lat="43.25429" lon="10.67909"/>
+			<trkpt lat="43.25413" lon="10.67864"/>
+			<trkpt lat="43.25382" lon="10.67734"/>
+			<trkpt lat="43.25357" lon="10.67704"/>
+			<trkpt lat="43.25302" lon="10.67657"/>
+			<trkpt lat="43.25285" lon="10.67629"/>
+			<trkpt lat="43.25271" lon="10.6757"/>
+			<trkpt lat="43.2526" lon="10.67474"/>
+			<trkpt lat="43.25249" lon="10.67435"/>
+			<trkpt lat="43.25219" lon="10.67399"/>
+			<trkpt lat="43.252" lon="10.67391"/>
+			<trkpt lat="43.25162" lon="10.67389"/>
+			<trkpt lat="43.25115" lon="10.67394"/>
+			<trkpt lat="43.25075" lon="10.67415"/>
+			<trkpt lat="43.25035" lon="10.67406"/>
+			<trkpt lat="43.24986" lon="10.67288"/>
+			<trkpt lat="43.25038" lon="10.67169"/>
+			<trkpt lat="43.25076" lon="10.67129"/>
+		</trkseg>
+	</trk>
+</gpx>

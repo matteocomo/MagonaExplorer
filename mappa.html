@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mappa interattiva dei sentieri MTB della Macchia della Magona, a Bibbona.">
+    <meta name="theme-color" content="#183128">
+    <title>Mappa interattiva — Magona Explorer</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.css" integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/mappa.css">
+    <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+    <script src="js/site.js" defer></script>
+    <script type="module" src="js/map-engine.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <header>
+        <div class="content">
+            <div class="logo-group">
+                <a class="site-logo" href="index.html" aria-label="Magona Explorer, home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 14h4l-2 3h12l-2-3h4L12 3ZM12 17v4"></path></svg>
+                </a>
+                <div><p class="site-name">Magona Explorer</p><p>Una guida indipendente al territorio</p></div>
+            </div>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="site-menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-labelledby="site-menu-title" aria-hidden="true" inert>
+        <div class="site-menu-backdrop" aria-hidden="true"></div>
+        <div class="site-menu-panel">
+            <div class="site-menu-heading">
+                <div><p>Navigazione</p><h2 id="site-menu-title">Magona Explorer</h2></div>
+                <button type="button" class="menu-close" id="menu-close" aria-label="Chiudi il menu">&times;</button>
+            </div>
+            <nav aria-label="Sezioni del sito">
+                <ul class="site-menu-links">
+                    <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"></path></svg><span>Home</span></a></li>
+                    <li><a href="mappa.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15"></path></svg><span>Mappa</span></a></li>
+                    <li><a href="sentieri.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 9 6l4 8 2-4 6 9H3ZM7 19l3-5"></path></svg><span>Sentieri</span></a></li>
+                    <li><a href="meteo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18ZM8 21h.01M12 21h.01M16 21h.01"></path></svg><span>Meteo</span></a></li>
+                    <li><a href="servizi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="m6 17 4-7 4 7H6Zm8 0 3-8h-2M9 10h3"></path></svg><span>Servizi</span></a></li>
+                    <li><a href="regolamento.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM14 3v5h5M8 13h8M8 17h5"></path></svg><span>Regolamento</span></a></li>
+                </ul>
+            </nav>
+            <p class="site-menu-note">Scopri la Magona, rispettando la natura.</p>
+        </div>
+    </div>
+
+    <main id="contenuto">
+        <section class="map-page container" aria-labelledby="map-title">
+            <a class="map-back-link" href="sentieri.html">← Tutti i sentieri</a>
+            <h1 id="map-title">Mappa della Magona</h1>
+            <p class="map-intro">Esplora la Magona. Verifica accessi, condizioni e disposizioni ufficiali prima dell’uscita.</p>
+
+            <div class="map-content">
+                <section class="map-panel" id="map-frame" aria-label="Mappa interattiva">
+                    <div class="map-controls">
+                        <form class="map-search" id="map-search-form" role="search">
+                            <label for="map-search">Cerca sentieri, comuni o luoghi</label>
+                            <div class="map-search-row">
+                                <input id="map-search" type="search" placeholder="Es. Percorso 7 Bis, Bibbona…" autocomplete="off" maxlength="120" aria-describedby="map-search-status map-search-note" aria-controls="map-search-results" aria-expanded="false">
+                                <button class="btn btn-primary" type="submit" id="map-search-submit" aria-label="Cerca" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><span>Cerca</span></button>
+                            </div>
+                            <p class="map-search-status" id="map-search-status" role="status" aria-live="polite"></p>
+                            <ul class="map-search-results" id="map-search-results" role="listbox" aria-label="Risultati della ricerca" hidden></ul>
+                            <p class="map-search-note" id="map-search-note">La ricerca di luoghi usa Photon (OpenStreetMap): il testo cercato e l’indirizzo IP sono inviati al servizio esterno. <a href="privacy.html">Note legali e privacy</a>.</p>
+                        </form>
+                        <div class="map-toolbar">
+                            <details class="map-menu" id="map-menu">
+                                <summary>
+                                    <span>Aspetto e informazioni</span>
+                                    <span class="map-menu-current" id="map-menu-current">Liberty · 4 livelli attivi</span>
+                                </summary>
+                                <div class="map-menu-content">
+                                    <fieldset class="map-style-controls" id="map-style" disabled>
+                                        <legend>Stile della mappa</legend>
+                                        <label><input type="radio" name="map-style" value="liberty" checked><span><strong>Liberty</strong><small>La mappa standard</small></span></label>
+                                        <label><input type="radio" name="map-style" value="positron"><span><strong>Positron</strong><small>Una mappa più chiara</small></span></label>
+                                        <label><input type="radio" name="map-style" value="satellite"><span><strong>Satellite</strong><small>Immagini aeree con strade ed etichette</small></span></label>
+                                    </fieldset>
+                                    <fieldset class="map-terrain-controls" id="map-terrain-controls" disabled>
+                                        <legend>Rilievo 3D</legend>
+                                        <label class="map-terrain-toggle">
+                                            <input type="checkbox" id="map-terrain-3d" aria-describedby="map-terrain-gesture">
+                                            <span><strong>Terreno 3D</strong><small>Inclina la mappa e mostra il rilievo</small></span>
+                                        </label>
+                                        <div class="map-terrain-settings" id="map-terrain-3d-settings" hidden>
+                                            <label for="map-terrain-exaggeration">Enfasi del rilievo <output id="map-terrain-exaggeration-value" for="map-terrain-exaggeration">2×</output></label>
+                                            <input id="map-terrain-exaggeration" type="range" min="1" max="3" step="0.25" value="2" aria-describedby="map-terrain-gesture">
+                                            <p id="map-terrain-gesture">Inclina o ruota la mappa trascinando con il tasto destro, oppure con due dita sullo schermo. Il modello altimetrico è indicativo. Il rilievo 3D è disponibile solo nell’area della Magona e dintorni.</p>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset class="map-filters" id="map-filters" disabled>
+                                        <legend>Livelli da mostrare</legend>
+                                        <label><input type="checkbox" data-layer="sentieri" checked><span class="map-swatch trail" aria-hidden="true"></span><span>Sentieri</span><span class="layer-count" id="count-sentieri">—</span></label>
+                                        <label><input type="checkbox" data-layer="acqua" checked><span class="map-swatch water" aria-hidden="true"></span><span>Punti acqua</span><span class="layer-count" id="count-acqua">—</span></label>
+                                        <label><input type="checkbox" data-layer="parcheggio" checked><span class="map-swatch parking" aria-hidden="true"></span><span>Parcheggi</span><span class="layer-count" id="count-parcheggio">—</span></label>
+                                        <label><input type="checkbox" data-layer="interesse" checked><span class="map-swatch interest" aria-hidden="true"></span><span>Punti d’interesse</span><span class="layer-count" id="count-interesse">—</span></label>
+                                    </fieldset>
+                                    <button class="btn map-reset" type="button" id="map-reset" disabled>Ritorna alla vista iniziale</button>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="map-frame">
+                        <div id="map" role="region" aria-label="Mappa interattiva della Macchia della Magona"></div>
+                        <div class="map-loading" id="map-loading" role="status" aria-live="polite">
+                            <span class="map-loading-spinner" aria-hidden="true"></span>
+                            <span>Caricamento mappa…</span>
+                        </div>
+                        <div class="map-gesture-hint" id="map-gesture-hint" aria-hidden="true">
+                            <div class="map-gesture-hint-card" role="status" aria-live="polite">
+                                <p class="map-gesture-hint-text" id="map-gesture-hint-text"></p>
+                                <button class="map-gesture-hint-action" type="button" id="map-gesture-hint-expand">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"></path></svg>
+                                    <span>Oppure passa a schermo intero.</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="map-expand" type="button" id="map-expand" aria-label="Espandi mappa" aria-expanded="false" aria-pressed="false" aria-controls="map-frame" title="Espandi la mappa senza nascondere la barra del browser">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"></path></svg>
+                            <span id="map-expand-label">Espandi mappa</span>
+                        </button>
+                        <button class="map-close" type="button" id="map-close" aria-label="Chiudi la mappa a schermo intero" aria-controls="map-frame" title="Chiudi la mappa a schermo intero" hidden>&times;</button>
+                        <button class="map-guide-button" type="button" id="map-guide-open" aria-label="Apri la guida alla mappa" aria-haspopup="dialog" title="Guida alla mappa">?</button>
+                        <div class="map-location-control">
+                            <span class="map-location-tooltip" id="map-location-tooltip" role="tooltip">La posizione potrebbe non essere precisa al 100%.</span>
+                            <button class="map-location-button" type="button" id="map-location" aria-label="Centra la mappa sulla mia posizione" aria-describedby="map-location-tooltip">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.3 7-12a7 7 0 1 0-14 0c0 6.7 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="map-legend" id="map-legend" aria-label="Legenda dei livelli attivi">
+                        <span class="map-legend-title">Legenda</span>
+                        <span data-legend="sentieri"><span class="map-swatch trail" aria-hidden="true"></span>Sentieri</span>
+                        <span data-legend="acqua"><span class="map-swatch water" aria-hidden="true"></span>Punti acqua</span>
+                        <span data-legend="parcheggio"><span class="map-swatch parking" aria-hidden="true"></span>Parcheggi</span>
+                        <span data-legend="interesse"><span class="map-swatch interest" aria-hidden="true"></span>Punti d’interesse</span>
+                        <span id="map-legend-empty" hidden>Nessun livello attivo</span>
+                    </div>
+                </section>
+                <div class="map-status" aria-live="polite">
+                    <p id="map-status">Caricamento della mappa…</p>
+                    <p id="tiles-status" hidden></p>
+                    <p id="trails-status">Caricamento sentieri…</p>
+                    <p id="poi-status">Caricamento punti d’interesse…</p>
+                </div>
+                <noscript><p class="map-no-script">Per visualizzare la mappa è necessario attivare JavaScript e disporre di una connessione a Internet.</p></noscript>
+                <div class="map-notice">
+                    <strong>Prima di partire</strong>
+                    <p>La traccia non certifica condizioni o percorribilità attuali. Rispetta segnaletica, accessi e disposizioni ufficiali; non usare questa mappa come unico strumento di navigazione.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <dialog class="map-guide-dialog" id="map-guide" aria-labelledby="map-guide-title" aria-describedby="map-guide-step-text">
+        <div class="map-guide-panel">
+            <p class="map-guide-count" id="map-guide-count">Passo 1 di 3</p>
+            <h2 id="map-guide-title">Come usare la mappa</h2>
+            <progress class="map-guide-progress" id="map-guide-progress" value="1" max="3" aria-label="Avanzamento della guida"></progress>
+            <p id="map-guide-step-text" aria-live="polite"></p>
+            <div class="map-guide-actions">
+                <button type="button" class="btn map-guide-secondary" id="map-guide-skip">Salta guida</button>
+                <div>
+                    <button type="button" class="btn map-guide-secondary" id="map-guide-back" hidden>Indietro</button>
+                    <button type="button" class="btn btn-primary" id="map-guide-next">Avanti</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer-grid">
+                <div class="site-footer-brand">
+                    <a class="site-footer-brand-name" href="index.html">Magona Explorer</a>
+                    <p>Una guida indipendente per conoscere la Macchia della Magona e viverla con rispetto.</p>
+                </div>
+                <nav class="site-footer-links" aria-label="Collegamenti rapidi">
+                    <h2>Esplora</h2>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="mappa.html">Mappa</a></li>
+                        <li><a href="sentieri.html">Sentieri</a></li>
+                        <li><a href="meteo.html">Meteo</a></li>
+                        <li><a href="servizi.html">Servizi</a></li>
+                        <li><a href="regolamento.html">Regolamento</a></li>
+                        <li><a href="privacy.html">Note legali e privacy</a></li>
+                    </ul>
+                </nav>
+                <div class="site-footer-feedback">
+                    <h2>In caso di emergenza</h2>
+                    <p>Numero unico europeo</p>
+                    <a class="emergency-number" href="tel:112">112</a>
+                </div>
+            </div>
+            <div class="site-footer-bottom"><p>Progetto indipendente, non ufficiale e senza fini di lucro, non affiliato a enti, parchi o amministrazioni. Contenuti a scopo informativo: verifica sempre le fonti ufficiali.</p></div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Percorso 2 Bis</name>
+	</metadata>
+	<trk>
+		<name>Percorso 2 Bis</name>
+		<trkseg>
+			<trkpt lat="43.26715" lon="10.61895"/>
+			<trkpt lat="43.26755" lon="10.61905"/>
+			<trkpt lat="43.26778" lon="10.61914"/>
+			<trkpt lat="43.26799" lon="10.61928"/>
+			<trkpt lat="43.26814" lon="10.61946"/>
+			<trkpt lat="43.26842" lon="10.61996"/>
+			<trkpt lat="43.26853" lon="10.62008"/>
+			<trkpt lat="43.26865" lon="10.62017"/>
+			<trkpt lat="43.26896" lon="10.62023"/>
+			<trkpt lat="43.27054" lon="10.62036"/>
+			<trkpt lat="43.27114" lon="10.62046"/>
+			<trkpt lat="43.27228" lon="10.62056"/>
+			<trkpt lat="43.27274" lon="10.62062"/>
+			<trkpt lat="43.27279" lon="10.62067"/>
+			<trkpt lat="43.27281" lon="10.62078"/>
+			<trkpt lat="43.27282" lon="10.6211"/>
+			<trkpt lat="43.27286" lon="10.6213"/>
+			<trkpt lat="43.27306" lon="10.62209"/>
+			<trkpt lat="43.27323" lon="10.62263"/>
+			<trkpt lat="43.2733" lon="10.62293"/>
+			<trkpt lat="43.27359" lon="10.62395"/>
+			<trkpt lat="43.27362" lon="10.62412"/>
+			<trkpt lat="43.27357" lon="10.62432"/>
+			<trkpt lat="43.27343" lon="10.62447"/>
+			<trkpt lat="43.27331" lon="10.62456"/>
+			<trkpt lat="43.27328" lon="10.62465"/>
+			<trkpt lat="43.2733" lon="10.6247"/>
+			<trkpt lat="43.27329" lon="10.62483"/>
+			<trkpt lat="43.27334" lon="10.62498"/>
+			<trkpt lat="43.27344" lon="10.62511"/>
+			<trkpt lat="43.27362" lon="10.62526"/>
+			<trkpt lat="43.27369" lon="10.62538"/>
+			<trkpt lat="43.27374" lon="10.62553"/>
+			<trkpt lat="43.27364" lon="10.62666"/>
+			<trkpt lat="43.27359" lon="10.62691"/>
+			<trkpt lat="43.27359" lon="10.6272"/>
+			<trkpt lat="43.27367" lon="10.62772"/>
+			<trkpt lat="43.27374" lon="10.62797"/>
+		</trkseg>
+	</trk>
+</gpx>

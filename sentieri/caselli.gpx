@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Caselli</name>
+	</metadata>
+	<trk>
+		<name>Caselli</name>
+		<trkseg>
+			<trkpt lat="43.23156" lon="10.72022"/>
+			<trkpt lat="43.23155" lon="10.72"/>
+			<trkpt lat="43.23158" lon="10.7199"/>
+			<trkpt lat="43.2318" lon="10.71971"/>
+			<trkpt lat="43.23188" lon="10.71962"/>
+			<trkpt lat="43.232" lon="10.71945"/>
+			<trkpt lat="43.23203" lon="10.7193"/>
+			<trkpt lat="43.23188" lon="10.71872"/>
+			<trkpt lat="43.2318" lon="10.71854"/>
+			<trkpt lat="43.23125" lon="10.71756"/>
+			<trkpt lat="43.23068" lon="10.71732"/>
+			<trkpt lat="43.23033" lon="10.71715"/>
+			<trkpt lat="43.23014" lon="10.71708"/>
+			<trkpt lat="43.23004" lon="10.71711"/>
+			<trkpt lat="43.22993" lon="10.71722"/>
+			<trkpt lat="43.22982" lon="10.71742"/>
+			<trkpt lat="43.22971" lon="10.71756"/>
+			<trkpt lat="43.22954" lon="10.71752"/>
+			<trkpt lat="43.22944" lon="10.71743"/>
+			<trkpt lat="43.22943" lon="10.71725"/>
+			<trkpt lat="43.22957" lon="10.71671"/>
+			<trkpt lat="43.2295" lon="10.71649"/>
+			<trkpt lat="43.2289" lon="10.71632"/>
+			<trkpt lat="43.22871" lon="10.7162"/>
+			<trkpt lat="43.22861" lon="10.71597"/>
+			<trkpt lat="43.22858" lon="10.71575"/>
+			<trkpt lat="43.22858" lon="10.71554"/>
+			<trkpt lat="43.22854" lon="10.71532"/>
+			<trkpt lat="43.22839" lon="10.71514"/>
+			<trkpt lat="43.2282" lon="10.71505"/>
+			<trkpt lat="43.22775" lon="10.71479"/>
+			<trkpt lat="43.22725" lon="10.71479"/>
+			<trkpt lat="43.22712" lon="10.71462"/>
+			<trkpt lat="43.22705" lon="10.71443"/>
+			<trkpt lat="43.22688" lon="10.71429"/>
+			<trkpt lat="43.2262" lon="10.71438"/>
+			<trkpt lat="43.22609" lon="10.71436"/>
+			<trkpt lat="43.22564" lon="10.71387"/>
+			<trkpt lat="43.22523" lon="10.71335"/>
+			<trkpt lat="43.22476" lon="10.71286"/>
+			<trkpt lat="43.22455" lon="10.71267"/>
+			<trkpt lat="43.2244" lon="10.71273"/>
+			<trkpt lat="43.22432" lon="10.71268"/>
+			<trkpt lat="43.22421" lon="10.71255"/>
+			<trkpt lat="43.22403" lon="10.71222"/>
+			<trkpt lat="43.22387" lon="10.712"/>
+			<trkpt lat="43.22374" lon="10.7119"/>
+			<trkpt lat="43.22361" lon="10.71174"/>
+			<trkpt lat="43.22353" lon="10.71148"/>
+			<trkpt lat="43.2233" lon="10.71056"/>
+			<trkpt lat="43.22317" lon="10.70966"/>
+			<trkpt lat="43.22312" lon="10.70918"/>
+			<trkpt lat="43.22317" lon="10.70876"/>
+			<trkpt lat="43.22346" lon="10.70767"/>
+			<trkpt lat="43.22342" lon="10.70753"/>
+			<trkpt lat="43.22331" lon="10.70746"/>
+			<trkpt lat="43.22298" lon="10.70767"/>
+			<trkpt lat="43.2227" lon="10.70758"/>
+			<trkpt lat="43.22208" lon="10.7071"/>
+			<trkpt lat="43.22167" lon="10.70653"/>
+			<trkpt lat="43.22132" lon="10.70592"/>
+			<trkpt lat="43.22104" lon="10.70558"/>
+			<trkpt lat="43.22091" lon="10.70528"/>
+			<trkpt lat="43.22084" lon="10.70499"/>
+			<trkpt lat="43.22091" lon="10.70468"/>
+			<trkpt lat="43.22109" lon="10.70423"/>
+			<trkpt lat="43.22113" lon="10.70407"/>
+		</trkseg>
+	</trk>
+</gpx>
