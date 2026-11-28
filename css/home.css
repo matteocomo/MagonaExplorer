@@ -165,3 +165,56 @@ footer.site-footer { padding: 2.5rem 1rem 1rem; background: var(--color-primary)
     .legal-toc { display: none; }
     .legal-content { border: 0; box-shadow: none; }
 }
+
+/* Avviso iniziale e consenso ai servizi esterni */
+body.dialog-open { overflow: hidden; }
+.entry-dialog {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; justify-content: center; align-items: center;
+    padding: 1rem; background: rgba(10, 28, 19, 0.97);
+    color: var(--color-text-light);
+}
+.entry-dialog[hidden] { display: none; }
+.entry-dialog-panel {
+    width: min(820px, 100%); max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--color-background);
+    color: var(--color-primary); border: 3px solid var(--color-accent);
+    border-radius: var(--border-radius); box-shadow: var(--shadow-heavy);
+}
+.entry-dialog-panel h2 { margin-bottom: 0.85rem; padding-bottom: 0.45rem; font-size: clamp(1.35rem, 4vw, 1.7rem); }
+.entry-dialog-content { display: grid; gap: 0.7rem; }
+.entry-dialog-summary { font-size: 0.95rem; line-height: 1.5; }
+.entry-consent {
+    padding: 0.85rem 1rem;
+    background: #edf5e8;
+    border: 1px solid #b9d4ac;
+    border-left: 4px solid var(--color-accent);
+    border-radius: 0.6rem;
+}
+.entry-consent h3 { margin-bottom: 0.4rem; font-size: 1.05rem; }
+.entry-consent p { font-size: 0.9rem; line-height: 1.5; }
+.entry-consent-services {
+    margin: 0.55rem 0 0; padding-left: 1.1rem;
+    font-size: 0.85rem; line-height: 1.45;
+    columns: 2; column-gap: 1.5rem;
+}
+.entry-consent-services li { margin-bottom: 0.3rem; break-inside: avoid; }
+.entry-consent-more { margin-top: 0.55rem; }
+.entry-consent-check {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.92rem; font-weight: 600; line-height: 1.45; cursor: pointer;
+}
+.entry-consent-check input {
+    width: 1.15rem; height: 1.15rem; margin-top: 0.15rem;
+    flex: 0 0 auto; accent-color: var(--color-link); cursor: pointer;
+}
+.entry-dialog-panel .btn { margin-top: 1rem; }
+.entry-dialog-panel .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+.entry-dialog-footnote { margin-top: 0.65rem; font-size: 0.78rem; line-height: 1.45; color: #485e4c; }
+.legal-content .btn { margin-top: 1rem; }
+@media (max-width: 680px) {
+    .entry-dialog-panel { padding: 1.15rem; }
+    .entry-dialog-summary { font-size: 0.9rem; }
+    .entry-consent-services { columns: 1; }
+}

@@ -1,6 +1,32 @@
 "use strict";
 
 (async () => {
+    // Le risorse della mappa arrivano da servizi esterni: attende il consenso
+    // raccolto dal banner iniziale prima di contattarli.
+    async function attendiConsenso() {
+        if (!window.MagonaConsent) {
+            await new Promise((resolve) => window.addEventListener("magona-consent-ready", resolve, { once: true }));
+        }
+        await window.MagonaConsent?.ready;
+    }
+
+    function caricaStileMappa() {
+        const url = "https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.css";
+        if (document.querySelector(`link[rel="stylesheet"][href="${url}"]`)) return Promise.resolve();
+        return new Promise((resolve) => {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = url;
+            link.integrity = "sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09";
+            link.crossOrigin = "anonymous";
+            link.addEventListener("load", resolve, { once: true });
+            link.addEventListener("error", resolve, { once: true });
+            document.head.append(link);
+        });
+    }
+
+    await attendiConsenso();
+
     const mapElement = document.getElementById("map");
     const mapLoading = document.getElementById("map-loading");
     const mapStatus = document.getElementById("map-status");
@@ -169,6 +195,7 @@
     }
 
     let maplibregl;
+    await caricaStileMappa();
     try {
         maplibregl = await import("https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.mjs");
     } catch (error) {

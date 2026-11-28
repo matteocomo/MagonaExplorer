@@ -5,6 +5,14 @@
 const LAT = 43.27;
 const LON = 10.60;
 
+// Open-Meteo riceve l'indirizzo IP: attende il consenso raccolto da site.js.
+async function attendiConsenso() {
+    if (!window.MagonaConsent) {
+        await new Promise((resolve) => window.addEventListener("magona-consent-ready", resolve, { once: true }));
+    }
+    await window.MagonaConsent?.ready;
+}
+
 const METEO_API = "https://api.open-meteo.com/v1/forecast";
 const CACHE_PREFIX = "magona-meteo-v1";
 const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minuti
@@ -358,6 +366,7 @@ async function caricaMeteoInterno(forzaAggiornamento = false) {
 // massimo una richiesta al minuto, attesa breve se una pagina viene abbandonata
 // durante il caricamento e 5 minuti di pausa dopo un errore.
 async function caricaMeteo(forzaAggiornamento = false) {
+    await attendiConsenso();
     if (richiestaInCorso) return richiestaInCorso;
     const promessa = caricaMeteoInterno(forzaAggiornamento);
     richiestaInCorso = promessa;

@@ -6,8 +6,8 @@
     <meta name="description" content="Note legali, privacy, cookie e crediti di Magona Explorer, guida indipendente alla Macchia della Magona.">
     <meta name="theme-color" content="#183128">
     <title>Note legali e privacy — Magona Explorer</title>
-    <link rel="stylesheet" href="css/home.css">
-    <script src="js/site.js" defer></script>
+    <link rel="stylesheet" href="css/home.css?v=consent-1">
+    <script src="js/site.js?v=consent-1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -52,7 +52,7 @@
     <main id="contenuto">
         <section class="legal-page container" aria-labelledby="legal-title">
             <h1 id="legal-title">Note legali e privacy</h1>
-            <p class="legal-intro">Informazioni sul progetto, sui servizi esterni e sui contenuti. Ultimo aggiornamento: 25 novembre 2026.</p>
+            <p class="legal-intro">Informazioni sul progetto, sui servizi esterni e sui contenuti. Ultimo aggiornamento: 28 novembre 2026.</p>
 
             <div class="legal-layout">
                 <nav class="legal-toc" aria-label="Indice della pagina">
@@ -103,7 +103,9 @@
 
                 <h2 id="cookie">Cookie e memoria locale</h2>
                 <p>Questo sito <strong>non usa cookie</strong> e non contiene strumenti di analytics, pubblicità o profilazione. Nella home e nella pagina meteo viene usata la memoria locale del browser (<code>localStorage</code>) per conservare una copia temporanea dei dati Open-Meteo, con la chiave <code>magona-meteo-v1:43.27,10.6</code>, e solo l’orario e l’esito dell’ultima richiesta con la chiave <code>magona-meteo-v1:stato-richiesta</code>. La copia non contiene identificatori personali, viene considerata valida per 30 minuti e serve solo a evitare richieste ripetute. Puoi cancellarla dalle impostazioni del browser (“Dati dei siti” / “Memoria locale”).</p>
-                <p>Poiché non ci sono cookie di profilazione o tracciamento, non viene mostrato un banner cookie. Il sito non imposta cookie; eventuali cookie o memorizzazioni gestiti dai domini esterni (OpenFreeMap, Esri/ArcGIS, unpkg, Open-Meteo, AWS, Photon) sono disciplinati dalle rispettive informative. Se in futuro verranno aggiunti servizi che usano cookie o strumenti di tracciamento, la presente pagina sarà aggiornata e, se necessario, sarà richiesto il consenso.</p>
+                <p>La conferma dell’avviso iniziale è salvata con la chiave <code>magona_entry_notice_v1</code>. Finché non viene accettato, mappa, meteo e ricerca luoghi non avviano le richieste ai servizi esterni; il resto del sito è consultabile e questa pagina resta sempre accessibile senza accettare.</p>
+                <p>Il sito non imposta cookie; eventuali cookie o memorizzazioni gestiti dai domini esterni (OpenFreeMap, Esri/ArcGIS, unpkg, Open-Meteo, AWS, Photon) sono disciplinati dalle rispettive informative. Se in futuro verranno aggiunti servizi che usano cookie o strumenti di tracciamento, la presente pagina sarà aggiornata e, se necessario, sarà richiesto un consenso specifico.</p>
+                <button type="button" class="btn btn-primary" id="reset-consent">Rivedi l’avviso su cookie e servizi esterni</button>
 
                 <h2 id="disclaimer">Disclaimer e sicurezza</h2>
                 <div class="legal-callout">
@@ -153,7 +155,7 @@
 
                 <h2 id="segnalazioni">Segnalazioni e contatti</h2>
                 <p>Per segnalare un errore, una traccia non percorribile, un’attribuzione mancante o un problema di privacy scrivi a <span class="legal-placeholder">[INDIRIZZO EMAIL]</span>.</p>
-                <p class="legal-meta">Ultimo aggiornamento: 25 novembre 2026. Questa pagina può essere aggiornata; la data indica la versione vigente.</p>
+                <p class="legal-meta">Ultimo aggiornamento: 28 novembre 2026. Questa pagina può essere aggiornata; la data indica la versione vigente.</p>
                 </div>
             </div>
         </section>
