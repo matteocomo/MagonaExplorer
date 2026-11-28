@@ -1,6 +1,11 @@
 "use strict";
 
 (async () => {
+    const t = (testo, variabili) => window.MagonaI18n
+        ? window.MagonaI18n.t(testo, variabili)
+        : testo;
+    const i18n = window.MagonaI18n;
+
     // Le risorse della mappa arrivano da servizi esterni: attende il consenso
     // raccolto dal banner iniziale prima di contattarli.
     async function attendiConsenso() {
@@ -70,7 +75,7 @@
 
     const mapBounds = [10.30, 43.00, 11.00, 43.50];
     const satelliteTileSize = 256;
-    const satelliteAttribution = 'Immagini: <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Maxar, Earthstar Geographics';
+    const satelliteAttribution = `${t("Immagini:")} <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Maxar, Earthstar Geographics`;
     const satelliteTileRoot = "https://server.arcgisonline.com/ArcGIS/rest/services";
     const satelliteImageryTile = `${satelliteTileRoot}/World_Imagery/MapServer/tile/{z}/{y}/{x}`;
     const satelliteRasterSource = (path) => ({
@@ -174,6 +179,13 @@
         return { data: await response.json(), url: response.url };
     }
 
+    function conLingua(href) {
+        if (!i18n || i18n.lang !== "en") return href;
+        const url = new URL(href, window.location.href);
+        url.searchParams.set("lang", "en");
+        return url.href;
+    }
+
     let mapLoadingTimer = null;
 
     function hideMapLoading() {
@@ -200,7 +212,7 @@
         maplibregl = await import("https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.mjs");
     } catch (error) {
         hideMapLoading();
-        showError(mapStatus, "La libreria della mappa non è disponibile.", error);
+        showError(mapStatus, t("La libreria della mappa non è disponibile."), error);
         return;
     }
 
@@ -649,7 +661,7 @@
             maxzoom: 13,
             tileSize: 256,
             encoding: "terrarium",
-            attribution: 'Rilievo: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Terrain Tiles on AWS</a> (Mapzen)'
+            attribution: `${t("Rilievo:")} <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Terrain Tiles on AWS</a> (Mapzen)`
         });
     }
 
@@ -707,7 +719,7 @@
             }
             if (mapStatus.classList.contains("error")) {
                 mapStatus.classList.remove("error");
-                mapStatus.textContent = "Mappa pronta.";
+                mapStatus.textContent = t("Mappa pronta.");
             }
             updateMenuSummary();
         } catch (error) {
@@ -716,7 +728,7 @@
             terrain3dSettings.hidden = true;
             disableTerrain(true);
             refreshSelectionPulse();
-            mapStatus.textContent = "Terreno 3D non disponibile. Controlla la connessione e riprova.";
+            mapStatus.textContent = t("Terreno 3D non disponibile. Controlla la connessione e riprova.");
             mapStatus.classList.add("error");
             updateMenuSummary();
         }
@@ -753,7 +765,7 @@
     function styleMapPopup(popup) {
         popup.addClassName("map-place-popup");
         const closeButton = popup.getElement()?.querySelector(".maplibregl-popup-close-button");
-        closeButton?.setAttribute("aria-label", "Chiudi");
+        closeButton?.setAttribute("aria-label", t("Chiudi"));
     }
 
     function createMapPopup(lngLat, content, key = null) {
@@ -831,33 +843,39 @@
         content.className = "map-place-popup-trail";
         content.style.setProperty("--trail-color", trail.color);
         const heading = document.createElement("strong");
-        heading.textContent = metadata.name;
+        heading.textContent = t(metadata.name);
         const type = document.createElement("div");
         type.className = "map-place-popup-type";
-        type.textContent = `Sentiero · ${(metadata.area || "Macchia della Magona").split(",")[0]}`;
+        type.textContent = t("Sentiero · {area}", {
+            area: (metadata.area || "Macchia della Magona").split(",")[0]
+        });
         const actions = document.createElement("div");
         actions.className = "map-place-popup-actions";
         const length = document.createElement("div");
         length.className = "map-place-popup-length";
         const lengthValue = document.createElement("span");
-        lengthValue.textContent = Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 });
+        lengthValue.textContent = i18n
+            ? i18n.number(Number(metadata.computed.lengthKm), { maximumFractionDigits: 2 })
+            : Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 });
         const lengthUnit = document.createElement("small");
         lengthUnit.textContent = "km";
         length.append(lengthValue, lengthUnit);
         const link = document.createElement("a");
         link.className = "btn btn-primary map-place-popup-button";
-        link.href = `sentieri/${encodeURIComponent(metadata.id)}.html`;
-        link.textContent = "Dettagli";
-        link.setAttribute("aria-label", `Dettagli di ${metadata.name}`);
+        link.href = conLingua(`sentieri/${encodeURIComponent(metadata.id)}.html`);
+        link.textContent = t("Dettagli");
+        link.setAttribute("aria-label", t("Dettagli di {nome}", { nome: t(metadata.name) }));
         actions.append(length, link);
         const meta = document.createElement("small");
         const difficulty = metadata.sourceMetrics.difficulty;
         const difficultyLabel = /^non indicata$/i.test(difficulty) ?
-            "Difficoltà non indicata" : `Difficoltà ${difficulty}`;
+            t("Difficoltà non indicata") :
+            t("Difficoltà {difficolta}", { difficolta: t(difficulty) });
         const typeLabel = [metadata.sourceMetrics.type, metadata.sourceMetrics.bikeType]
             .filter((value) => typeof value === "string" && value)
+            .map((value) => t(value))
             .join(" · ");
-        meta.textContent = `${difficultyLabel} · ${typeLabel} · ${metadata.sourceMetrics.status}`;
+        meta.textContent = `${difficultyLabel} · ${typeLabel} · ${t(metadata.sourceMetrics.status)}`;
         content.append(heading, type, actions, meta);
         return content;
     }
@@ -917,8 +935,8 @@
             const title = feature.properties?.nome;
             if (!details || typeof title !== "string" || title.length === 0) return;
             const description = typeof feature.properties.descrizione === "string" ?
-                feature.properties.descrizione : details.label;
-            content = popupElement(title, description, null, null, details.label);
+                t(feature.properties.descrizione) : t(details.label);
+            content = popupElement(title, description, null, null, t(details.label));
             content.classList.add("map-place-popup-poi");
             content.style.setProperty("--poi-color", details.color);
             key = `poi:${category}:${title}`;
@@ -1000,8 +1018,9 @@
             updateCounts();
             updateTrailLabels();
             trailsStatus.textContent = failures.length ?
-                `Sentieri caricati con errori nei dati: ${failures.join(", ")}.` :
-                trails.length === 1 ? "È stato caricato 1 sentiero." : `Sono stati caricati ${trails.length} sentieri.`;
+                t("Sentieri caricati con errori nei dati: {elenco}.", { elenco: failures.join(", ") }) :
+                trails.length === 1 ? t("È stato caricato 1 sentiero.") :
+                    t("Sono stati caricati {numero} sentieri.", { numero: trails.length });
             if (failures.length) trailsStatus.classList.add("error");
 
             const allBounds = new maplibregl.LngLatBounds();
@@ -1011,10 +1030,12 @@
             setInitialView(requested ? requested.bounds : allBounds);
             if (requested) {
                 selectTrail(requested);
-                trailsStatus.textContent += ` Percorso evidenziato: ${requested.metadata.name}.`;
+                trailsStatus.textContent += t(" Percorso evidenziato: {nome}.", {
+                    nome: t(requested.metadata.name)
+                });
             }
         } catch (error) {
-            showError(trailsStatus, "Impossibile caricare i sentieri.", error);
+            showError(trailsStatus, t("Impossibile caricare i sentieri."), error);
         }
     }
 
@@ -1042,10 +1063,10 @@
             if (source) source.setData(poiData);
             updateCounts();
             poiStatus.textContent = poiData.features.length === 0 ?
-                "Nessun punto d’interesse è ancora disponibile." :
-                `Sono stati caricati ${poiData.features.length} punti d’interesse.`;
+                t("Nessun punto d’interesse è ancora disponibile.") :
+                t("Sono stati caricati {numero} punti d’interesse.", { numero: poiData.features.length });
         } catch (error) {
-            showError(poiStatus, "Impossibile caricare i punti d’interesse.", error);
+            showError(poiStatus, t("Impossibile caricare i punti d’interesse."), error);
         }
     }
 
@@ -1060,10 +1081,10 @@
         attributionControl: { compact: false },
         cooperativeGestures: true,
         locale: {
-            "AttributionControl.ToggleAttribution": "Mostra le attribuzioni",
-            "NavigationControl.ZoomIn": "Ingrandisci",
-            "NavigationControl.ZoomOut": "Riduci",
-            "NavigationControl.ResetBearing": "Ripristina l’orientamento a nord"
+            "AttributionControl.ToggleAttribution": t("Mostra le attribuzioni"),
+            "NavigationControl.ZoomIn": t("Ingrandisci"),
+            "NavigationControl.ZoomOut": t("Riduci"),
+            "NavigationControl.ResetBearing": t("Ripristina l’orientamento a nord")
         }
     });
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
@@ -1075,12 +1096,12 @@
     map.on("error", (event) => {
         console.error("Errore di caricamento della mappa.", event.error || event);
         if (!styleReady) {
-            mapStatus.textContent = "Errore nel caricamento dello stile o dei dati cartografici.";
+            mapStatus.textContent = t("Errore nel caricamento dello stile o dei dati cartografici.");
             mapStatus.classList.add("error");
             styleSelect.disabled = false;
             hideMapLoading();
         } else if (!tilesStatus.textContent) {
-            tilesStatus.textContent = "Alcuni dati cartografici non sono stati caricati.";
+            tilesStatus.textContent = t("Alcuni dati cartografici non sono stati caricati.");
             tilesStatus.hidden = false;
             tilesStatus.classList.add("error");
         }
@@ -1089,7 +1110,7 @@
     map.on("style.load", () => {
         map.once("idle", hideMapLoading);
         styleReady = true;
-        mapStatus.textContent = "Mappa pronta.";
+        mapStatus.textContent = t("Mappa pronta.");
         mapStatus.classList.remove("error");
         styleSelect.disabled = false;
         filters.disabled = false;
@@ -1115,8 +1136,12 @@
         if (initialBounds) map.fitBounds(initialBounds, { padding: 48, maxZoom: 15, duration: 0 });
     });
 
+    function numeroLocale(valore) {
+        return i18n ? i18n.number(Number(valore)) : Number(valore).toLocaleString("it-IT");
+    }
+
     function updateTerrainExaggerationLabel() {
-        terrainExaggerationValue.value = `${Number(terrainExaggerationInput.value).toLocaleString("it-IT")}×`;
+        terrainExaggerationValue.value = `${numeroLocale(terrainExaggerationInput.value)}×`;
     }
 
     function scheduleTerrainUpdate() {
@@ -1131,9 +1156,14 @@
         const activeCount = Object.values(visibility).filter(Boolean).length;
         const styleName = styleNames[currentStyle] || currentStyle;
         const terrainLabel = terrain3dInput.checked
-            ? ` · 3D ${Number(terrainExaggerationInput.value).toLocaleString("it-IT")}×`
+            ? t(" · 3D {valore}×", { valore: numeroLocale(terrainExaggerationInput.value) })
             : "";
-        menuCurrent.textContent = `${styleName}${terrainLabel} · ${activeCount} ${activeCount === 1 ? "livello attivo" : "livelli attivi"}`;
+        menuCurrent.textContent = t("{stile}{rilievo} · {conteggio} {livelli}", {
+            stile: styleName,
+            rilievo: terrainLabel,
+            conteggio: activeCount,
+            livelli: activeCount === 1 ? t("livello attivo") : t("livelli attivi")
+        });
         for (const [category, visible] of Object.entries(visibility)) {
             mapLegend.querySelector(`[data-legend="${category}"]`).hidden = !visible;
         }
@@ -1141,7 +1171,7 @@
     }
 
     function normalizeSearch(text) {
-        return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("it-IT");
+        return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(i18n ? i18n.locale : "it-IT");
     }
 
     function insideMapBounds(coordinates) {
@@ -1176,12 +1206,15 @@
     }
 
     function renderGuideStep() {
-        guideCount.textContent = `Passo ${guideStep + 1} di ${guideSteps.length}`;
+        guideCount.textContent = t("Passo {passo} di {totale}", {
+            passo: guideStep + 1,
+            totale: guideSteps.length
+        });
         guideProgress.max = guideSteps.length;
         guideProgress.value = guideStep + 1;
-        guideStepText.textContent = guideSteps[guideStep];
+        guideStepText.textContent = t(guideSteps[guideStep]);
         guideBackButton.hidden = guideStep === 0;
-        guideNextButton.textContent = guideStep === guideSteps.length - 1 ? "Esplora" : "Avanti";
+        guideNextButton.textContent = guideStep === guideSteps.length - 1 ? t("Esplora") : t("Avanti");
     }
 
     function openGuide() {
@@ -1277,13 +1310,15 @@
     function localSearchResults(query) {
         const matches = (name) => normalizeSearch(name).includes(query);
         const trailResults = trails.filter((trail) => matches(trail.metadata.name)).map((trail) => ({
-            name: trail.metadata.name,
-            detail: "Sentiero · dati del sito",
+            name: t(trail.metadata.name),
+            detail: t("Sentiero · dati del sito"),
             trail
         }));
         const poiResults = poiData.features.filter((feature) => matches(feature.properties.nome)).map((feature) => ({
             name: feature.properties.nome,
-            detail: `${poiCategories[feature.properties.categoria].label} · dati del sito`,
+            detail: t("{categoria} · dati del sito", {
+                categoria: t(poiCategories[feature.properties.categoria].label)
+            }),
             category: feature.properties.categoria,
             coordinates: feature.geometry.coordinates
         }));
@@ -1314,7 +1349,9 @@
                 .join(", ");
             return {
                 name: properties.name,
-                detail: `Luogo · ${area ? `${area} · ` : ""}OpenStreetMap / Photon`,
+                detail: t("Luogo · {area}OpenStreetMap / Photon", {
+                    area: area ? `${area} · ` : ""
+                }),
                 coordinates: feature.geometry.coordinates.slice(0, 2)
             };
         });
@@ -1333,12 +1370,12 @@
         searchStatus.classList.remove("error");
         if (query.length < 2) {
             renderSearchResults([]);
-            searchStatus.textContent = "Inserisci almeno 2 caratteri.";
+            searchStatus.textContent = t("Inserisci almeno 2 caratteri.");
             return;
         }
         const local = localSearchResults(normalizeSearch(query));
         renderSearchResults(local);
-        searchStatus.textContent = "Ricerca dei luoghi in corso…";
+        searchStatus.textContent = t("Ricerca dei luoghi in corso…");
         const controller = new AbortController();
         searchController = controller;
         try {
@@ -1346,15 +1383,17 @@
             if (version !== searchVersion) return;
             const results = [...local, ...places];
             renderSearchResults(results);
-            searchStatus.textContent = results.length ?
-                `${results.length} ${results.length === 1 ? "risultato" : "risultati"}. Seleziona un risultato per vederlo sulla mappa.` :
-                "Nessun risultato trovato.";
+            searchStatus.textContent = results.length === 1
+                ? t("1 risultato. Seleziona un risultato per vederlo sulla mappa.")
+                : results.length
+                    ? t("{numero} risultati. Seleziona un risultato per vederlo sulla mappa.", { numero: results.length })
+                    : t("Nessun risultato trovato.");
         } catch (error) {
             if (version !== searchVersion) return;
             console.error("Ricerca dei luoghi non disponibile.", error);
-            searchStatus.textContent = local.length ?
-                "Ricerca dei luoghi non disponibile. Sono mostrati solo i risultati locali." :
-                "Ricerca dei luoghi non disponibile. Riprova più tardi.";
+            searchStatus.textContent = local.length
+                ? t("Ricerca dei luoghi non disponibile. Sono mostrati solo i risultati locali.")
+                : t("Ricerca dei luoghi non disponibile. Riprova più tardi.");
             searchStatus.classList.add("error");
         } finally {
             if (searchController === controller) searchController = null;
@@ -1455,7 +1494,7 @@
         terrainControls.disabled = true;
         terrain3dInput.disabled = true;
         terrainExaggerationInput.disabled = true;
-        mapStatus.textContent = "Caricamento dello stile della mappa…";
+        mapStatus.textContent = t("Caricamento dello stile della mappa…");
         mapStatus.classList.remove("error");
         tilesStatus.hidden = true;
         tilesStatus.textContent = "";
@@ -1511,13 +1550,13 @@
 
     locationButton.addEventListener("click", () => {
         if (!navigator.geolocation) {
-            reportLocationMessage("Questo browser non supporta la geolocalizzazione.", true);
+            reportLocationMessage(t("Questo browser non supporta la geolocalizzazione."), true);
             return;
         }
         locationButton.disabled = true;
         locationButton.classList.add("is-loading");
         locationButton.setAttribute("aria-busy", "true");
-        reportLocationMessage("Richiesta della posizione…");
+        reportLocationMessage(t("Richiesta della posizione…"));
         navigator.geolocation.getCurrentPosition(
             (position) => {
                 const center = [position.coords.longitude, position.coords.latitude];
@@ -1542,11 +1581,11 @@
 
                 const accuracy = Number(position.coords.accuracy);
                 const accuracyText = Number.isFinite(accuracy) && accuracy > 0
-                    ? `Precisione ±${Math.round(accuracy).toLocaleString("it-IT")} m`
-                    : "Rilevata su richiesta";
+                    ? t("Precisione ±{metri} m", { metri: numeroLocale(Math.round(accuracy)) })
+                    : t("Rilevata su richiesta");
                 const content = popupElement(
-                    "La tua posizione",
-                    "La posizione non viene salvata e potrebbe non essere precisa al 100%.",
+                    t("La tua posizione"),
+                    t("La posizione non viene salvata e potrebbe non essere precisa al 100%."),
                     null,
                     null,
                     accuracyText
@@ -1574,14 +1613,14 @@
                 locationButton.classList.add("is-active");
                 locationButton.removeAttribute("aria-busy");
                 locationButton.disabled = false;
-                reportLocationMessage("Mappa centrata sulla tua posizione; potrebbe non essere precisa al 100%. La posizione non viene salvata.");
+                reportLocationMessage(t("Mappa centrata sulla tua posizione; potrebbe non essere precisa al 100%. La posizione non viene salvata."));
             },
             (error) => {
                 const message = error.code === error.PERMISSION_DENIED
-                    ? "Posizione non condivisa: autorizza la geolocalizzazione se vuoi usare questa funzione."
+                    ? t("Posizione non condivisa: autorizza la geolocalizzazione se vuoi usare questa funzione.")
                     : error.code === error.POSITION_UNAVAILABLE
-                        ? "Posizione non disponibile in questo momento."
-                        : "Richiesta della posizione scaduta. Riprova.";
+                        ? t("Posizione non disponibile in questo momento.")
+                        : t("Richiesta della posizione scaduta. Riprova.");
                 reportLocationMessage(message, true);
                 locationButton.classList.remove("is-loading");
                 locationButton.removeAttribute("aria-busy");
@@ -1593,8 +1632,10 @@
 
     function updateGestureHintText() {
         gestureHintText.textContent = coarsePointer.matches
-            ? "Usa due dita per spostare e ingrandire la mappa"
-            : `Usa ${isMacPlatform ? "⌘" : "Ctrl"} e la rotellina per ingrandire la mappa`;
+            ? t("Usa due dita per spostare e ingrandire la mappa")
+            : t("Usa {tasto} e la rotellina per ingrandire la mappa", {
+                tasto: isMacPlatform ? "⌘" : "Ctrl"
+            });
     }
 
     function hideGestureHint() {
@@ -1628,10 +1669,10 @@
         if (expanded) hideGestureHint();
         expandButton.setAttribute("aria-expanded", String(expanded));
         expandButton.setAttribute("aria-pressed", String(expanded));
-        expandLabel.textContent = expanded ? "Riduci mappa" : "Espandi mappa";
+        expandLabel.textContent = expanded ? t("Riduci mappa") : t("Espandi mappa");
         expandButton.setAttribute("aria-label", expandLabel.textContent);
-        expandButton.title = expanded ? "Torna alle dimensioni normali della mappa" :
-            "Espandi la mappa senza nascondere la barra del browser";
+        expandButton.title = expanded ? t("Torna alle dimensioni normali della mappa") :
+            t("Espandi la mappa senza nascondere la barra del browser");
         window.requestAnimationFrame(() => map?.resize());
         if (expanded) {
             closeButton.focus();

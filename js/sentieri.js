@@ -1,12 +1,23 @@
 "use strict";
 
 (() => {
+    const t = (testo, variabili) => window.MagonaI18n
+        ? window.MagonaI18n.t(testo, variabili)
+        : testo;
+    const i18n = window.MagonaI18n;
     const trailList = document.getElementById("trail-list");
     const status = document.getElementById("trail-list-status");
     const SVG_NS = "http://www.w3.org/2000/svg";
     const PREVIEW_WIDTH = 400;
     const PREVIEW_HEIGHT = 300;
     const PREVIEW_PADDING = 34;
+
+    function conLingua(href) {
+        if (!i18n || i18n.lang !== "en") return href;
+        const url = new URL(href, window.location.href);
+        url.searchParams.set("lang", "en");
+        return url.href;
+    }
 
     function showError(message, error) {
         console.error(message, error);
@@ -157,17 +168,22 @@
         badge.className = "badge";
         const difficulty = metadata.sourceMetrics.difficulty;
         badge.textContent = /^non indicata$/i.test(difficulty) ?
-            "Difficoltà non indicata" : `Difficoltà ${difficulty}`;
+            t("Difficoltà non indicata") : t("Difficoltà {difficolta}", { difficolta: t(difficulty) });
 
         const title = document.createElement("h2");
-        title.textContent = metadata.name;
+        title.textContent = t(metadata.name);
 
-        const length = Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 });
+        const length = i18n
+            ? i18n.number(Number(metadata.computed.lengthKm), { maximumFractionDigits: 2 })
+            : Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 });
         const bikeType = metadata.sourceMetrics.bikeType;
         const summary = document.createElement("p");
         summary.className = "trail-list-summary";
-        summary.textContent = `${length} km calcolati · ${metadata.sourceMetrics.type}` +
-            (typeof bikeType === "string" && bikeType ? ` · ${bikeType}` : "");
+        summary.textContent = t("{lunghezza} km calcolati · {tipologia}{bici}", {
+            lunghezza: length,
+            tipologia: t(metadata.sourceMetrics.type),
+            bici: typeof bikeType === "string" && bikeType ? ` · ${t(bikeType)}` : ""
+        });
 
         body.append(badge, title);
 
@@ -183,17 +199,17 @@
         if (typeof metadata.description === "string" && metadata.description) {
             const description = document.createElement("p");
             description.className = "trail-list-description";
-            description.textContent = metadata.description;
+            description.textContent = t(metadata.description);
             body.append(description);
         }
 
         const actions = document.createElement("div");
         actions.className = "trail-card-actions";
-        const detailsUrl = `sentieri/${encodeURIComponent(metadata.id)}.html`;
-        const mapUrl = `mappa.html?trail=${encodeURIComponent(metadata.id)}`;
+        const detailsUrl = conLingua(`sentieri/${encodeURIComponent(metadata.id)}.html`);
+        const mapUrl = conLingua(`mappa.html?trail=${encodeURIComponent(metadata.id)}`);
         actions.append(
-            makeLink("Apri la scheda", detailsUrl, "btn btn-primary"),
-            makeLink("Vedi sulla mappa", mapUrl, "btn btn-secondary")
+            makeLink(t("Apri la scheda"), detailsUrl, "btn btn-primary"),
+            makeLink(t("Vedi sulla mappa"), mapUrl, "btn btn-secondary")
         );
         body.append(actions);
         card.append(body);
@@ -218,11 +234,12 @@
             }
             if (trailList.children.length === 0) throw new Error("Nessuna scheda valida è stata caricata.");
             status.textContent = failures.length ?
-                `Schede caricate con errori nei dati: ${failures.join(", ")}.` :
-                trailList.children.length === 1 ? "È disponibile 1 percorso." : `Sono disponibili ${trailList.children.length} percorsi.`;
+                t("Schede caricate con errori nei dati: {elenco}.", { elenco: failures.join(", ") }) :
+                trailList.children.length === 1 ? t("È disponibile 1 percorso.") :
+                    t("Sono disponibili {numero} percorsi.", { numero: trailList.children.length });
             if (failures.length) status.classList.add("error");
         } catch (error) {
-            showError("Impossibile caricare le schede dei sentieri.", error);
+            showError(t("Impossibile caricare le schede dei sentieri."), error);
         }
     }
 

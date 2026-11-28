@@ -6,10 +6,12 @@
     <meta name="description" content="Una guida indipendente e gratuita al ciclismo nella Macchia della Magona, a Bibbona: mappa, sentieri, meteo, servizi e sicurezza.">
     <meta name="theme-color" content="#183128">
     <title>Magona Explorer — Guida indipendente alla Macchia della Magona</title>
-    <link rel="stylesheet" href="css/home.css?v=consent-1">
-    <script src="js/site.js?v=consent-1" defer></script>
-    <script src="js/weather.js?v=consent-1" defer></script>
-    <script src="js/home.js" defer></script>
+    <link rel="stylesheet" href="css/home.css?v=i18n-1">
+    <script src="i18n/en.js?v=i18n-1" defer></script>
+    <script src="js/i18n.js?v=i18n-1" defer></script>
+    <script src="js/site.js?v=i18n-1" defer></script>
+    <script src="js/weather.js?v=i18n-1" defer></script>
+    <script src="js/home.js?v=i18n-1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -24,6 +26,10 @@
                     <p>Una guida indipendente al territorio</p>
                 </div>
             </div>
+            <nav class="lang-switch" aria-label="Lingua / Language" data-i18n-ignore>
+                <a href="?lang=it" data-lang="it" hreflang="it" lang="it" title="Italiano" aria-label="Italiano">IT</a>
+                <a href="?lang=en" data-lang="en" hreflang="en" lang="en" title="English" aria-label="English">EN</a>
+            </nav>
             <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="site-menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
@@ -67,7 +73,7 @@
                 <div id="weather-result" aria-live="polite">
                     <p class="weather-loading">Caricamento delle condizioni meteo…</p>
                 </div>
-                <noscript><p class="weather-note">Attiva JavaScript per consultare le condizioni meteo.</p></noscript>
+                <noscript><p class="weather-note">Attiva JavaScript per consultare le condizioni meteo.<br><span lang="en">Enable JavaScript to view the weather conditions.</span></p></noscript>
                 <p class="weather-note">Stima indicativa basata sulla pioggia delle ultime 48 ore, non una rilevazione del terreno. Verifica sempre sul posto.</p>
                 <p class="weather-action"><a class="btn btn-primary weather-button" href="meteo.html">Meteo completo e stato del terreno <span aria-hidden="true">→</span></a></p>
                 <p class="weather-source">Dati: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (<a href="https://open-meteo.com/en/license" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · elaborazione del progetto</p>

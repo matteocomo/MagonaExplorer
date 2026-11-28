@@ -1,16 +1,34 @@
 "use strict";
 
 (() => {
+    const t = (testo, variabili) => window.MagonaI18n
+        ? window.MagonaI18n.t(testo, variabili)
+        : testo;
+    const i18n = window.MagonaI18n;
+    const LOCALE = i18n ? i18n.locale : "it-IT";
     const SVG_NS = "http://www.w3.org/2000/svg";
     const CIRCONFERENZA_GAUGE = 2 * Math.PI * 52;
-    const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
-    const GIORNI_BREVI = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
-    const MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 
-    const NUMERO_0 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
-    const NUMERO_1 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
-    const NUMERO_2 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 });
-    const FORMATO_AGGIORNAMENTO = new Intl.DateTimeFormat("it-IT", {
+    function nomiGiorni(stile) {
+        const formatter = new Intl.DateTimeFormat(LOCALE, { weekday: stile, timeZone: "UTC" });
+        return Array.from({ length: 7 }, (_, indice) =>
+            formatter.format(new Date(Date.UTC(2024, 0, 7 + indice))));
+    }
+
+    function nomiMesi() {
+        const formatter = new Intl.DateTimeFormat(LOCALE, { month: "short", timeZone: "UTC" });
+        return Array.from({ length: 12 }, (_, indice) =>
+            formatter.format(new Date(Date.UTC(2024, indice, 15))));
+    }
+
+    const GIORNI = nomiGiorni("long");
+    const GIORNI_BREVI = nomiGiorni("short");
+    const MESI = nomiMesi();
+
+    const NUMERO_0 = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 });
+    const NUMERO_1 = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
+    const NUMERO_2 = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
+    const FORMATO_AGGIORNAMENTO = new Intl.DateTimeFormat(LOCALE, {
         timeZone: "Europe/Rome",
         day: "2-digit",
         month: "short",
@@ -143,8 +161,10 @@
 
     function descrizioneMeteo(codice) {
         const numeroCodice = numero(codice);
-        if (numeroCodice === null) return { label: "Dato non disponibile", icon: "cloud" };
-        return CODICI_METEO[Math.round(numeroCodice)] ?? { label: "Condizioni variabili", icon: "cloud" };
+        const base = numeroCodice === null
+            ? { label: "Dato non disponibile", icon: "cloud" }
+            : CODICI_METEO[Math.round(numeroCodice)] ?? { label: "Condizioni variabili", icon: "cloud" };
+        return { label: t(base.label), icon: base.icon };
     }
 
     function classeLivello(livello) {
@@ -186,7 +206,7 @@
     }
 
     function etichettaOra(oraIso, oraCorrente, dataCorrente) {
-        if (oraIso === oraCorrente) return "Adesso";
+        if (oraIso === oraCorrente) return t("Adesso");
         const ora = oraIso.slice(11, 16);
         if (oraIso.slice(0, 10) === dataCorrente) return ora;
         const data = dataDaStringa(oraIso.slice(0, 10));
@@ -210,7 +230,10 @@
         const valore = Math.max(0, Math.min(100, Math.round(numero(punteggio) ?? 0)));
         const gauge = crea("div", `terrain-gauge ${classeLivello(livelloFango)}`);
         gauge.setAttribute("role", "img");
-        gauge.setAttribute("aria-label", `Punteggio fango ${valore} su 100. Livello: ${livello}.`);
+        gauge.setAttribute("aria-label", t("Punteggio fango {valore} su 100. Livello: {livello}.", {
+            valore,
+            livello: t(livello)
+        }));
 
         const svg = document.createElementNS(SVG_NS, "svg");
         svg.setAttribute("viewBox", "0 0 120 120");
@@ -234,7 +257,7 @@
         const centro = crea("div", "terrain-gauge-center");
         centro.append(
             crea("span", "gauge-number", String(valore)),
-            crea("span", "gauge-caption", "Punteggio fango")
+            crea("span", "gauge-caption", t("Punteggio fango"))
         );
         gauge.append(svg, centro);
         return gauge;
@@ -242,7 +265,7 @@
 
     function creaDettaglio(etichetta, valore) {
         const dettaglio = crea("div", "terrain-detail");
-        dettaglio.append(crea("dt", null, etichetta), crea("dd", null, valore));
+        dettaglio.append(crea("dt", null, t(etichetta)), crea("dd", null, valore));
         return dettaglio;
     }
 
@@ -266,7 +289,10 @@
             "Asciugatura stimata",
             puntiAsciugatura === null
                 ? formattaMm(asciugatura.mm)
-                : `${formattaMm(asciugatura.mm)} (−${formattaNumero(puntiAsciugatura, NUMERO_1)} punti)`
+                : t("{mm} (−{punti} punti)", {
+                    mm: formattaMm(asciugatura.mm),
+                    punti: formattaNumero(puntiAsciugatura, NUMERO_1)
+                })
         );
         aggiungi("Suolo 0–1 cm", formattaSuolo(suolo.umidita0_1cm));
         aggiungi("Suolo 1–3 cm", formattaSuolo(suolo.umidita1_3cm));
@@ -274,25 +300,34 @@
         aggiungi(
             "Soglia suolo",
             sogliaSuolo !== null && sogliaSuolo > 0
-                ? `${formattaNumero(sogliaSuolo, NUMERO_0)} · ${suolo.sogliaApplicata ? "applicata" : "non necessaria"}`
-                : "Nessuna"
+                ? t("{valore} · {stato}", {
+                    valore: formattaNumero(sogliaSuolo, NUMERO_0),
+                    stato: t(suolo.sogliaApplicata ? "applicata" : "non necessaria")
+                })
+                : t("Nessuna")
         );
-        const fonteTemperatura = temperatura.fonte === "oraria" ? "oraria" : temperatura.fonte === "giornaliera" ? "giornaliera" : null;
+        const fonteTemperatura = temperatura.fonte === "oraria" ? "oraria" :
+            temperatura.fonte === "giornaliera" ? "giornaliera" : null;
         aggiungi(
             "Minima prevista",
             temperatura.minimaPrevista === null || temperatura.minimaPrevista === undefined
                 ? "—"
-                : `${formattaTemperatura(temperatura.minimaPrevista)}${fonteTemperatura ? ` (${fonteTemperatura})` : ""}`
+                : `${formattaTemperatura(temperatura.minimaPrevista)}${fonteTemperatura ? ` (${t(fonteTemperatura)})` : ""}`
         );
         if (asciugatura.ultimaPioggia) {
             aggiungi("Ultima pioggia", `${etichettaDataOra(asciugatura.ultimaPioggia.ora)} · ${formattaMm(asciugatura.ultimaPioggia.mm)}`);
-            aggiungi("Ore dopo la pioggia", `${formattaNumero(asciugatura.oreDopoPioggia, NUMERO_0)} ore`);
+            aggiungi("Ore dopo la pioggia", t("{numero} ore", {
+                numero: formattaNumero(asciugatura.oreDopoPioggia, NUMERO_0)
+            }));
         } else {
-            aggiungi("Ultima pioggia", "Nessuna nelle ultime 168 ore");
+            aggiungi("Ultima pioggia", t("Nessuna nelle ultime 168 ore"));
         }
         aggiungi(
             "Copertura dati",
-            `${formattaNumero(dettagli.oreValutate, NUMERO_0)} ore · ${formattaNumero(dettagli.oreSenzaPioggia, NUMERO_0)} senza pioggia`
+            t("{ore} ore · {senza} senza pioggia", {
+                ore: formattaNumero(dettagli.oreValutate, NUMERO_0),
+                senza: formattaNumero(dettagli.oreSenzaPioggia, NUMERO_0)
+            })
         );
 
         const contenitore = crea("div");
@@ -300,14 +335,18 @@
         contenitore.append(crea(
             "p",
             "terrain-details-note",
-            `Percorso del punteggio: pioggia ${formattaNumero(dettagli.punteggioPioggia, NUMERO_1)} → dopo asciugatura ${formattaNumero(dettagli.punteggioDopoAsciugatura, NUMERO_1)} → dopo suolo ${formattaNumero(dettagli.punteggioDopoSuolo, NUMERO_1)}.`
+            t("Percorso del punteggio: pioggia {pioggia} → dopo asciugatura {asciugatura} → dopo suolo {suolo}.", {
+                pioggia: formattaNumero(dettagli.punteggioPioggia, NUMERO_1),
+                asciugatura: formattaNumero(dettagli.punteggioDopoAsciugatura, NUMERO_1),
+                suolo: formattaNumero(dettagli.punteggioDopoSuolo, NUMERO_1)
+            })
         ));
         return contenitore;
     }
 
     function renderTerreno(indice) {
         if (!indice || typeof indice !== "object") {
-            elementi.status.replaceChildren(crea("p", "meteo-loading", "Indice del terreno non disponibile."));
+            elementi.status.replaceChildren(crea("p", "meteo-loading", t("Indice del terreno non disponibile.")));
             return;
         }
 
@@ -317,29 +356,30 @@
 
         const testata = crea("div", "terrain-head");
         const titolo = crea("div");
-        const titoloCard = crea("h3", null, "Com’è messo il terreno");
+        const titoloCard = crea("h3", null, t("Com’è messo il terreno"));
         titoloCard.id = "terrain-card-title";
         titolo.append(titoloCard);
-        const badge = crea("span", "meteo-badge meteo-level-badge", indice.livello ?? "Stima");
+        const badge = crea("span", "meteo-badge meteo-level-badge", t(indice.livello ?? "Stima"));
         testata.append(titolo, badge);
 
         const corpo = crea("div", "terrain-main");
         const info = crea("div");
-        info.append(crea("p", "terrain-summary", TESTI_LIVELLO[indice.livello] ?? "Stima indicativa delle condizioni del fondo."));
+        info.append(crea("p", "terrain-summary",
+            t(TESTI_LIVELLO[indice.livello] ?? "Stima indicativa delle condizioni del fondo.")));
         const motivi = crea("ul", "terrain-reasons");
         const elencoMotivi = Array.isArray(indice.motivi) ? indice.motivi : [];
         for (const motivo of elencoMotivi) motivi.append(crea("li", null, String(motivo)));
-        if (elencoMotivi.length === 0) motivi.append(crea("li", null, "Nessun motivo disponibile."));
+        if (elencoMotivi.length === 0) motivi.append(crea("li", null, t("Nessun motivo disponibile.")));
         info.append(motivi);
         corpo.append(creaGauge(indice.punteggio, indice.livello, livelloFango), info);
 
         card.append(testata, corpo);
         if (indice.dettagli?.datiSufficienti === false) {
-            card.append(crea("p", "terrain-warning", "Copertura dati ridotta: la stima può essere meno affidabile."));
+            card.append(crea("p", "terrain-warning", t("Copertura dati ridotta: la stima può essere meno affidabile.")));
         }
 
         const dettagli = crea("details", "terrain-details");
-        dettagli.append(crea("summary", null, "Dettagli del calcolo"));
+        dettagli.append(crea("summary", null, t("Dettagli del calcolo")));
         dettagli.append(creaDettagli(indice));
         card.append(dettagli);
 
@@ -349,7 +389,7 @@
 
     function creaMetrica(etichetta, valore) {
         const metrica = crea("div", "meteo-metric");
-        metrica.append(crea("dt", null, etichetta), crea("dd", null, valore));
+        metrica.append(crea("dt", null, t(etichetta)), crea("dd", null, valore));
         return metrica;
     }
 
@@ -360,14 +400,17 @@
         const corrente = previsione[0] ?? passato[passato.length - 1];
         if (!corrente) {
             elementi.current.replaceChildren(
-                crea("div", "meteo-current-card meteo-loading-card", "Dati orari non disponibili.")
+                crea("div", "meteo-current-card meteo-loading-card", t("Dati orari non disponibili."))
             );
             return;
         }
 
         const descrizione = descrizioneMeteo(corrente.codiceMeteo);
         const card = crea("article", "meteo-current-card");
-        card.setAttribute("aria-label", `Condizioni attuali: ${descrizione.label}, ${formattaTemperatura(corrente.temperatura)}`);
+        card.setAttribute("aria-label", t("Condizioni attuali: {descrizione}, {temperatura}", {
+            descrizione: descrizione.label,
+            temperatura: formattaTemperatura(corrente.temperatura)
+        }));
 
         const testata = crea("div", "meteo-current-head");
         const icona = crea("div", "meteo-current-icon");
@@ -378,7 +421,7 @@
             crea("div", "meteo-current-desc", descrizione.label),
             crea("div", "meteo-current-time",
                 corrente.ora === dati.oraCorrente
-                    ? `Adesso · ${etichettaDataOra(corrente.ora)}`
+                    ? t("Adesso · {data}", { data: etichettaDataOra(corrente.ora) })
                     : etichettaDataOra(corrente.ora))
         );
         testata.append(icona, temperatura);
@@ -397,7 +440,10 @@
         card.append(crea(
             "p",
             "meteo-current-note",
-            `Dati aggiornati ${formattaAggiornamento(dati.scaricatoIl)}${notaCache(dati)}.`
+            t("Dati aggiornati {data}{cache}.", {
+                data: formattaAggiornamento(dati.scaricatoIl),
+                cache: notaCache(dati)
+            })
         ));
         elementi.current.replaceChildren(card);
     }
@@ -407,7 +453,7 @@
         const previsione = Array.isArray(dati.orari?.previsione) ? dati.orari.previsione : [];
         const ore = previsione.slice(0, 24);
         if (ore.length === 0) {
-            elementi.hourly.replaceChildren(crea("p", "meteo-loading", "Previsioni orarie non disponibili."));
+            elementi.hourly.replaceChildren(crea("p", "meteo-loading", t("Previsioni orarie non disponibili.")));
             return;
         }
 
@@ -433,17 +479,24 @@
             const pieno = crea("span");
             pieno.style.width = `${massimaPioggia > 0 ? ((pioggia ?? 0) / massimaPioggia) * 100 : 0}%`;
             barra.append(pieno);
-            card.append(barra, crea("div", "meteo-hour-wind", `Vento ${formattaVento(voce?.vento)}`));
+            card.append(barra, crea("div", "meteo-hour-wind",
+                t("Vento {vento}", { vento: formattaVento(voce?.vento) })));
 
-            card.setAttribute(
-                "aria-label",
-                `${tempo.textContent}: ${descrizione.label}, ${formattaTemperatura(voce?.temperatura)}, pioggia ${formattaMm(pioggia)}, vento ${formattaVento(voce?.vento)}`
+            card.setAttribute("aria-label",
+                t("{ora}: {descrizione}, {temperatura}, pioggia {pioggia}, vento {vento}", {
+                    ora: tempo.textContent,
+                    descrizione: descrizione.label,
+                    temperatura: formattaTemperatura(voce?.temperatura),
+                    pioggia: formattaMm(pioggia),
+                    vento: formattaVento(voce?.vento)
+                })
             );
             frammento.append(card);
         }
 
         elementi.hourly.setAttribute("tabindex", "0");
-        elementi.hourly.setAttribute("aria-label", "Previsioni orarie delle prossime 24 ore; scorri orizzontalmente per vederle tutte.");
+        elementi.hourly.setAttribute("aria-label",
+            t("Previsioni orarie delle prossime 24 ore; scorri orizzontalmente per vederle tutte."));
         elementi.hourly.replaceChildren(frammento);
     }
 
@@ -455,7 +508,7 @@
             .filter((giorno) => giorno && typeof giorno.data === "string" && giorno.data >= oggi)
             .slice(0, 4);
         if (giorni.length === 0) {
-            elementi.daily.replaceChildren(crea("p", "meteo-loading", "Previsioni giornaliere non disponibili."));
+            elementi.daily.replaceChildren(crea("p", "meteo-loading", t("Previsioni giornaliere non disponibili.")));
             return;
         }
 
@@ -465,16 +518,23 @@
         for (const giorno of giorni) {
             const data = dataDaStringa(giorno.data);
             const titolo = giorno.data === oggi
-                ? "Oggi"
+                ? t("Oggi")
                 : giorno.data === domani
-                    ? "Domani"
+                    ? t("Domani")
                     : data ? capitalizza(GIORNI[data.getUTCDay()]) : giorno.data;
             const descrizione = descrizioneMeteo(giorno.codiceMeteo);
 
             const card = crea("article", "meteo-day");
             card.setAttribute(
                 "aria-label",
-                `${titolo}, ${etichettaData(giorno.data)}: ${descrizione.label}, massima ${formattaTemperatura(giorno.temperaturaMax)}, minima ${formattaTemperatura(giorno.temperaturaMin)}, pioggia ${formattaMm(giorno.precipitazioni)}`
+                t("{titolo}, {data}: {descrizione}, massima {massima}, minima {minima}, pioggia {pioggia}", {
+                    titolo,
+                    data: etichettaData(giorno.data),
+                    descrizione: descrizione.label,
+                    massima: formattaTemperatura(giorno.temperaturaMax),
+                    minima: formattaTemperatura(giorno.temperaturaMin),
+                    pioggia: formattaMm(giorno.precipitazioni)
+                })
             );
 
             const testata = crea("div", "meteo-day-head");
@@ -499,7 +559,7 @@
                 ["Vento max", formattaVento(giorno.ventoMax)]
             ]) {
                 const riga = crea("span");
-                riga.append(crea("span", null, etichetta), crea("strong", null, valore));
+                riga.append(crea("span", null, t(etichetta)), crea("strong", null, valore));
                 metriche.append(riga);
             }
 
@@ -514,41 +574,44 @@
     function notaCache(dati) {
         if (!dati.daCache) return "";
         return dati.richiestaRinviata
-            ? " · dati in cache (aggiornamento rinviato)"
-            : " · dati in cache";
+            ? t(" · dati in cache (aggiornamento rinviato)")
+            : t(" · dati in cache");
     }
 
     function renderAggiornamento(dati) {
-        elementi.updated.textContent = `Aggiornato ${formattaAggiornamento(dati.scaricatoIl)}${notaCache(dati)}.`;
+        elementi.updated.textContent = t("Aggiornato {data}{cache}.", {
+            data: formattaAggiornamento(dati.scaricatoIl),
+            cache: notaCache(dati)
+        });
     }
 
     function renderErrore(messaggio) {
         elementi.dashboard.classList.add("has-error");
         elementi.dashboard.setAttribute("aria-busy", "false");
-        elementi.updated.textContent = "Dati meteo non disponibili.";
+        elementi.updated.textContent = t("Dati meteo non disponibili.");
 
         const card = crea("article", "meteo-error-card");
         card.setAttribute("role", "alert");
         card.append(
-            crea("h3", null, "Meteo non disponibile"),
-            crea("p", null, messaggio || "Impossibile caricare i dati meteo."),
-            crea("p", "meteo-error-detail", "Controlla la connessione e riprova. I dati arrivano da Open-Meteo.")
+            crea("h3", null, t("Meteo non disponibile")),
+            crea("p", null, messaggio || t("Impossibile caricare i dati meteo.")),
+            crea("p", "meteo-error-detail", t("Controlla la connessione e riprova. I dati arrivano da Open-Meteo."))
         );
-        const retry = crea("button", "btn", "Riprova");
+        const retry = crea("button", "btn", t("Riprova"));
         retry.type = "button";
         retry.addEventListener("click", () => aggiorna(true));
         card.append(retry);
 
         elementi.status.replaceChildren(card);
         elementi.current.replaceChildren();
-        elementi.hourly.replaceChildren(crea("p", "meteo-loading", "Previsioni orarie non disponibili."));
-        elementi.daily.replaceChildren(crea("p", "meteo-loading", "Previsioni giornaliere non disponibili."));
+        elementi.hourly.replaceChildren(crea("p", "meteo-loading", t("Previsioni orarie non disponibili.")));
+        elementi.daily.replaceChildren(crea("p", "meteo-loading", t("Previsioni giornaliere non disponibili.")));
     }
 
     function setCaricamento(attivo) {
         elementi.refresh.disabled = attivo;
         elementi.refresh.classList.toggle("is-loading", attivo);
-        if (elementi.refreshLabel) elementi.refreshLabel.textContent = attivo ? "Aggiorno…" : "Aggiorna";
+        if (elementi.refreshLabel) elementi.refreshLabel.textContent = attivo ? t("Aggiorno…") : t("Aggiorna");
         elementi.dashboard.setAttribute("aria-busy", String(attivo));
     }
 
@@ -560,7 +623,7 @@
         try {
             const dati = await caricaMeteo(forza);
             if (!dati || dati.ok === false) {
-                renderErrore(dati?.errore ?? "Impossibile caricare i dati meteo.");
+                renderErrore(dati?.errore ?? t("Impossibile caricare i dati meteo."));
                 return;
             }
 
@@ -572,7 +635,9 @@
             renderOrarie(dati);
             renderGiornaliero(dati);
         } catch (error) {
-            renderErrore(`Errore imprevisto durante il caricamento: ${error?.message ?? "errore sconosciuto"}.`);
+            renderErrore(t("Errore imprevisto durante il caricamento: {errore}.", {
+                errore: error?.message ?? t("errore sconosciuto")
+            }));
         } finally {
             caricamento = false;
             setCaricamento(false);

@@ -71,6 +71,15 @@ Il sito è responsive. Per un uso più comodo: espandi la mappa, usa due dita pe
 - **Cartografia**: mappe vettoriali e satellite sono fornite da servizi esterni; l’attribuzione è mostrata sulla mappa e nella pagina Note legali.
 - Il sito **non è uno strumento di navigazione certificato**: non usarlo come unico riferimento per orientarti.
 
+## Lingue
+
+Il sito è disponibile in italiano e in inglese. L'inglese non usa widget di traduzione automatica: i testi sono tradotti a mano nel catalogo `i18n/en.js`, indicizzato dal testo italiano di partenza (lo stesso criterio di gettext). Il runtime `js/i18n.js` applica il catalogo, aggiorna `<html lang>`, titolo e meta description, formatta numeri e date e traduce anche i contenuti creati da JavaScript (mappa, meteo, stato del terreno, catalogo sentieri) e le pagine generate delle schede. Le regole in fondo al catalogo coprono i testi composti dai dati, come nomi dei percorsi, difficoltà e note tecniche.
+
+- Per condividere una pagina in inglese aggiungere `?lang=en` all'indirizzo (ad esempio `mappa.html?lang=en`); il selettore IT/EN nell'intestazione ricorda la scelta in `localStorage` (`magona_lang_v1`) e mantiene la lingua nei collegamenti interni.
+- L'inglese richiede JavaScript: i messaggi `<noscript>` sono bilingui.
+- Dopo aver modificato testi, schede o dati, rigenerare le pagine dei sentieri con `python3 tools/genera-pagine-sentieri.py` e controllare la copertura con `python3 tools/verifica-traduzioni.py`. Il controllo elenca le voci mancanti ed esce con errore se ce ne sono; `--elenco` mostra tutti i testi raccolti. Una traduzione mancante non blocca il sito: quel testo resta in italiano.
+- Per aggiungere un'altra lingua serve un catalogo sullo stesso modello (ad esempio `i18n/fr.js`), da registrare in `js/i18n.js`.
+
 ## Segnalazioni
 
 Hai trovato un errore, una traccia non percorribile, un’attribuzione mancante o un problema di accessibilità? Apri una segnalazione su GitHub:

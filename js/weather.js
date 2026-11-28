@@ -1,5 +1,9 @@
 "use strict";
 
+const weatherT = (testo, variabili) => window.MagonaI18n
+    ? window.MagonaI18n.t(testo, variabili)
+    : testo;
+
 // Coordinate indicative della Macchia della Magona (Bibbona, LI).
 // Sono le uniche costanti da modificare: sostituiscile con quelle definitive.
 const LAT = 43.27;
@@ -267,7 +271,7 @@ function normalizzaMeteo(risposta, limite) {
  */
 async function caricaMeteoInterno(forzaAggiornamento = false) {
     if (!Number.isFinite(LAT) || !Number.isFinite(LON)) {
-        return erroreMeteo("Coordinate non configurate: imposta LAT e LON in js/weather.js.");
+        return erroreMeteo(weatherT("Coordinate non configurate: imposta LAT e LON in js/weather.js."));
     }
 
     const chiaveCache = `${CACHE_PREFIX}:${LAT},${LON}`;
@@ -303,8 +307,8 @@ async function caricaMeteoInterno(forzaAggiornamento = false) {
             if (!cacheVecchia?.risposta) {
                 const secondi = Math.max(1, Math.ceil((attesa - trascorso) / 1000));
                 return erroreMeteo(stato.esito === "in-corso"
-                    ? `Aggiornamento meteo in corso. Riprova tra ${secondi} secondi.`
-                    : `Troppe richieste meteo ravvicinate. Riprova tra ${secondi} secondi.`);
+                    ? weatherT("Aggiornamento meteo in corso. Riprova tra {secondi} secondi.", { secondi })
+                    : weatherT("Troppe richieste meteo ravvicinate. Riprova tra {secondi} secondi.", { secondi }));
             }
             risposta = cacheVecchia.risposta;
             daCache = true;
@@ -313,7 +317,7 @@ async function caricaMeteoInterno(forzaAggiornamento = false) {
             try {
                 validaRisposta(risposta);
             } catch (error) {
-                return erroreMeteo("I dati meteo in cache non sono validi. Riprova tra qualche minuto.");
+                return erroreMeteo(weatherT("I dati meteo in cache non sono validi. Riprova tra qualche minuto."));
             }
         } else {
             scriviStatoRichiesta("in-corso");
@@ -322,16 +326,18 @@ async function caricaMeteoInterno(forzaAggiornamento = false) {
             } catch (error) {
                 scriviStatoRichiesta("errore");
                 const motivo = error?.name === "AbortError"
-                    ? "richiesta scaduta"
-                    : (error?.message || "errore di rete");
-                return erroreMeteo(`Impossibile scaricare i dati meteo da Open-Meteo (${motivo}). Riprova più tardi.`);
+                    ? weatherT("richiesta scaduta")
+                    : (error?.message || weatherT("errore di rete"));
+                return erroreMeteo(weatherT("Impossibile scaricare i dati meteo da Open-Meteo ({motivo}). Riprova più tardi.", { motivo }));
             }
 
             try {
                 validaRisposta(risposta);
             } catch (error) {
                 scriviStatoRichiesta("errore");
-                return erroreMeteo(`Open-Meteo ha restituito dati non validi (${error.message}). Riprova più tardi.`);
+                return erroreMeteo(weatherT("Open-Meteo ha restituito dati non validi ({errore}). Riprova più tardi.", {
+                    errore: error.message
+                }));
             }
 
             scriviStatoRichiesta("ok");

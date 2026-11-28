@@ -1,5 +1,8 @@
 "use strict";
 
+const i18nTerreno = typeof window !== "undefined" ? window.MagonaI18n : null;
+const terrainT = (testo, variabili) => i18nTerreno ? i18nTerreno.t(testo, variabili) : testo;
+
 /*
  * Indice del terreno per la Macchia della Magona (mountain bike).
  * Funzione pura: non usa DOM, fetch, localStorage o Date.now().
@@ -96,16 +99,22 @@ function arrotonda(valore, decimali = 1) {
     return Math.round(valore * fattore) / fattore;
 }
 
-// Numeri in stile italiano, senza zeri finali inutili: 38 -> "38", 3.50 -> "3,5".
+// Numeri nel formato della lingua attiva, senza zeri finali inutili.
 function formattaNumero(valore, decimali = 1) {
     if (!Number.isFinite(valore)) return "0";
+    if (i18nTerreno) {
+        return i18nTerreno.number(valore, { maximumFractionDigits: decimali });
+    }
     const testo = valore.toFixed(decimali).replace(".", ",");
     return testo.includes(",") ? testo.replace(/0+$/, "").replace(/,$/, "") : testo;
 }
 
 // Accordo singolare/plurale per i motivi: 1 ora, 2 ore.
 function oreTesto(quantita) {
-    return `${formattaNumero(quantita, 0)} ${quantita === 1 ? "ora" : "ore"}`;
+    const numero = formattaNumero(quantita, 0);
+    return quantita === 1
+        ? terrainT("{numero} ora", { numero })
+        : terrainT("{numero} ore", { numero });
 }
 
 // Le ore Open-Meteo sono locali senza fuso. Le tratto come UTC solo per
@@ -425,58 +434,100 @@ function costruisciMotivi(pioggia, asciugatura, suolo, ghiaccio, sogliaApplicata
 
     // Priorità 1: il ghiaccio è un pericolo indipendente dal fango.
     if (ghiaccio.rischio) {
-        motivi.push(`Minima prevista ${formattaNumero(ghiaccio.minima, 1)} °C, sotto la soglia di ${formattaNumero(ghiaccio.soglia, 1)} °C: rischio ghiaccio.`);
+        motivi.push(terrainT("Minima prevista {minima} °C, sotto la soglia di {soglia} °C: rischio ghiaccio.", {
+            minima: formattaNumero(ghiaccio.minima, 1),
+            soglia: formattaNumero(ghiaccio.soglia, 1)
+        }));
     }
 
     // Priorità 2: il pavimento imposto dall'umidità del suolo.
     if (suolo.sogliaMinima !== null && suolo.sogliaMinima > 0) {
         const effetto = sogliaApplicata
-            ? `punteggio portato ad almeno ${formattaNumero(suolo.sogliaMinima, 0)}`
-            : `punteggio già sopra la soglia di ${formattaNumero(suolo.sogliaMinima, 0)}`;
-        motivi.push(`Umidità del suolo ${formattaNumero(suolo.media, 2)} m³/m³ (0-3 cm): ${effetto}.`);
+            ? terrainT("punteggio portato ad almeno {soglia}", {
+                soglia: formattaNumero(suolo.sogliaMinima, 0)
+            })
+            : terrainT("punteggio già sopra la soglia di {soglia}", {
+                soglia: formattaNumero(suolo.sogliaMinima, 0)
+            });
+        motivi.push(terrainT("Umidità del suolo {umidita} m³/m³ (0-3 cm): {effetto}.", {
+            umidita: formattaNumero(suolo.media, 2),
+            effetto
+        }));
     }
 
     let motivoPioggia = "";
+    let asciugaturaCitata = false;
     if (pioggia.ultime48hMm > 0) {
-        motivoPioggia = `${formattaNumero(pioggia.ultime48hMm, 1)} mm nelle ultime 48h`;
+        motivoPioggia = terrainT("{mm} mm nelle ultime 48h", {
+            mm: formattaNumero(pioggia.ultime48hMm, 1)
+        });
         if (asciugatura.oreDopoPioggia < CONFIG.reasons.minHoursForSunMention) {
-            motivoPioggia += ", pioggia recente";
+            motivoPioggia += terrainT(", pioggia recente");
         } else if (asciugatura.radiazioneMediaWm2 !== null) {
             const sole = asciugatura.radiazioneMediaWm2 < CONFIG.drying.lowSunWm2
                 ? "poco sole"
                 : "sole medio";
-            motivoPioggia += `, ${sole} (${formattaNumero(asciugatura.radiazioneMediaWm2, 0)} W/m²)`;
+            motivoPioggia += terrainT(", {sole} ({radiazione} W/m²)", {
+                sole: terrainT(sole),
+                radiazione: formattaNumero(asciugatura.radiazioneMediaWm2, 0)
+            });
         }
         if (pioggia.oreOltreSoglia48h > 0) {
-            motivoPioggia += `, ${oreTesto(pioggia.oreOltreSoglia48h)} oltre ${formattaNumero(CONFIG.rain.heavyThresholdMmPerHour, 0)} mm/h`;
+            motivoPioggia += terrainT(", {ore} oltre {soglia} mm/h", {
+                ore: oreTesto(pioggia.oreOltreSoglia48h),
+                soglia: formattaNumero(CONFIG.rain.heavyThresholdMmPerHour, 0)
+            });
         }
     } else if (pioggia.ultime72hMm > 0) {
-        motivoPioggia = `${formattaNumero(pioggia.ultime72hMm, 1)} mm nelle ultime 72h, asciugatura stimata ${formattaNumero(asciugatura.mm, 1)} mm`;
+        motivoPioggia = terrainT("{mm} mm nelle ultime 72h, asciugatura stimata {asciugatura} mm", {
+            mm: formattaNumero(pioggia.ultime72hMm, 1),
+            asciugatura: formattaNumero(asciugatura.mm, 1)
+        });
+        asciugaturaCitata = true;
     } else if (pioggia.tra3e7GiorniMm > 0) {
-        motivoPioggia = `${formattaNumero(pioggia.tra3e7GiorniMm, 1)} mm tra 3 e 7 giorni fa, asciugatura stimata ${formattaNumero(asciugatura.mm, 1)} mm`;
+        motivoPioggia = terrainT("{mm} mm tra 3 e 7 giorni fa, asciugatura stimata {asciugatura} mm", {
+            mm: formattaNumero(pioggia.tra3e7GiorniMm, 1),
+            asciugatura: formattaNumero(asciugatura.mm, 1)
+        });
+        asciugaturaCitata = true;
     } else {
-        motivoPioggia = `0 mm nelle ultime 72h, asciugatura stimata ${formattaNumero(asciugatura.mm, 1)} mm`;
+        motivoPioggia = terrainT("0 mm nelle ultime 72h, asciugatura stimata {asciugatura} mm", {
+            asciugatura: formattaNumero(asciugatura.mm, 1)
+        });
+        asciugaturaCitata = true;
     }
     motivi.push(motivoPioggia);
 
     // Se l'evento intenso è più vecchio di 48h, lo cito a parte.
     if (pioggia.oreOltreSoglia > 0 && pioggia.oreOltreSoglia48h === 0) {
-        motivi.push(`${oreTesto(pioggia.oreOltreSoglia)} con oltre ${formattaNumero(CONFIG.rain.heavyThresholdMmPerHour, 0)} mm/h (massimo ${formattaNumero(pioggia.massimoOrarioMm, 1)} mm/h): pioggia concentrata.`);
+        motivi.push(terrainT("{ore} con oltre {soglia} mm/h (massimo {massimo} mm/h): pioggia concentrata.", {
+            ore: oreTesto(pioggia.oreOltreSoglia),
+            soglia: formattaNumero(CONFIG.rain.heavyThresholdMmPerHour, 0),
+            massimo: formattaNumero(pioggia.massimoOrarioMm, 1)
+        }));
     }
 
-    const asciugaturaCitata = motivoPioggia.includes("asciugatura stimata");
     if (!asciugaturaCitata && asciugatura.mm > 0 && asciugatura.oreDopoPioggia > 0) {
-        motivi.push(`Asciugatura stimata ${formattaNumero(asciugatura.mm, 1)} mm in ${oreTesto(asciugatura.oreDopoPioggia)} dopo l'ultima pioggia.`);
+        motivi.push(terrainT("Asciugatura stimata {mm} mm in {ore} dopo l'ultima pioggia.", {
+            mm: formattaNumero(asciugatura.mm, 1),
+            ore: oreTesto(asciugatura.oreDopoPioggia)
+        }));
     }
 
     if (!datiSufficienti && motivi.length < CONFIG.reasons.max) {
-        motivi.push(`Copertura ridotta: ${oreTesto(pioggia.oreValutate)} nel campione, ${oreTesto(pioggia.oreSenzaPioggia)} senza dato di pioggia.`);
+        motivi.push(terrainT("Copertura ridotta: {ore} nel campione, {senza} senza dato di pioggia.", {
+            ore: oreTesto(pioggia.oreValutate),
+            senza: oreTesto(pioggia.oreSenzaPioggia)
+        }));
     } else if (pioggia.oreSenzaPioggia > 0 && motivi.length < CONFIG.reasons.max) {
-        motivi.push(`Dati parziali: ${oreTesto(pioggia.oreSenzaPioggia)} senza valore di pioggia su ${formattaNumero(pioggia.oreValutate, 0)}.`);
+        motivi.push(terrainT("Dati parziali: {senza} senza valore di pioggia su {ore}.", {
+            senza: oreTesto(pioggia.oreSenzaPioggia),
+            ore: formattaNumero(pioggia.oreValutate, 0)
+        }));
     }
 
     if (motivi.length === 0) {
-        motivi.push("Nessuna pioggia significativa: 0 mm nelle ultime 72h.");
+        motivi.push(terrainT("Nessuna pioggia significativa: 0 mm nelle ultime 72h."));
     }
     return motivi.slice(0, CONFIG.reasons.max);
 }
@@ -556,26 +607,28 @@ function costruisciDettagli(pioggia, asciugatura, suolo, ghiaccio, riferimento, 
 
 function stimaIndiceTerreno(dati) {
     if (!dati || typeof dati !== "object") {
-        return risultatoNonDisponibile("Nessun dato meteo fornito: 0 ore utili.");
+        return risultatoNonDisponibile(terrainT("Nessun dato meteo fornito: 0 ore utili."));
     }
     if (dati.ok === false) {
-        return risultatoNonDisponibile(`Dati meteo non disponibili (${dati.errore ?? "errore sconosciuto"}): 0 ore utili.`);
+        return risultatoNonDisponibile(terrainT("Dati meteo non disponibili ({errore}): 0 ore utili.", {
+            errore: dati.errore ?? terrainT("errore sconosciuto")
+        }));
     }
 
     const { passato, previsione, giornaliero } = leggiOrari(dati);
     if (passato.length === 0) {
-        return risultatoNonDisponibile("Nessun dato orario passato: 0 ore utili.");
+        return risultatoNonDisponibile(terrainT("Nessun dato orario passato: 0 ore utili."));
     }
 
     const riferimento = trovaRiferimento(dati, passato, previsione);
     const riferimentoTs = timestampOra(riferimento);
     if (riferimentoTs === null) {
-        return risultatoNonDisponibile("Ora di riferimento assente: 0 ore utili.");
+        return risultatoNonDisponibile(terrainT("Ora di riferimento assente: 0 ore utili."));
     }
 
     const pioggia = analizzaPioggia(passato, riferimentoTs);
     if (pioggia.oreValutate === 0) {
-        return risultatoNonDisponibile("Dati orari non utilizzabili: 0 ore utili.");
+        return risultatoNonDisponibile(terrainT("Dati orari non utilizzabili: 0 ore utili."));
     }
     const asciugatura = analizzaAsciugatura(passato, riferimentoTs, pioggia.ultimaPioggia);
     const suolo = analizzaSuolo(passato, riferimentoTs);
@@ -624,8 +677,8 @@ function calcolaIndiceTerreno(dati) {
         return stimaIndiceTerreno(dati);
     } catch (error) {
         // Rete di sicurezza: dati malformati non devono far fallire la pagina.
-        return risultatoNonDisponibile("Dati non elaborabili: 0 ore utili.", {
-            errore: error?.message ?? "errore sconosciuto"
+        return risultatoNonDisponibile(terrainT("Dati non elaborabili: 0 ore utili."), {
+            errore: error?.message ?? terrainT("errore sconosciuto")
         });
     }
 }

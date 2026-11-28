@@ -22,6 +22,7 @@ La ricerca confronta i nomi dei sentieri e dei punti caricati dal sito e, all'in
 - Distanze e dislivelli accettano virgola o punto (`1,8`, `1.8`, `79 m`); i dislivelli sono salvati come valori positivi. Le attività multiple si separano con `|` (in alternativa con la virgola). Se `descrizione` contiene il punto e virgola, racchiuderla tra virgolette.
 - Quando una riga contiene distanza, dislivelli, difficoltà, tipologia o tipo di bici, lo stato della scheda diventa `dichiarato` e la fonte `Scheda del percorso`. I valori restano da verificare sul terreno.
 - Flusso di aggiornamento: compilare il CSV, eseguire `python3 tools/importa-schede-sentieri.py`, poi `python3 tools/genera-pagine-sentieri.py`. `tools/genera-dati-sentieri.py` conserva i dati della scheda quando rigenera i JSON dai GPX.
+- Dopo aver rigenerato le schede, eseguire `python3 tools/verifica-traduzioni.py`: segnala i testi nuovi non ancora presenti nel catalogo inglese `i18n/en.js`.
 - Se il GPX non contiene quote ma la scheda riporta salita e discesa, la pagina mostra i valori della scheda con l'indicazione “(scheda)” e ricorda che non sono verificati sul terreno.
 
 ## Altimetrie per punto

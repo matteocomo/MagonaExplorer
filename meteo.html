@@ -6,12 +6,14 @@
     <meta name="description" content="Meteo e condizioni del terreno nella Macchia della Magona: pioggia recente, asciugatura, umidità del suolo e rischio ghiaccio per la mountain bike.">
     <meta name="theme-color" content="#183128">
     <title>Meteo e terreno — Magona Explorer</title>
-    <link rel="stylesheet" href="css/home.css?v=consent-1">
+    <link rel="stylesheet" href="css/home.css?v=i18n-1">
     <link rel="stylesheet" href="css/meteo.css">
-    <script src="js/site.js?v=consent-1" defer></script>
-    <script src="js/weather.js?v=consent-1" defer></script>
-    <script src="js/terreno.js?v=consent-1" defer></script>
-    <script src="js/meteo.js?v=consent-1" defer></script>
+    <script src="i18n/en.js?v=i18n-1" defer></script>
+    <script src="js/i18n.js?v=i18n-1" defer></script>
+    <script src="js/site.js?v=i18n-1" defer></script>
+    <script src="js/weather.js?v=i18n-1" defer></script>
+    <script src="js/terreno.js?v=i18n-1" defer></script>
+    <script src="js/meteo.js?v=i18n-1" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -23,6 +25,10 @@
                 </a>
                 <div><p class="site-name">Magona Explorer</p><p>Una guida indipendente al territorio</p></div>
             </div>
+            <nav class="lang-switch" aria-label="Lingua / Language" data-i18n-ignore>
+                <a href="?lang=it" data-lang="it" hreflang="it" lang="it" title="Italiano" aria-label="Italiano">IT</a>
+                <a href="?lang=en" data-lang="en" hreflang="en" lang="en" title="English" aria-label="English">EN</a>
+            </nav>
             <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="site-menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
@@ -90,7 +96,7 @@
                         </div>
                     </div>
                 </div>
-                <noscript><p class="meteo-note">Attiva JavaScript per consultare meteo e condizioni del terreno.</p></noscript>
+                <noscript><p class="meteo-note">Attiva JavaScript per consultare meteo e condizioni del terreno.<br><span lang="en">Enable JavaScript to view weather and trail conditions.</span></p></noscript>
             </div>
         </section>
 

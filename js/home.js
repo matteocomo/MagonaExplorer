@@ -1,11 +1,16 @@
 "use strict";
 
+const t = (testo, variabili) => window.MagonaI18n
+    ? window.MagonaI18n.t(testo, variabili)
+    : testo;
+const i18n = window.MagonaI18n;
+
 const weatherResult = document.getElementById("weather-result");
 
 function mostraErrore() {
     const message = document.createElement("p");
     message.className = "weather-error";
-    message.textContent = "Meteo temporaneamente non disponibile. Consulta le previsioni prima di partire.";
+    message.textContent = t("Meteo temporaneamente non disponibile. Consulta le previsioni prima di partire.");
     weatherResult.replaceChildren(message);
 }
 
@@ -27,14 +32,17 @@ function renderWeather(dati) {
     // Si considerano solo le 48 ore complete precedenti all'ora corrente.
     const rain = recenti.reduce((totale, voce) => totale + voce.precipitazioni, 0);
     // Soglie orientative: non misurano il fango né garantiscono la percorribilità.
-    const ground = rain >= 20 ? "Possibile terreno molto fangoso" :
-        rain >= 5 ? "Possibile terreno fangoso" : "Minore rischio di fango";
+    const ground = t(rain >= 20 ? "Possibile terreno molto fangoso" :
+        rain >= 5 ? "Possibile terreno fangoso" : "Minore rischio di fango");
     const aggiornato = new Date(dati.scaricatoIl);
     if (!Number.isFinite(aggiornato.getTime())) throw new Error("Data di aggiornamento non valida");
-    const updated = new Intl.DateTimeFormat("it-IT", {
+    const opzioniData = {
         timeZone: "Europe/Rome", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
-    }).format(aggiornato);
-    const cacheNota = dati.daCache ? " · dati in cache" : "";
+    };
+    const updated = i18n
+        ? i18n.date(aggiornato, opzioniData)
+        : new Intl.DateTimeFormat("it-IT", opzioniData).format(aggiornato);
+    const cacheNota = dati.daCache ? t(" · dati in cache") : "";
 
     const dataLine = document.createElement("div");
     dataLine.className = "weather-data";
@@ -46,7 +54,13 @@ function renderWeather(dati) {
     status.textContent = ground;
     const details = document.createElement("p");
     details.className = "weather-update";
-    details.textContent = `Pioggia nelle 48 ore complete precedenti: ${new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(rain)} mm. Aggiornamento: ${updated}${cacheNota}.`;
+    details.textContent = t("Pioggia nelle 48 ore complete precedenti: {pioggia} mm. Aggiornamento: {data}{cache}.", {
+        pioggia: i18n
+            ? i18n.number(rain, { maximumFractionDigits: 1 })
+            : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 }).format(rain),
+        data: updated,
+        cache: cacheNota
+    });
     dataLine.append(temp, status);
     weatherResult.replaceChildren(dataLine, details);
 }
