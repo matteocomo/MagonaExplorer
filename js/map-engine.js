@@ -15,8 +15,15 @@
         await window.MagonaConsent?.ready;
     }
 
+    const maplibreDist = "https://unpkg.com/maplibre-gl@6.17.0/dist";
+    const maplibreCssUrl = `${maplibreDist}/maplibre-gl.css`;
+    const maplibreModuleUrl = `${maplibreDist}/maplibre-gl.mjs`;
+    const mapCacheName = "magona-map-v1"; // Deve coincidere con CACHE_VERSION in sw.js.
+    const mapCacheMarker = "__magona_map_offline__";
+    const offlineMaxTiles = 240;
+
     function caricaStileMappa() {
-        const url = "https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.css";
+        const url = maplibreCssUrl;
         if (document.querySelector(`link[rel="stylesheet"][href="${url}"]`)) return Promise.resolve();
         return new Promise((resolve) => {
             const link = document.createElement("link");
@@ -67,11 +74,23 @@
     const guideBackButton = document.getElementById("map-guide-back");
     const guideNextButton = document.getElementById("map-guide-next");
     const locationButton = document.getElementById("map-location");
+    const offlineButton = document.getElementById("map-offline");
+    const wakeLockButton = document.getElementById("map-wakelock");
     const gestureHint = document.getElementById("map-gesture-hint");
     const gestureHintText = document.getElementById("map-gesture-hint-text");
     const gestureHintExpandButton = document.getElementById("map-gesture-hint-expand");
+    const wakeLockHint = document.getElementById("map-wakelock-hint");
+    const wakeLockHintText = document.getElementById("map-wakelock-hint-text");
+    const wakeLockHintOff = document.getElementById("map-wakelock-hint-off");
+    const wakeLockHintClose = document.getElementById("map-wakelock-hint-close");
+    const offlineHint = document.getElementById("map-offline-hint");
+    const offlineHintText = document.getElementById("map-offline-hint-text");
+    const offlineHintOff = document.getElementById("map-offline-hint-off");
+    const offlineHintClose = document.getElementById("map-offline-hint-close");
     const coarsePointer = window.matchMedia("(pointer: coarse)");
     const isMacPlatform = navigator.userAgent.includes("Mac");
+    const mapsOfflineCapable = Boolean(offlineButton && "serviceWorker" in navigator && "caches" in window && window.isSecureContext);
+    const wakeLockCapable = Boolean(wakeLockButton && "wakeLock" in navigator && window.isSecureContext);
 
     const mapBounds = [10.30, 43.00, 11.00, 43.50];
     const satelliteTileSize = 256;
@@ -131,7 +150,8 @@
     const guideSteps = [
         "Cerca un sentiero, un comune o un luogo usando il campo di ricerca.",
         "Apri “Aspetto e informazioni” per scegliere la mappa di base (Liberty, Positron o Satellite), attivare il rilievo 3D e mostrare o nascondere i livelli.",
-        "Tocca o clicca un sentiero: la traccia resta evidenziata. Fuori dallo schermo intero lo zoom richiede Ctrl/⌘ o due dita; in schermo intero è libero."
+        "Tocca o clicca un sentiero: la traccia resta evidenziata. Fuori dallo schermo intero lo zoom richiede Ctrl/⌘ o due dita; in schermo intero è libero.",
+        "Usa i pulsanti sulla sinistra per salvare la mappa visibile e per tenere lo schermo acceso durante l’escursione."
     ];
     const visibility = {
         sentieri: true,
@@ -161,10 +181,17 @@
     let activePopup = null;
     let activePopupKey = null;
     let gestureHintTimeout;
+    let wakeLockHintTimeout;
+    let offlineHintTimeout;
     let selectedTrailId = null;
     let selectionPulseFrame = null;
     let selectionPulseStart = 0;
     let terrainApplyTimer = null;
+    let offlineBusy = false;
+    let mapWorkerPromise = null;
+    let wakeLockSentinel = null;
+    let wakeLockWanted = false;
+    let networkWasOffline = !navigator.onLine;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function showError(element, message, error) {
@@ -209,7 +236,7 @@
     let maplibregl;
     await caricaStileMappa();
     try {
-        maplibregl = await import("https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.mjs");
+        maplibregl = await import(maplibreModuleUrl);
     } catch (error) {
         hideMapLoading();
         showError(mapStatus, t("La libreria della mappa non è disponibile."), error);
@@ -1117,6 +1144,7 @@
         terrainControls.disabled = false;
         terrain3dInput.disabled = false;
         terrainExaggerationInput.disabled = false;
+        if (offlineButton && mapsOfflineCapable) offlineButton.disabled = false;
         interactiveLayerIds.length = 0;
         Object.keys(poiLayerIds).forEach((category) => delete poiLayerIds[category]);
 
@@ -1539,10 +1567,10 @@
         if (initialBounds) map.fitBounds(initialBounds, { padding: 48, maxZoom: 15 });
     });
 
-    function reportLocationMessage(message, isError = false) {
+    function reportLocationMessage(message, isError = false, soloMappa = false) {
         mapStatus.textContent = message;
         mapStatus.classList.toggle("error", isError);
-        if (mapFrame.classList.contains("is-expanded")) {
+        if (!soloMappa && mapFrame.classList.contains("is-expanded")) {
             searchStatus.textContent = message;
             searchStatus.classList.toggle("error", isError);
         }
@@ -1630,6 +1658,501 @@
         );
     });
 
+    // --- Mappa in cache per l'uso offline -----------------------------------
+    function markerCacheOffline() {
+        return new URL(mapCacheMarker, new URL("./", document.baseURI)).href;
+    }
+
+    function impostaStatoOffline(attivo) {
+        if (!offlineButton) return;
+        const etichetta = attivo
+            ? t("Mappa offline attiva: premi per svuotare la cache")
+            : t("Mappa offline: salva la mappa visibile e usala senza connessione");
+        offlineButton.classList.toggle("is-active", attivo);
+        offlineButton.setAttribute("aria-pressed", String(attivo));
+        offlineButton.title = etichetta;
+        offlineButton.setAttribute("aria-label", etichetta);
+    }
+
+    function impostaOfflineOccupato(occupato) {
+        offlineBusy = occupato;
+        if (!offlineButton) return;
+        offlineButton.classList.toggle("is-busy", occupato);
+        offlineButton.setAttribute("aria-busy", String(occupato));
+    }
+
+    function registraServiceWorkerMappa() {
+        if (!mapsOfflineCapable) return Promise.resolve(null);
+        if (!mapWorkerPromise) {
+            mapWorkerPromise = navigator.serviceWorker.register("sw.js", { scope: "./" })
+                .then(async (registration) => {
+                    await navigator.serviceWorker.ready;
+                    return registration.active || registration.waiting || registration.installing || null;
+                })
+                .catch((error) => {
+                    console.error("Impossibile attivare la cache offline della mappa.", error);
+                    mapWorkerPromise = null;
+                    return null;
+                });
+        }
+        return mapWorkerPromise;
+    }
+
+    async function sincronizzaStatoOffline() {
+        if (!mapsOfflineCapable) return false;
+        try {
+            const cache = await caches.open(mapCacheName);
+            const marker = await cache.match(markerCacheOffline());
+            const chiavi = await cache.keys();
+            const attivo = Boolean(marker) && chiavi.length > 1;
+            impostaStatoOffline(attivo);
+            return attivo;
+        } catch (error) {
+            console.warn("Impossibile leggere la cache offline della mappa.", error);
+            return false;
+        }
+    }
+
+    function coordinateTessera(longitudine, latitudine, zoom) {
+        const numero = 2 ** zoom;
+        const lat = Math.max(-85.05112878, Math.min(85.05112878, latitudine));
+        const x = Math.floor(((longitudine + 180) / 360) * numero);
+        const seno = Math.sin((lat * Math.PI) / 180);
+        const y = Math.floor((0.5 - Math.log((1 + seno) / (1 - seno)) / (4 * Math.PI)) * numero);
+        return [
+            Math.max(0, Math.min(numero - 1, x)),
+            Math.max(0, Math.min(numero - 1, y))
+        ];
+    }
+
+    function intervalloTessere(bounds, zoom) {
+        const [xMin, yMin] = coordinateTessera(bounds.getWest(), bounds.getNorth(), zoom);
+        const [xMax, yMax] = coordinateTessera(bounds.getEast(), bounds.getSouth(), zoom);
+        if (xMax < xMin || yMax < yMin) return null;
+        return { xMin, xMax, yMin, yMax };
+    }
+
+    function espandiTessera(template, zoom, x, y) {
+        return template
+            .replace(/\{z\}/g, String(zoom))
+            .replace(/\{x\}/g, String(x))
+            .replace(/\{y\}/g, String(y))
+            .replace(/\{s\}/g, ["a", "b", "c"][(x + y) % 3])
+            .replace(/\{r\}/g, "");
+    }
+
+    function aggiungiTessereFonte(fonte, urls, limite) {
+        const template = Array.isArray(fonte.tiles)
+            ? fonte.tiles.find((voce) => typeof voce === "string" && !voce.includes("{quadkey}"))
+            : null;
+        if (!template) return 0;
+        const bounds = map.getBounds();
+        const zoom = map.getZoom();
+        const minZoom = Number.isFinite(fonte.minzoom) ? fonte.minzoom : 0;
+        const maxZoom = Number.isFinite(fonte.maxzoom) ? fonte.maxzoom : 22;
+        const inizio = Math.max(0, Math.floor(minZoom), Math.floor(zoom) - 1);
+        const fine = Math.min(22, Math.floor(maxZoom), Math.ceil(zoom) + 2);
+        let usate = 0;
+        for (let z = inizio; z <= fine; z += 1) {
+            const intervallo = intervalloTessere(bounds, z);
+            if (!intervallo) continue;
+            const conteggio = (intervallo.xMax - intervallo.xMin + 1) * (intervallo.yMax - intervallo.yMin + 1);
+            if (usate + conteggio > limite) break;
+            for (let x = intervallo.xMin; x <= intervallo.xMax; x += 1) {
+                for (let y = intervallo.yMin; y <= intervallo.yMax; y += 1) {
+                    urls.add(espandiTessera(template, z, x, y));
+                }
+            }
+            usate += conteggio;
+        }
+        return usate;
+    }
+
+    async function raccogliUrlOffline() {
+        const pagina = new URL(location.href);
+        const radice = new URL("./", pagina);
+        const urls = new Set();
+        const aggiungi = (valore, base = pagina) => {
+            if (typeof valore !== "string" || !valore) return;
+            try {
+                const url = new URL(valore, base);
+                if (url.protocol !== "http:" && url.protocol !== "https:") return;
+                url.hash = "";
+                urls.add(url.href);
+            } catch (error) {
+                // URL non valido: la voce viene ignorata.
+            }
+        };
+
+        aggiungi(pagina.href);
+        for (const elemento of document.querySelectorAll('script[src], link[rel="stylesheet"][href]')) {
+            aggiungi(elemento.getAttribute("src") || elemento.getAttribute("href"));
+        }
+        for (const percorso of [
+            "mappa.html", "css/home.css", "css/mappa.css", "js/site.js", "js/i18n.js",
+            "js/map-engine.js", "i18n/en.js", "data/poi.geojson", "data/trails/index.json",
+            maplibreModuleUrl
+        ]) {
+            aggiungi(percorso, radice);
+        }
+
+        try {
+            const indice = await fetchJSON(new URL("data/trails/index.json", pagina).href);
+            const sentieri = Array.isArray(indice.data?.trails) ? indice.data.trails : [];
+            for (const voce of sentieri) {
+                aggiungi(voce?.metadata, indice.url);
+                aggiungi(voce?.geojson, indice.url);
+            }
+        } catch (error) {
+            console.warn("Impossibile elencare i dati dei sentieri per la cache offline.", error);
+        }
+
+        if (!map || !styleReady) return [...urls];
+        const stile = map.getStyle();
+        const baseStile = typeof styles[currentStyle] === "string" ? styles[currentStyle] : pagina.href;
+        if (typeof styles[currentStyle] === "string") aggiungi(styles[currentStyle]);
+
+        const fonti = [];
+        for (const fonte of Object.values(stile.sources || {})) {
+            if (!fonte || typeof fonte !== "object") continue;
+            if (Array.isArray(fonte.tiles)) {
+                fonti.push({ tiles: fonte.tiles, minzoom: fonte.minzoom, maxzoom: fonte.maxzoom });
+                continue;
+            }
+            if (typeof fonte.url === "string") {
+                const tilejsonUrl = new URL(fonte.url, baseStile).href;
+                aggiungi(tilejsonUrl);
+                try {
+                    const tilejson = await fetchJSON(tilejsonUrl);
+                    if (Array.isArray(tilejson.data?.tiles)) {
+                        fonti.push({
+                            tiles: tilejson.data.tiles,
+                            minzoom: tilejson.data.minzoom,
+                            maxzoom: tilejson.data.maxzoom
+                        });
+                    }
+                } catch (error) {
+                    console.warn(`Impossibile leggere le tessere di ${tilejsonUrl}.`, error);
+                }
+            }
+        }
+        const limite = Math.max(48, Math.floor(offlineMaxTiles / Math.max(1, fonti.length)));
+        let tessereAggiunte = 0;
+        for (const fonte of fonti) tessereAggiunte += aggiungiTessereFonte(fonte, urls, limite);
+        if (tessereAggiunte === 0) throw new Error("Nessuna tessera cartografica disponibile.");
+
+        if (typeof stile.glyphs === "string") {
+            const fontstack = new Set();
+            for (const layer of Array.isArray(stile.layers) ? stile.layers : []) {
+                const font = layer?.layout?.["text-font"];
+                if (Array.isArray(font) && font.length) {
+                    fontstack.add(font.map((nome) => encodeURIComponent(String(nome))).join(","));
+                }
+            }
+            if (fontstack.size === 0) fontstack.add("Noto%20Sans%20Regular");
+            for (const stack of [...fontstack].slice(0, 4)) {
+                for (const intervallo of ["0-255", "256-511"]) {
+                    aggiungi(stile.glyphs.replace("{fontstack}", stack).replace("{range}", intervallo), baseStile);
+                }
+            }
+        }
+
+        const sprites = Array.isArray(stile.sprite)
+            ? stile.sprite.map((voce) => voce?.url).filter(Boolean)
+            : [stile.sprite];
+        for (const sprite of sprites) {
+            if (typeof sprite !== "string") continue;
+            for (const suffisso of [".json", ".png", "@2x.json", "@2x.png"]) {
+                aggiungi(`${sprite}${suffisso}`, baseStile);
+            }
+        }
+
+        return [...urls];
+    }
+
+    function hideOfflineHint() {
+        clearTimeout(offlineHintTimeout);
+        if (!offlineHint) return;
+        offlineHint.classList.remove("is-visible");
+        offlineHint.setAttribute("aria-hidden", "true");
+    }
+
+    function showOfflineHint(messaggio, { azione = true } = {}) {
+        if (!offlineHint || !offlineHintText) return;
+        hideGestureHint();
+        hideWakeLockHint();
+        offlineHintText.textContent = messaggio;
+        if (offlineHintOff) offlineHintOff.hidden = !azione;
+        offlineHint.classList.add("is-visible");
+        offlineHint.setAttribute("aria-hidden", "false");
+        clearTimeout(offlineHintTimeout);
+        offlineHintTimeout = setTimeout(hideOfflineHint, 7000);
+    }
+
+    function svuotaStatoRicerca() {
+        searchStatus.textContent = "";
+        searchStatus.classList.remove("error");
+    }
+
+    async function attivaMappaOffline() {
+        if (!mapsOfflineCapable) {
+            reportLocationMessage(t("La mappa offline richiede HTTPS (o localhost) e un browser con service worker."), true);
+            return;
+        }
+        if (!styleReady) {
+            reportLocationMessage(t("Attendi il caricamento della mappa e riprova."), true);
+            return;
+        }
+        hideOfflineHint();
+        impostaOfflineOccupato(true);
+        reportLocationMessage(t("Salvataggio della mappa visibile per l’uso offline…"));
+        const worker = await registraServiceWorkerMappa();
+        if (!worker) {
+            impostaOfflineOccupato(false);
+            reportLocationMessage(t("Impossibile preparare la mappa offline."), true);
+            return;
+        }
+        let urls = [];
+        try {
+            urls = await raccogliUrlOffline();
+        } catch (error) {
+            console.error("Impossibile preparare la mappa offline.", error);
+        }
+        if (!urls.length) {
+            impostaOfflineOccupato(false);
+            reportLocationMessage(t("Impossibile preparare la mappa offline."), true);
+            return;
+        }
+        worker.postMessage({ type: "MAGONA_MAP_CACHE", urls });
+    }
+
+    async function disattivaMappaOffline() {
+        hideOfflineHint();
+        impostaOfflineOccupato(true);
+        try {
+            await caches.delete(mapCacheName);
+        } catch (error) {
+            console.warn("Impossibile svuotare la cache offline della mappa.", error);
+        }
+        const worker = await registraServiceWorkerMappa();
+        worker?.postMessage({ type: "MAGONA_MAP_DISABLE" });
+        impostaStatoOffline(false);
+        impostaOfflineOccupato(false);
+        const messaggio = t("Mappa offline disattivata: la cache della mappa è stata svuotata.");
+        reportLocationMessage(messaggio, false, true);
+        svuotaStatoRicerca();
+        showOfflineHint(messaggio, { azione: false });
+    }
+
+    function gestisciMessaggioCache(event) {
+        const dati = event.data;
+        if (!dati || typeof dati !== "object") return;
+        if (dati.type === "MAGONA_MAP_CACHE_PROGRESS") {
+            const totale = Number(dati.total) || 0;
+            const fatte = Number(dati.done) || 0;
+            const percentuale = totale ? Math.min(100, Math.round((fatte / totale) * 100)) : 0;
+            reportLocationMessage(t("Salvataggio della mappa per l’uso offline… {percentuale}%", {
+                percentuale: numeroLocale(percentuale)
+            }));
+            return;
+        }
+        if (dati.type !== "MAGONA_MAP_CACHE_DONE") return;
+        impostaOfflineOccupato(false);
+        const salvate = Number(dati.saved) || 0;
+        const fallite = Number(dati.failed) || 0;
+        if (salvate > 0) {
+            impostaStatoOffline(true);
+            const messaggio = fallite > 0
+                ? t("Mappa salvata solo in parte: {salvate} tessere su {totali}. Controlla la connessione e riprova.", {
+                    salvate: numeroLocale(salvate),
+                    totali: numeroLocale(Number(dati.total) || 0)
+                })
+                : t("Mappa visibile salvata per l’uso offline: {numero} tessere in cache. Puoi consultarla senza connessione.", {
+                    numero: numeroLocale(Number(dati.cached) || salvate)
+                });
+            reportLocationMessage(messaggio, fallite > 0, true);
+            svuotaStatoRicerca();
+            showOfflineHint(messaggio);
+        } else {
+            hideOfflineHint();
+            impostaStatoOffline(false);
+            reportLocationMessage(t("Impossibile salvare la mappa offline. Controlla la connessione e riprova."), true);
+        }
+    }
+
+    function aggiornaMessaggioRete() {
+        if (!offlineButton || !mapsOfflineCapable) return;
+        const attivo = offlineButton.getAttribute("aria-pressed") === "true";
+        if (navigator.onLine) {
+            if (networkWasOffline) reportLocationMessage(t("Connessione di rete ripristinata."));
+        } else {
+            reportLocationMessage(
+                attivo
+                    ? t("Sei offline: la mappa usa i dati salvati in questo browser.")
+                    : t("Sei offline e non ci sono dati salvati: la mappa potrebbe non caricarsi."),
+                !attivo
+            );
+        }
+        networkWasOffline = !navigator.onLine;
+    }
+
+    if (offlineButton) {
+        if (!mapsOfflineCapable) {
+            offlineButton.title = t("La mappa offline richiede HTTPS (o localhost) e un browser con service worker.");
+            offlineButton.setAttribute("aria-label", offlineButton.title);
+        } else {
+            sincronizzaStatoOffline();
+            offlineButton.addEventListener("click", () => {
+                if (offlineBusy) return;
+                if (offlineButton.getAttribute("aria-pressed") === "true") disattivaMappaOffline();
+                else attivaMappaOffline();
+            });
+            if (offlineHintOff) {
+                offlineHintOff.addEventListener("click", () => {
+                    hideOfflineHint();
+                    if (offlineButton.getAttribute("aria-pressed") === "true") disattivaMappaOffline();
+                });
+            }
+            if (offlineHintClose) {
+                offlineHintClose.addEventListener("click", () => {
+                    hideOfflineHint();
+                    offlineButton.focus();
+                });
+            }
+            if (offlineHint) {
+                offlineHint.addEventListener("focusin", () => clearTimeout(offlineHintTimeout));
+                offlineHint.addEventListener("focusout", () => {
+                    if (offlineHint.classList.contains("is-visible")) {
+                        offlineHintTimeout = setTimeout(hideOfflineHint, 1200);
+                    }
+                });
+            }
+            navigator.serviceWorker.addEventListener("message", gestisciMessaggioCache);
+        }
+    }
+    window.addEventListener("offline", aggiornaMessaggioRete);
+    window.addEventListener("online", aggiornaMessaggioRete);
+
+    function impostaStatoSveglia(attivo) {
+        if (!wakeLockButton) return;
+        wakeLockButton.classList.toggle("is-active", attivo);
+        wakeLockButton.setAttribute("aria-pressed", String(attivo));
+    }
+
+    function hideWakeLockHint() {
+        clearTimeout(wakeLockHintTimeout);
+        if (!wakeLockHint) return;
+        wakeLockHint.classList.remove("is-visible");
+        wakeLockHint.setAttribute("aria-hidden", "true");
+    }
+
+    function showWakeLockHint() {
+        if (!wakeLockHint || !wakeLockHintText) return;
+        hideGestureHint();
+        hideOfflineHint();
+        wakeLockHintText.textContent = t("Schermo sempre acceso attivo. Resta attivo finché la pagina è visibile: se cambi app o blocchi il telefono, si sospende.");
+        wakeLockHint.classList.add("is-visible");
+        wakeLockHint.setAttribute("aria-hidden", "false");
+        clearTimeout(wakeLockHintTimeout);
+        wakeLockHintTimeout = setTimeout(hideWakeLockHint, 5000);
+    }
+
+    async function richiediSveglia(mostraAnnuncio = false) {
+        if (!wakeLockCapable || !wakeLockWanted || wakeLockSentinel) return;
+        try {
+            const sentinel = await navigator.wakeLock.request("screen");
+            if (!wakeLockWanted) {
+                await sentinel.release();
+                return;
+            }
+            wakeLockSentinel = sentinel;
+            sentinel.addEventListener("release", () => {
+                if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
+            });
+            impostaStatoSveglia(true);
+            if (mostraAnnuncio) showWakeLockHint();
+            else reportLocationMessage(t("Schermo sempre acceso attivo."));
+        } catch (error) {
+            console.error("Impossibile mantenere lo schermo acceso.", error);
+            wakeLockSentinel = null;
+            wakeLockWanted = false;
+            hideWakeLockHint();
+            impostaStatoSveglia(false);
+            reportLocationMessage(t("Impossibile mantenere lo schermo acceso."), true);
+        }
+    }
+
+    async function rilasciaSveglia() {
+        wakeLockWanted = false;
+        hideWakeLockHint();
+        if (wakeLockSentinel) {
+            try {
+                await wakeLockSentinel.release();
+            } catch (error) {
+                console.warn("Impossibile rilasciare il blocco dello schermo.", error);
+            }
+            wakeLockSentinel = null;
+        }
+        impostaStatoSveglia(false);
+    }
+
+    if (wakeLockButton) {
+        if (!wakeLockCapable) {
+            wakeLockButton.disabled = true;
+            wakeLockButton.title = t("Questo browser non supporta il blocco dello schermo acceso.");
+            wakeLockButton.setAttribute("aria-label", wakeLockButton.title);
+        } else {
+            wakeLockButton.addEventListener("click", () => {
+                if (wakeLockWanted) {
+                    rilasciaSveglia();
+                    reportLocationMessage(t("Schermo sempre acceso disattivato."));
+                } else {
+                    wakeLockWanted = true;
+                    richiediSveglia(true);
+                }
+            });
+            if (wakeLockHintOff) {
+                wakeLockHintOff.addEventListener("click", () => {
+                    if (wakeLockWanted) {
+                        rilasciaSveglia();
+                        reportLocationMessage(t("Schermo sempre acceso disattivato."));
+                    } else {
+                        hideWakeLockHint();
+                    }
+                });
+            }
+            if (wakeLockHintClose) {
+                wakeLockHintClose.addEventListener("click", () => {
+                    hideWakeLockHint();
+                    wakeLockButton.focus();
+                });
+            }
+            if (wakeLockHint) {
+                wakeLockHint.addEventListener("focusin", () => clearTimeout(wakeLockHintTimeout));
+                wakeLockHint.addEventListener("focusout", () => {
+                    if (wakeLockHint.classList.contains("is-visible")) {
+                        wakeLockHintTimeout = setTimeout(hideWakeLockHint, 1200);
+                    }
+                });
+            }
+        }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "hidden") {
+            hideWakeLockHint();
+            hideOfflineHint();
+        } else if (wakeLockWanted) {
+            richiediSveglia();
+        }
+    });
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted && wakeLockWanted) richiediSveglia();
+    });
+    window.addEventListener("pagehide", () => {
+        if (wakeLockSentinel) wakeLockSentinel.release().catch(() => {});
+    });
+
     function updateGestureHintText() {
         gestureHintText.textContent = coarsePointer.matches
             ? t("Usa due dita per spostare e ingrandire la mappa")
@@ -1646,6 +2169,8 @@
 
     function showGestureHint() {
         if (mapFrame.classList.contains("is-expanded")) return;
+        hideWakeLockHint();
+        hideOfflineHint();
         updateGestureHintText();
         gestureHint.classList.add("is-visible");
         gestureHint.setAttribute("aria-hidden", "false");
@@ -1666,7 +2191,11 @@
                 map.cooperativeGestures.enable();
             }
         }
-        if (expanded) hideGestureHint();
+        if (expanded) {
+            hideGestureHint();
+            hideWakeLockHint();
+            hideOfflineHint();
+        }
         expandButton.setAttribute("aria-expanded", String(expanded));
         expandButton.setAttribute("aria-pressed", String(expanded));
         expandLabel.textContent = expanded ? t("Riduci mappa") : t("Espandi mappa");

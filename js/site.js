@@ -65,7 +65,7 @@ function setupEntryDialog() {
                     <p class="entry-dialog-summary"><strong>${siteT("Sicurezza e responsabilità:")}</strong> ${siteT("contenuti informativi. Verifica sempre segnaletica, divieti e fonti ufficiali prima di partire.")}</p>
                     <section class="entry-consent" aria-labelledby="entry-consent-title">
                         <h3 id="entry-consent-title">${siteT("Cookie e servizi esterni")}</h3>
-                        <p>${siteT("Magona Explorer non usa cookie di profilazione, pubblicità o statistiche. Nel browser salva solo dati tecnici (localStorage): la cache meteo, lo stato delle richieste e la conferma di questo avviso.")}</p>
+                        <p>${siteT("Magona Explorer non usa cookie di profilazione, pubblicità o statistiche. Nel browser salva solo dati tecnici: la cache meteo e lo stato delle richieste in localStorage, la conferma di questo avviso e, se attivi “Mappa offline”, le tessere della mappa nella cache del browser.")}</p>
                         <p>${siteT("Mappa, meteo e ricerca luoghi caricano risorse da servizi esterni che ricevono il tuo indirizzo IP e dati tecnici come browser e area visualizzata. Accettando autorizzi queste richieste; senza di esse queste funzioni non sono disponibili.")}</p>
                         <ul class="entry-consent-services">
                             <li><strong>MapLibre GL JS</strong> ${siteT("(unpkg/Cloudflare): codice e stile della mappa.")}</li>

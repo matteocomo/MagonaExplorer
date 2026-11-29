@@ -33,6 +33,8 @@ La home offre un riepilogo del meteo in Magona e i collegamenti principali:
 - **Clicca o tocca un sentiero** per evidenziarlo e aprire la scheda; clicca un marcatore per il popup del punto. Cliccare di nuovo lo stesso marcatore chiude il popup.
 - Usa il pulsante della **posizione** per centrare la mappa sulla tua posizione (la posizione non viene salvata).
 - **Espandi la mappa** a schermo intero per più spazio; “Ritorna alla vista iniziale” ripristina l’inquadratura.
+- **Salva la mappa offline** con il pulsante della freccia: tessere, stili, caratteri, sentieri e punti dell’area visibile vengono conservati nella cache del browser per l’uso senza connessione. Premi di nuovo il pulsante per svuotare la cache. Servono HTTPS (o `localhost`) e un browser con service worker.
+- **Tieni lo schermo acceso** con il pulsante del sole: usa la Screen Wake Lock API, dove il browser la supporta.
 - Fuori dallo schermo intero lo zoom con rotellina richiede `Ctrl`/`⌘` (o due dita su touch); in schermo intero è libero.
 
 ### Sentieri
@@ -52,13 +54,13 @@ La home offre un riepilogo del meteo in Magona e i collegamenti principali:
 - **Note legali e privacy** spiega quali servizi esterni vengono contattati e come vengono trattati i dati.
 
 ### Smartphone e tablet
-Il sito è responsive. Per un uso più comodo: espandi la mappa, usa due dita per spostarti e ingrandire, e tieni il telefono in verticale per leggere le schede.
+Il sito è responsive. Per un uso più comodo: espandi la mappa, usa due dita per spostarti e ingrandire, salva la mappa visibile per l’uso offline e attiva lo schermo sempre acceso durante l’escursione. Tieni il telefono in verticale per leggere le schede.
 
 ## Prima di partire
 
 - Controlla **meteo e stato del terreno**, ma non fidarti solo della stima: guarda il cielo e chiedi informazioni sul posto.
 - Verifica **divieti, chiusure, periodi di caccia, rischio incendi e ordinanze** presso Comune, Regione e ente gestore.
-- Scarica il **GPX** e tieni una traccia alternativa; il sito richiede connessione a Internet per mappa, meteo e ricerca.
+- Scarica il **GPX** e tieni una traccia alternativa; se vuoi usare la mappa senza rete, attiva prima “Mappa offline” dall’area visibile. Meteo e ricerca luoghi richiedono una connessione.
 - Porta **acqua**, kit di riparazione, telefono carico e protezioni. Valuta le tue capacità e l’attrezzatura.
 - Rispetta pedoni, cavalli, fauna e segnaletica; resta sui sentieri e non lasciare rifiuti.
 - In caso di emergenza chiama il **112**.
@@ -94,7 +96,7 @@ Il sito è un progetto statico (HTML/CSS/JavaScript) senza backend né build: pu
 
 - Avvio locale: dalla cartella del progetto `python3 -m http.server 8000`, poi apri `http://localhost:8000/`.
 - I dati dei sentieri e le pagine delle schede si rigenerano con gli script in `tools/` (Python 3, sola libreria standard). Il flusso completo è descritto in [`data/README.md`](data/README.md).
-- La mappa usa MapLibre GL JS, OpenFreeMap/OpenStreetMap, Esri per il satellite, Open-Meteo, Photon e i Terrain Tiles AWS.
+- La mappa usa MapLibre GL JS, OpenFreeMap/OpenStreetMap, Esri per il satellite, Open-Meteo, Photon e i Terrain Tiles AWS. La modalità offline usa il service worker `sw.js` e la Cache Storage del browser.
 - Prima di riutilizzare dati, tracce GPX o immagini, verifica provenienza, diritti e licenze.
 
 ## Attribuzioni

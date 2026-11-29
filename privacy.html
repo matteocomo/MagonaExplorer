@@ -58,7 +58,7 @@
     <main id="contenuto">
         <section class="legal-page container" aria-labelledby="legal-title">
             <h1 id="legal-title">Note legali e privacy</h1>
-            <p class="legal-intro">Informazioni sul progetto, sui servizi esterni e sui contenuti. Ultimo aggiornamento: 28 novembre 2026.</p>
+            <p class="legal-intro">Informazioni sul progetto, sui servizi esterni e sui contenuti. Ultimo aggiornamento: 29 novembre 2026.</p>
 
             <div class="legal-layout">
                 <nav class="legal-toc" aria-label="Indice della pagina">
@@ -85,6 +85,7 @@
                     <li><strong>Testo della ricerca</strong>: quando si avvia la ricerca di un luogo, il testo inserito viene inviato al servizio Photon (komoot). La ricerca non parte mentre si digita.</li>
                     <li><strong>Posizione geografica</strong>: solo se si preme il pulsante “Centra la mia posizione” e si autorizza il browser. La posizione è usata nel browser per centrare la mappa e non viene salvata né trasmessa dal sito.</li>
                     <li><strong>Memoria locale del meteo</strong>: una copia temporanea dei dati Open-Meteo e l’orario dell’ultimo tentativo di richiesta sono salvati nel <code>localStorage</code> del browser, senza identificatori personali (vedi sotto). La stessa cache è condivisa tra home e pagina Meteo.</li>
+                    <li><strong>Memoria locale della mappa</strong>: <span>quando attivi “Mappa offline”, le tessere cartografiche e gli altri file della mappa visualizzata vengono conservati nella cache del browser per l’uso senza connessione. Restano nel dispositivo finché non disattivi la modalità o cancelli i dati del sito.</span></li>
                 </ul>
                 <h3>Finalità e basi giuridiche</h3>
                 <p>I dati sono trattati per erogare il sito, mostrare mappe e meteo, permettere la ricerca, garantire la sicurezza tecnica e rispondere alle richieste degli utenti. La base giuridica è il legittimo interesse (art. 6, par. 1, lett. f, GDPR) a fornire un servizio informativo richiesto e a proteggere il sito. La geolocalizzazione è attivata solo su richiesta dell’utente.</p>
@@ -110,6 +111,7 @@
                 <h2 id="cookie">Cookie e memoria locale</h2>
                 <p>Questo sito <strong>non usa cookie</strong> e non contiene strumenti di analytics, pubblicità o profilazione. Nella home e nella pagina meteo viene usata la memoria locale del browser (<code>localStorage</code>) per conservare una copia temporanea dei dati Open-Meteo, con la chiave <code>magona-meteo-v1:43.27,10.6</code>, e solo l’orario e l’esito dell’ultima richiesta con la chiave <code>magona-meteo-v1:stato-richiesta</code>. La copia non contiene identificatori personali, viene considerata valida per 30 minuti e serve solo a evitare richieste ripetute. Puoi cancellarla dalle impostazioni del browser (“Dati dei siti” / “Memoria locale”).</p>
                 <p>La conferma dell’avviso iniziale è salvata con la chiave <code>magona_entry_notice_v1</code>. Finché non viene accettato, mappa, meteo e ricerca luoghi non avviano le richieste ai servizi esterni; il resto del sito è consultabile e questa pagina resta sempre accessibile senza accettare.</p>
+                <p>La modalità “Mappa offline” usa il Cache Storage del browser per conservare le tessere e i file della mappa dell’area visualizzata; la cache viene svuotata quando disattivi la modalità o cancelli i dati del sito. Lo schermo sempre acceso usa l’API Screen Wake Lock del browser e non comporta il salvataggio di dati.</p>
                 <p>Il sito non imposta cookie; eventuali cookie o memorizzazioni gestiti dai domini esterni (OpenFreeMap, Esri/ArcGIS, unpkg, Open-Meteo, AWS, Photon) sono disciplinati dalle rispettive informative. Se in futuro verranno aggiunti servizi che usano cookie o strumenti di tracciamento, la presente pagina sarà aggiornata e, se necessario, sarà richiesto un consenso specifico.</p>
                 <button type="button" class="btn btn-primary" id="reset-consent">Rivedi l’avviso su cookie e servizi esterni</button>
 

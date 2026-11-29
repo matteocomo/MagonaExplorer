@@ -125,12 +125,40 @@
                                 </button>
                             </div>
                         </div>
+                        <div class="map-gesture-hint map-wakelock-hint" id="map-wakelock-hint" aria-hidden="true">
+                            <div class="map-gesture-hint-card" role="status" aria-live="polite">
+                                <p class="map-gesture-hint-text" id="map-wakelock-hint-text"></p>
+                                <button class="map-gesture-hint-action" type="button" id="map-wakelock-hint-off">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v9M6.3 5.7a8 8 0 1 0 11.4 0"></path></svg>
+                                    <span>Disattiva schermo sempre acceso</span>
+                                </button>
+                                <button class="map-gesture-hint-close" type="button" id="map-wakelock-hint-close" aria-label="Chiudi l’avviso">&times;</button>
+                            </div>
+                        </div>
+                        <div class="map-gesture-hint map-offline-hint" id="map-offline-hint" aria-hidden="true">
+                            <div class="map-gesture-hint-card" role="status" aria-live="polite">
+                                <p class="map-gesture-hint-text" id="map-offline-hint-text"></p>
+                                <button class="map-gesture-hint-action" type="button" id="map-offline-hint-off">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11M8 10l4 4 4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+                                    <span>Disattiva mappa offline</span>
+                                </button>
+                                <button class="map-gesture-hint-close" type="button" id="map-offline-hint-close" aria-label="Chiudi l’avviso">&times;</button>
+                            </div>
+                        </div>
                         <button class="map-expand" type="button" id="map-expand" aria-label="Espandi mappa" aria-expanded="false" aria-pressed="false" aria-controls="map-frame" title="Espandi la mappa senza nascondere la barra del browser">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3M21 16v3a2 2 0 0 1-2 2h-3"></path></svg>
                             <span id="map-expand-label">Espandi mappa</span>
                         </button>
                         <button class="map-close" type="button" id="map-close" aria-label="Chiudi la mappa a schermo intero" aria-controls="map-frame" title="Chiudi la mappa a schermo intero" hidden>&times;</button>
                         <button class="map-guide-button" type="button" id="map-guide-open" aria-label="Apri la guida alla mappa" aria-haspopup="dialog" title="Guida alla mappa">?</button>
+                        <div class="map-tools" role="group" aria-label="Strumenti della mappa">
+                            <button class="map-tool-button" type="button" id="map-offline" aria-pressed="false" aria-label="Mappa offline: salva la mappa visibile e usala senza connessione" title="Mappa offline: salva la mappa visibile e usala senza connessione" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11M8 10l4 4 4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+                            </button>
+                            <button class="map-tool-button" type="button" id="map-wakelock" aria-pressed="false" aria-label="Tieni lo schermo acceso durante l’uso della mappa" title="Tieni lo schermo acceso durante l’uso della mappa">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>
+                            </button>
+                        </div>
                         <div class="map-location-control">
                             <span class="map-location-tooltip" id="map-location-tooltip" role="tooltip">La posizione potrebbe non essere precisa al 100%.</span>
                             <button class="map-location-button" type="button" id="map-location" aria-label="Centra la mappa sulla mia posizione" aria-describedby="map-location-tooltip">
@@ -163,9 +191,9 @@
     </main>
     <dialog class="map-guide-dialog" id="map-guide" aria-labelledby="map-guide-title" aria-describedby="map-guide-step-text">
         <div class="map-guide-panel">
-            <p class="map-guide-count" id="map-guide-count">Passo 1 di 3</p>
+            <p class="map-guide-count" id="map-guide-count">Passo 1 di 4</p>
             <h2 id="map-guide-title">Come usare la mappa</h2>
-            <progress class="map-guide-progress" id="map-guide-progress" value="1" max="3" aria-label="Avanzamento della guida"></progress>
+            <progress class="map-guide-progress" id="map-guide-progress" value="1" max="4" aria-label="Avanzamento della guida"></progress>
             <p id="map-guide-step-text" aria-live="polite"></p>
             <div class="map-guide-actions">
                 <button type="button" class="btn map-guide-secondary" id="map-guide-skip">Salta guida</button>
