@@ -95,6 +95,7 @@ Per le questioni di privacy e i contatti ufficiali fai riferimento alla pagina *
 Il sito è un progetto statico (HTML/CSS/JavaScript) senza backend né build: può essere usato come base o modello per altre guide locali, cambiando dati, testi e stili.
 
 - Avvio locale: dalla cartella del progetto `python3 -m http.server 8000`, poi apri `http://localhost:8000/`.
+- Il set icone del sito è in `assets/favicon/` (favicon SVG, ICO, PNG, apple-touch-icon e `site.webmanifest`), collegato nell'`<head>` di ogni pagina: se cambi nome o colori del progetto, sostituisci i file, aggiorna il manifest e i riferimenti nelle pagine.
 - I dati dei sentieri e le pagine delle schede si rigenerano con gli script in `tools/` (Python 3, sola libreria standard). Il flusso completo è descritto in [`data/README.md`](data/README.md).
 - La mappa usa MapLibre GL JS, OpenFreeMap/OpenStreetMap, Esri per il satellite, Open-Meteo, Photon e i Terrain Tiles AWS. La modalità offline usa il service worker `sw.js` e la Cache Storage del browser.
 - Prima di riutilizzare dati, tracce GPX o immagini, verifica provenienza, diritti e licenze.
