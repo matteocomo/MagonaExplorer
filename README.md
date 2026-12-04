@@ -22,7 +22,7 @@ Magona Explorer è uno strumento gratuito, senza account e senza app da installa
 ### Home
 La home offre un riepilogo del meteo in Magona e i collegamenti principali:
 - **Esplora il territorio** apre la mappa interattiva;
-- **Mappa interattiva**, **Catalogo sentieri**, **Servizi e punti utili**, **Regolamento e sicurezza** portano alle sezioni dedicate;
+- **Mappa interattiva**, **Catalogo sentieri**, **Luoghi**, **Servizi e punti utili**, **Regolamento e sicurezza** portano alle sezioni dedicate;
 - il pulsante **Meteo completo e stato del terreno** apre la pagina meteo dettagliata.
 
 ### Mappa
@@ -30,6 +30,7 @@ La home offre un riepilogo del meteo in Magona e i collegamenti principali:
 - **Scegli la mappa di base** da *Aspetto e informazioni*: Liberty (standard), Positron (più chiara) o Satellite (immagini aeree con strade ed etichette).
 - **Attiva il rilievo 3D** per vedere il terreno in rilievo; è disponibile solo nell’area della Magona e dintorni.
 - **Mostra o nascondi i livelli**: sentieri, punti acqua, parcheggi, punti d’interesse.
+- Attiva **Copertura mobile** per consultare test di segnale separati dai POI. Il file è inizialmente vuoto e i punti, quando aggiunti, indicano qualità, operatore, data e frase “Indicativo, può variare”.
 - **Clicca o tocca un sentiero** per evidenziarlo e aprire la scheda; clicca un marcatore per il popup del punto. Cliccare di nuovo lo stesso marcatore chiude il popup.
 - Usa il pulsante della **posizione** per centrare la mappa sulla tua posizione (la posizione non viene salvata).
 - **Espandi la mappa** a schermo intero per più spazio; “Ritorna alla vista iniziale” ripristina l’inquadratura.
@@ -47,10 +48,21 @@ La home offre un riepilogo del meteo in Magona e i collegamenti principali:
 - L’**indice del terreno** stima quanto il fondo possa essere umido o fangoso in base alla pioggia recente e ad altri dati: è un’indicazione, non una misura del fango reale.
 - I dati arrivano da Open-Meteo e possono essere riutilizzati dalla cache per evitare richieste ripetute. Il pulsante “Aggiorna” può essere limitato per qualche istante se hai appena aggiornato.
 
-### Servizi, regolamento e sicurezza
-- I **punti utili** (acqua, parcheggi, punti d’interesse) sono mostrati sulla mappa e nella sezione Servizi.
-- La categoria “acqua” è riservata a fontanelle potabili verificate: le fontane non potabili sono indicate come punti d’interesse. Porta sempre acqua con te.
-- **Regolamento e sicurezza** raccoglie indicazioni pratiche e rimandi a Comune, Regione e ente gestore.
+### Luoghi
+- La pagina **Luoghi** legge `data/poi.geojson` e mostra i punti della sezione `luoghi`, raggruppati per natura, borgo e interesse.
+- È possibile filtrare per categoria e aprire ogni scheda sulla mappa tramite `mappa.html?poi=<id>`.
+- Le schede mostrano descrizione, fonte, ultima verifica e eventuale URL ufficiale. I dati mancanti sono segnalati come “DA VERIFICARE”.
+
+### Servizi
+- La pagina **Servizi** legge i punti della sezione `servizi` dalle categorie acqua, parcheggio, barbecue e ristoro.
+- Per l’acqua mostra potabilità sì/no/non verificata; per tutti i servizi mostra orari quando disponibili, fonte e ultima verifica.
+- I punti `ristoro` vengono mostrati solo con `consenso_titolare: true`.
+- Le schede borgo possono filtrare i servizi usando `servizi.html?borgo=<slug>`.
+
+### Regolamento e sicurezza
+- La pagina è organizzata in sezioni ancorate: comportamento e precedenze, ambiente e rifiuti, caccia, incendi, condizioni e stagionalità, emergenze, senza segnale, fonti ufficiali e disclaimer.
+- Ogni regola specifica indica Fonte e Ultimo aggiornamento; i dati ufficiali non verificati restano marcati “DA VERIFICARE”.
+- La sezione “Senza segnale” collega il livello Copertura mobile della mappa tramite `mappa.html?layer=segnale`.
 - **Note legali e privacy** spiega quali servizi esterni vengono contattati e come vengono trattati i dati.
 
 ### Smartphone e tablet

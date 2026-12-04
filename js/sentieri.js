@@ -7,6 +7,8 @@
     const i18n = window.MagonaI18n;
     const trailList = document.getElementById("trail-list");
     const status = document.getElementById("trail-list-status");
+    const searchForm = document.getElementById("trail-search-form");
+    const searchInput = document.getElementById("trail-search");
     const SVG_NS = "http://www.w3.org/2000/svg";
     const PREVIEW_WIDTH = 400;
     const PREVIEW_HEIGHT = 300;
@@ -177,6 +179,7 @@
             ? i18n.number(Number(metadata.computed.lengthKm), { maximumFractionDigits: 2 })
             : Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 });
         const bikeType = metadata.sourceMetrics.bikeType;
+        card.dataset.search = `${t(metadata.name)} ${metadata.area || ""} ${difficulty} ${metadata.sourceMetrics.type || ""} ${bikeType || ""}`;
         const summary = document.createElement("p");
         summary.className = "trail-list-summary";
         summary.textContent = t("{lunghezza} km calcolati · {tipologia}{bici}", {
@@ -215,6 +218,41 @@
         card.append(body);
         trailList.append(card);
     }
+
+    function normalizzaRicerca(valore) {
+        return String(valore || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase()
+            .trim();
+    }
+
+    function filtraSentieri() {
+        const query = normalizzaRicerca(searchInput?.value);
+        let visible = 0;
+        for (const card of trailList.querySelectorAll(".trail-list-card")) {
+            const matches = !query || normalizzaRicerca(card.dataset.search).includes(query);
+            card.hidden = !matches;
+            if (matches) visible += 1;
+        }
+        if (query) {
+            status.textContent = visible === 1
+                ? t("È stato trovato 1 sentiero.")
+                : t("Sono stati trovati {numero} sentieri.", { numero: visible });
+            status.classList.toggle("error", visible === 0);
+        } else if (trailList.children.length) {
+            status.textContent = trailList.children.length === 1
+                ? t("È disponibile 1 percorso.")
+                : t("Sono disponibili {numero} percorsi.", { numero: trailList.children.length });
+            status.classList.remove("error");
+        }
+    }
+
+    searchInput?.addEventListener("input", filtraSentieri);
+    searchForm?.addEventListener("submit", (event) => {
+        event.preventDefault();
+        filtraSentieri();
+    });
 
     async function loadTrailList() {
         try {

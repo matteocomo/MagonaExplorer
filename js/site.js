@@ -89,7 +89,6 @@ function setupEntryDialog() {
 
     const dialog = document.getElementById("entry-dialog");
     const panel = dialog.querySelector(".entry-dialog-panel");
-    const title = document.getElementById("entry-title");
     const checkbox = document.getElementById("entry-consent-check");
     const accept = document.getElementById("entry-accept");
     const legalLink = dialog.querySelector(".entry-dialog-legal");
@@ -104,11 +103,7 @@ function setupEntryDialog() {
     checkbox?.addEventListener("change", syncAccept);
 
     document.body.classList.add("dialog-open");
-    if (title) {
-        title.setAttribute("tabindex", "-1");
-        title.focus({ preventScroll: true });
-        title.addEventListener("blur", () => title.removeAttribute("tabindex"), { once: true });
-    }
+    checkbox?.focus({ preventScroll: true });
     if (panel) panel.scrollTop = 0;
 
     const close = () => {

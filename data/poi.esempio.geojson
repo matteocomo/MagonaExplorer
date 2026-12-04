@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Luogo esempio natura — DA VERIFICARE",
+        "categoria": "natura",
+        "sezione": "luoghi",
+        "id": "luogo-esempio-natura",
+        "descrizione": "Voce di esempio non pubblicata: dati, posizione e descrizione DA VERIFICARE.",
+        "fonte": "DA VERIFICARE",
+        "ultima_verifica": "DA VERIFICARE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0, 0]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Luogo esempio borgo — DA VERIFICARE",
+        "categoria": "borgo",
+        "sezione": "luoghi",
+        "id": "luogo-esempio-borgo",
+        "descrizione": "Voce di esempio non pubblicata: dati, posizione e descrizione DA VERIFICARE.",
+        "fonte": "DA VERIFICARE",
+        "ultima_verifica": "DA VERIFICARE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0, 0]
+      }
+    }
+  ]
+}

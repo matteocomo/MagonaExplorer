@@ -2,7 +2,110 @@
 
 La pagina `mappa.html` legge l'indice `data/trails/index.json` e offre filtri per categoria. Cliccando un sentiero si apre un banner con nome, area, lunghezza calcolata, difficoltà e link a `sentieri/<id>.html`. Le card riepilogative sono in `sentieri.html`; ogni percorso ha una pagina dedicata `sentieri/<id>.html`, generata da `tools/genera-pagine-sentieri.py` a partire dal suo JSON e dal template `tools/template-sentiero.html`. Ogni voce dell'indice indica un GeoJSON con la geometria e un JSON separato con scheda, metriche, fonti e livello di verifica. Per aggiungere un percorso, inserire i GPX esportati in `data/gpx/` (cartella locale ignorata da git), eseguire `python3 tools/genera-dati-sentieri.py` per ripulire i file, creare GeoJSON/JSON e aggiornare l'indice, quindi `python3 tools/genera-pagine-sentieri.py` per le schede. Non collegare segmenti GPX distinti.
 
-I punti d'acqua, i parcheggi e gli altri punti d'interesse sono caricati da `data/poi.geojson` come Feature GeoJSON di tipo `Point`. Ogni feature deve avere le proprietà `nome` e `categoria`; i valori ammessi per `categoria` sono `acqua`, `parcheggio` e `interesse`. La proprietà opzionale `descrizione` è mostrata nel popup; le proprietà `fonte` e `osm` servono solo come riferimento interno. I punti attuali sono stati ricavati da OpenStreetMap (licenza ODbL 1.0, attribuzione a © OpenStreetMap contributors mostrata sulla mappa e nella pagina Note legali e privacy) e inseriti con categoria `interesse`: località, valichi, punti panoramici, cime, aree picnic e fontane non potabili. La categoria `acqua` va riservata all'acqua potabile verificata; al momento non risultano fontane potabili dentro la Macchia della Magona, quindi le fontane vanno aggiunte solo dopo conferma della potabilità e della posizione.
+I punti d'acqua, i parcheggi e gli altri punti d'interesse sono caricati da `data/poi.geojson` come Feature GeoJSON di tipo `Point`.
+
+Ogni feature deve avere:
+
+- `properties.nome`: testo non vuoto.
+- `properties.categoria`: `acqua`, `parcheggio`, `interesse`, `natura`, `borgo`, `barbecue` o `ristoro`.
+- `geometry.coordinates`: `[longitudine, latitudine]`.
+
+Tutte le proprietà seguenti sono opzionali, salvo i vincoli indicati:
+
+- `properties.sezione`: `luoghi` oppure `servizi`; il valore predefinito è `luoghi`.
+- `properties.id`: slug stabile in minuscolo, con lettere, numeri e trattini.
+- `properties.url`: URL completo `http://` o `https://`.
+- `properties.ultima_verifica`: data in formato `YYYY-MM-DD`.
+- `properties.potabile`: `true`, `false` o `null`, ammesso solo con categoria `acqua`.
+- `properties.orari`: testo libero.
+- `properties.consenso_titolare`: `true` oppure `false`, ammesso solo con categoria `ristoro`.
+- `properties.borgo`: slug facoltativo del borgo associato a un servizio.
+- `properties.descrizione`, `properties.fonte` e `properties.osm`: testo opzionale; `descrizione` è mostrata nel popup.
+
+La categoria `acqua` va riservata alle fontane o ai punti acqua con potabilità esplicitamente documentata o non potabile esplicitamente indicata. `potabile=true` indica acqua potabile verificata; `potabile=false` indica acqua non potabile; `potabile=null` indica stato non verificato e deve restare chiaramente indicato come tale.
+
+I punti `ristoro` sono pubblicati sulla mappa solo quando `consenso_titolare` è esplicitamente `true`. Senza consenso verificato il punto non viene inserito nel dataset visibile né mostrato nelle pagine che leggono i dati.
+
+I punti attuali sono stati ricavati da OpenStreetMap (licenza ODbL 1.0, attribuzione a © OpenStreetMap contributors mostrata sulla mappa e nella pagina Note legali e privacy). Fonte dell'Aquila è classificata come `acqua` con `potabile=false`, secondo la descrizione già presente. Le altre fontane o località non devono cambiare categoria fino a verifica puntuale.
+
+Esempio retrocompatibile, senza nuove proprietà obbligatorie:
+
+```json
+{
+  "type": "Feature",
+  "properties": {
+    "nome": "Terminino",
+    "categoria": "interesse"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [10.658225, 43.27247]
+  }
+}
+```
+
+Esempio con nuove proprietà opzionali:
+
+```json
+{
+  "type": "Feature",
+  "properties": {
+    "nome": "DA VERIFICARE",
+    "categoria": "natura",
+    "sezione": "luoghi",
+    "id": "da-verificare",
+    "url": "https://example.invalid/",
+    "ultima_verifica": "DA VERIFICARE",
+    "orari": "DA VERIFICARE"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [0, 0]
+  }
+}
+```
+
+Nota: nell'esempio sopra è intenzionalmente marcato `DA VERIFICARE`; non va inserito come punto reale.
+
+Validare il file con:
+
+```bash
+python3 tools/verifica-poi.py
+```
+
+## Copertura mobile
+
+Il livello opzionale **Copertura mobile** usa `data/segnale.geojson`, una FeatureCollection di Point separata dai POI.
+
+Ogni feature deve avere:
+
+- `properties.id`: slug stabile in minuscolo, con lettere, numeri e trattini.
+- `properties.qualita`: `assente`, `scarsa` o `buona`.
+- `properties.operatore`: `TIM`, `Vodafone`, `WindTre`, `Iliad` oppure `altro`.
+- `properties.data_test`: data in formato `YYYY-MM-DD`.
+- `properties.note`: testo libero, anche vuoto.
+- `geometry.coordinates`: `[longitudine, latitudine]`.
+
+Esempio di schema, da usare solo dopo una rilevazione verificata:
+
+```json
+{
+  "type": "Feature",
+  "properties": {
+    "id": "da-verificare",
+    "qualita": "scarsa",
+    "operatore": "altro",
+    "data_test": "YYYY-MM-DD",
+    "note": "DA VERIFICARE"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [10.65, 43.27]
+  }
+}
+```
+
+L'esempio non va inserito nel file reale. Il valore `qualita="assente"` è visibile normalmente come gli altri valori e usa un colore distinto.
 
 La ricerca confronta i nomi dei sentieri e dei punti caricati dal sito e, all'invio del modulo, cerca anche luoghi tramite il server dimostrativo [Photon di komoot](https://github.com/komoot/photon#demo-server), basato sui dati OpenStreetMap. Il testo cercato e l'indirizzo IP sono trasmessi al servizio esterno: non inserire dati personali. I risultati esterni sono indicativi e non identificano accessi ufficiali. Il servizio non garantisce disponibilità e può limitare il traffico; per un uso intenso è necessario utilizzare un'istanza propria o un altro servizio adeguato.
 

@@ -18,7 +18,7 @@
     const maplibreDist = "https://unpkg.com/maplibre-gl@6.17.0/dist";
     const maplibreCssUrl = `${maplibreDist}/maplibre-gl.css`;
     const maplibreModuleUrl = `${maplibreDist}/maplibre-gl.mjs`;
-    const mapCacheName = "magona-map-v1"; // Deve coincidere con CACHE_VERSION in sw.js.
+    const mapCacheName = "magona-map-v2"; // Deve coincidere con CACHE_VERSION in sw.js.
     const mapCacheMarker = "__magona_map_offline__";
     const offlineMaxTiles = 240;
 
@@ -136,16 +136,26 @@
     const emptyCollection = { type: "FeatureCollection", features: [] };
     const trailLabelSourceId = "trail-labels";
     const trailLabelLayerId = "trail-labels";
+    const signalSourceId = "map-mobile-coverage";
+    const signalLayerId = "mobile-coverage";
     const poiCategories = {
         acqua: { label: "Punto acqua", color: "#0f7d97" },
         parcheggio: { label: "Parcheggio", color: "#4a44a8" },
-        interesse: { label: "Punto d’interesse", color: "#7c3aed" }
+        interesse: { label: "Punto d’interesse", color: "#7c3aed" },
+        natura: { label: "Natura", color: "#397547" },
+        borgo: { label: "Borgo", color: "#9a6a33" },
+        barbecue: { label: "Barbecue", color: "#c25b32" },
+        ristoro: { label: "Ristoro", color: "#b08a20" }
     };
     const poiIconOptions = { width: 48, height: 54, pixelRatio: 2 };
     const poiGlyphs = {
         acqua: drawWaterGlyph,
         parcheggio: drawParkingGlyph,
-        interesse: drawStarGlyph
+        interesse: drawStarGlyph,
+        natura: drawLeafGlyph,
+        borgo: drawVillageGlyph,
+        barbecue: drawBarbecueGlyph,
+        ristoro: drawRefreshmentGlyph
     };
     const guideSteps = [
         "Cerca un sentiero, un comune o un luogo usando il campo di ricerca.",
@@ -157,7 +167,12 @@
         sentieri: true,
         acqua: true,
         parcheggio: true,
-        interesse: true
+        interesse: true,
+        natura: true,
+        borgo: true,
+        barbecue: true,
+        ristoro: true,
+        segnale: true
     };
 
     let map;
@@ -166,6 +181,7 @@
     let styleReady = false;
     let dataLoadingStarted = false;
     let poiData = { type: "FeatureCollection", features: [] };
+    let signalData = { type: "FeatureCollection", features: [] };
     let initialBounds = null;
     const trails = [];
     const interactiveLayerIds = [];
@@ -356,6 +372,114 @@
         context.fill();
     }
 
+    function drawLeafGlyph(context) {
+        context.beginPath();
+        context.moveTo(6, -6);
+        context.bezierCurveTo(1, -7, -6, -3, -6, 3);
+        context.bezierCurveTo(-1, 7, 6, 5, 6, -6);
+        context.closePath();
+        context.fill();
+        context.strokeStyle = "rgba(255,255,255,0.9)";
+        context.lineWidth = 1;
+        context.beginPath();
+        context.moveTo(-5, 5);
+        context.lineTo(5, -5);
+        context.stroke();
+    }
+
+    function drawVillageGlyph(context) {
+        context.beginPath();
+        context.moveTo(-7, -1);
+        context.lineTo(0, -7);
+        context.lineTo(7, -1);
+        context.lineTo(5, -1);
+        context.lineTo(5, 7);
+        context.lineTo(-5, 7);
+        context.lineTo(-5, -1);
+        context.closePath();
+        context.fill();
+        context.fillRect(-1.5, 2, 3, 5);
+    }
+
+    function drawBarbecueGlyph(context) {
+        context.beginPath();
+        context.arc(0, -1, 6, Math.PI, 0);
+        context.lineTo(5, 1);
+        context.lineTo(-5, 1);
+        context.closePath();
+        context.fill();
+        context.fillRect(-1, 2, 2, 5);
+        context.beginPath();
+        context.moveTo(-5, 7);
+        context.lineTo(5, 7);
+        context.strokeStyle = context.fillStyle;
+        context.lineWidth = 1.5;
+        context.stroke();
+    }
+
+    function drawRefreshmentGlyph(context) {
+        context.beginPath();
+        context.moveTo(-4, -7);
+        context.lineTo(-4, 7);
+        context.moveTo(-4, -3);
+        context.quadraticCurveTo(-1, -3, -1, 0);
+        context.quadraticCurveTo(-1, 3, -4, 3);
+        context.moveTo(3, -7);
+        context.lineTo(3, 7);
+        context.moveTo(3, -7);
+        context.quadraticCurveTo(6, -4, 3, -1);
+        context.strokeStyle = context.fillStyle;
+        context.lineWidth = 2;
+        context.lineCap = "round";
+        context.stroke();
+    }
+
+    function signalColor(quality) {
+        if (quality === "buona") return "#267a4a";
+        if (quality === "scarsa") return "#bd8d27";
+        return "#7a4d4d";
+    }
+
+    function createSignalIcon(quality) {
+        const { width, height, pixelRatio } = poiIconOptions;
+        const canvas = document.createElement("canvas");
+        canvas.width = width * pixelRatio;
+        canvas.height = height * pixelRatio;
+        const context = canvas.getContext("2d");
+        if (!context) return null;
+        context.scale(pixelRatio, pixelRatio);
+
+        context.beginPath();
+        context.moveTo(24, 2);
+        context.bezierCurveTo(13.5, 2, 5, 10.5, 5, 21);
+        context.bezierCurveTo(5, 35, 24, 52, 24, 52);
+        context.bezierCurveTo(24, 52, 43, 35, 43, 21);
+        context.bezierCurveTo(43, 10.5, 34.5, 2, 24, 2);
+        context.closePath();
+        context.fillStyle = signalColor(quality);
+        context.strokeStyle = "#ffffff";
+        context.lineWidth = 3;
+        context.lineJoin = "round";
+        context.fill();
+        context.stroke();
+
+        context.beginPath();
+        context.fillStyle = "#ffffff";
+        context.arc(24, 20, 9, 0, Math.PI * 2);
+        context.fill();
+
+        context.fillStyle = signalColor(quality);
+        const heights = quality === "assente"
+            ? [2, 2, 2]
+            : quality === "scarsa"
+                ? [4, 7, 2]
+                : [4, 7, 10];
+        heights.forEach((barHeight, index) => {
+            context.fillRect(18 + index * 5, 25 - barHeight, 3, barHeight);
+        });
+        return context.getImageData(0, 0, canvas.width, canvas.height);
+    }
+
     function createPoiIcon(category) {
         const details = poiCategories[category];
         const glyph = poiGlyphs[category];
@@ -444,6 +568,43 @@
             });
             interactiveLayerIds.push(layerId);
         }
+    }
+
+    function addSignalLayer() {
+        if (!styleReady) return;
+        for (const quality of ["assente", "scarsa", "buona"]) {
+            const iconId = `signal-icon-${quality}`;
+            if (!map.hasImage(iconId)) {
+                const icon = createSignalIcon(quality);
+                if (icon) map.addImage(iconId, icon, { pixelRatio: poiIconOptions.pixelRatio });
+            }
+        }
+        if (!map.getSource(signalSourceId)) {
+            map.addSource(signalSourceId, { type: "geojson", data: signalData });
+        }
+        if (!map.getLayer(signalLayerId)) {
+            map.addLayer({
+                id: signalLayerId,
+                type: "symbol",
+                source: signalSourceId,
+                layout: {
+                    "icon-image": [
+                        "match",
+                        ["get", "qualita"],
+                        "assente", "signal-icon-assente",
+                        "scarsa", "signal-icon-scarsa",
+                        "buona", "signal-icon-buona",
+                        "signal-icon-assente"
+                    ],
+                    "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.52, 13, 0.68, 16, 0.82],
+                    "icon-anchor": "bottom",
+                    "icon-allow-overlap": true,
+                    "icon-ignore-placement": true,
+                    visibility: visibility.segnale ? "visible" : "none"
+                }
+            });
+        }
+        if (!interactiveLayerIds.includes(signalLayerId)) interactiveLayerIds.push(signalLayerId);
     }
 
     function ensureTrailSelectionLayers() {
@@ -765,7 +926,9 @@
         if (!styleReady) return;
         const isVisible = visibility[category];
         const visible = isVisible ? "visible" : "none";
-        const layerIds = category === "sentieri" ?
+        const layerIds = category === "segnale"
+            ? [signalLayerId]
+            : category === "sentieri" ?
             trails.flatMap((trail) => {
                 const ids = trailLayerIds(trail.metadata.id);
                 return [ids.outline, ids.line];
@@ -787,6 +950,8 @@
             const count = poiData.features.filter((feature) => feature.properties.categoria === category).length;
             document.getElementById(`count-${category}`).textContent = String(count);
         }
+        const signalCountElement = document.getElementById("count-segnale");
+        if (signalCountElement) signalCountElement.textContent = String(signalData.features.length);
     }
 
     function styleMapPopup(popup) {
@@ -864,6 +1029,187 @@
         return content;
     }
 
+    function signalQualityLabel(quality) {
+        if (quality === "buona") return t("Buona");
+        if (quality === "scarsa") return t("Scarsa");
+        return t("Assente");
+    }
+
+    function signalPopup(feature) {
+        const properties = feature?.properties || {};
+        const content = document.createElement("div");
+        content.className = "map-place-popup-poi";
+
+        const heading = document.createElement("strong");
+        heading.textContent = t("Copertura mobile");
+        content.append(heading);
+
+        const type = document.createElement("div");
+        type.className = "map-place-popup-type";
+        type.textContent = signalQualityLabel(properties.qualita);
+        content.append(type);
+
+        const operator = document.createElement("small");
+        operator.className = "map-place-popup-meta";
+        operator.textContent = `${t("Operatore")}: ${t(properties.operatore === "altro" ? "Altro" : properties.operatore)}`;
+        content.append(operator);
+
+        const date = document.createElement("small");
+        date.className = "map-place-popup-meta";
+        date.textContent = `${t("Data del test")}: ${typeof properties.data_test === "string" ? properties.data_test : t("DA VERIFICARE")}`;
+        content.append(date);
+
+        if (typeof properties.note === "string" && properties.note.trim()) {
+            const note = document.createElement("p");
+            note.className = "map-place-popup-description";
+            note.textContent = properties.note;
+            content.append(note);
+        }
+
+        const disclaimer = document.createElement("small");
+        disclaimer.className = "map-place-popup-meta";
+        disclaimer.textContent = t("Indicativo, può variare");
+        content.append(disclaimer);
+        return content;
+    }
+
+    function poiPopup(feature) {
+        const properties = feature?.properties || {};
+        const category = properties.categoria;
+        const details = poiCategories[category];
+        const title = typeof properties.nome === "string" ? properties.nome : "";
+        const description = typeof properties.descrizione === "string"
+            ? properties.descrizione
+            : (details ? t(details.label) : "");
+        const content = popupElement(title, description, null, null, details ? t(details.label) : null);
+        content.classList.add("map-place-popup-poi");
+        content.style.setProperty("--poi-color", details?.color || "#315d3b");
+
+        if (category === "acqua" && properties.potabile !== undefined) {
+            const potability = document.createElement("small");
+            potability.className = "map-place-popup-meta";
+            potability.textContent = properties.potabile === true
+                ? t("Acqua potabile")
+                : properties.potabile === false
+                    ? t("Acqua non potabile")
+                    : t("DA VERIFICARE");
+            content.append(potability);
+        }
+        if (typeof properties.orari === "string" && properties.orari.trim()) {
+            const hours = document.createElement("small");
+            hours.className = "map-place-popup-meta";
+            hours.textContent = t("Orari: {orari}", { orari: properties.orari });
+            content.append(hours);
+        }
+        if (typeof properties.ultima_verifica === "string" && properties.ultima_verifica.trim()) {
+            const verified = document.createElement("small");
+            verified.className = "map-place-popup-meta";
+            verified.textContent = t("Ultima verifica: {data}", { data: properties.ultima_verifica });
+            content.append(verified);
+        }
+        if (typeof properties.url === "string" && /^https?:\/\//i.test(properties.url)) {
+            const actions = document.createElement("div");
+            actions.className = "map-place-popup-actions";
+            const link = document.createElement("a");
+            link.className = "btn btn-primary map-place-popup-button";
+            link.href = properties.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = t("Sito ufficiale");
+            actions.append(link);
+            content.append(actions);
+        }
+        return content;
+    }
+
+    function trailElevationProfile(lines) {
+        const mainLine = lines.reduce(
+            (longest, line) => trailLength(line) > trailLength(longest) ? line : longest,
+            lines[0]
+        );
+        const points = Array.isArray(mainLine) ? mainLine.filter((point) =>
+            Array.isArray(point) && point.length >= 3 && Number.isFinite(point[2])
+        ) : [];
+        if (points.length < 2) return null;
+
+        const width = 260;
+        const height = 74;
+        const left = 4;
+        const right = 4;
+        const top = 8;
+        const bottom = 20;
+        const elevations = points.map((point) => point[2]);
+        const minimum = Math.min(...elevations);
+        const maximum = Math.max(...elevations);
+        const span = maximum - minimum;
+
+        const distances = [0];
+        for (let index = 1; index < points.length; index += 1) {
+            const from = points[index - 1];
+            const to = points[index];
+            const earthRadius = 6371000;
+            const latitude1 = from[1] * Math.PI / 180;
+            const latitude2 = to[1] * Math.PI / 180;
+            const latitudeDelta = (to[1] - from[1]) * Math.PI / 180;
+            const longitudeDelta = (to[0] - from[0]) * Math.PI / 180;
+            const a = Math.sin(latitudeDelta / 2) ** 2 +
+                Math.cos(latitude1) * Math.cos(latitude2) * Math.sin(longitudeDelta / 2) ** 2;
+            distances.push(distances[index - 1] + earthRadius * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+        }
+        const totalDistance = distances[distances.length - 1];
+        if (!Number.isFinite(totalDistance) || totalDistance <= 0) return null;
+
+        const plotWidth = width - left - right;
+        const plotHeight = height - top - bottom;
+        const x = (distance) => left + (distance / totalDistance) * plotWidth;
+        const y = (elevation) => top + plotHeight -
+            (span > 0 ? ((elevation - minimum) / span) * plotHeight : plotHeight / 2);
+
+        const profile = document.createElement("div");
+        profile.className = "map-place-popup-elevation";
+
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+
+        const grid = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        grid.setAttribute("x1", String(left));
+        grid.setAttribute("x2", String(width - right));
+        grid.setAttribute("y1", String(height - bottom));
+        grid.setAttribute("y2", String(height - bottom));
+        grid.setAttribute("class", "map-place-popup-elevation-grid");
+        svg.append(grid);
+
+        const coordinates = points.map((point, index) =>
+            `${x(distances[index]).toFixed(1)},${y(point[2]).toFixed(1)}`
+        ).join(" ");
+        const area = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+        area.setAttribute("points",
+            `${left},${height - bottom} ${coordinates} ${width - right},${height - bottom}`);
+        area.setAttribute("class", "map-place-popup-elevation-area");
+        svg.append(area);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("points", coordinates);
+        line.setAttribute("class", "map-place-popup-elevation-line");
+        svg.append(line);
+
+        const labels = document.createElement("div");
+        labels.className = "map-place-popup-elevation-labels";
+        const minimumLabel = document.createElement("span");
+        minimumLabel.textContent = i18n
+            ? i18n.t("{quota} m", { quota: i18n.number(minimum, { maximumFractionDigits: 0 }) })
+            : `${Math.round(minimum)} m`;
+        const maximumLabel = document.createElement("span");
+        maximumLabel.textContent = i18n
+            ? i18n.t("{quota} m", { quota: i18n.number(maximum, { maximumFractionDigits: 0 }) })
+            : `${Math.round(maximum)} m`;
+        labels.append(minimumLabel, maximumLabel);
+        profile.append(svg, labels);
+        return profile;
+    }
+
     function trailPopup(trail) {
         const { metadata } = trail;
         const content = document.createElement("div");
@@ -876,34 +1222,65 @@
         type.textContent = t("Sentiero · {area}", {
             area: (metadata.area || "Macchia della Magona").split(",")[0]
         });
-        const actions = document.createElement("div");
-        actions.className = "map-place-popup-actions";
-        const length = document.createElement("div");
-        length.className = "map-place-popup-length";
-        const lengthValue = document.createElement("span");
-        lengthValue.textContent = i18n
-            ? i18n.number(Number(metadata.computed.lengthKm), { maximumFractionDigits: 2 })
-            : Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 });
-        const lengthUnit = document.createElement("small");
-        lengthUnit.textContent = "km";
-        length.append(lengthValue, lengthUnit);
-        const link = document.createElement("a");
-        link.className = "btn btn-primary map-place-popup-button";
-        link.href = conLingua(`sentieri/${encodeURIComponent(metadata.id)}.html`);
-        link.textContent = t("Dettagli");
-        link.setAttribute("aria-label", t("Dettagli di {nome}", { nome: t(metadata.name) }));
-        actions.append(length, link);
-        const meta = document.createElement("small");
         const difficulty = metadata.sourceMetrics.difficulty;
         const difficultyLabel = /^non indicata$/i.test(difficulty) ?
             t("Difficoltà non indicata") :
             t("Difficoltà {difficolta}", { difficolta: t(difficulty) });
+        const difficultyBadge = document.createElement("span");
+        difficultyBadge.className = "map-place-popup-difficulty";
+        difficultyBadge.textContent = difficultyLabel;
+
+        const profile = trailElevationProfile(trail.lines);
+        if (profile) content.append(heading, type, difficultyBadge, profile);
+        else content.append(heading, type, difficultyBadge);
+
+        const stats = document.createElement("div");
+        stats.className = "map-place-popup-stats";
+        const addStat = (value, label) => {
+            const stat = document.createElement("div");
+            stat.className = "map-place-popup-stat";
+            const statValue = document.createElement("strong");
+            statValue.textContent = value;
+            const statLabel = document.createElement("span");
+            statLabel.textContent = label;
+            stat.append(statValue, statLabel);
+            stats.append(stat);
+        };
+        addStat(
+            i18n
+                ? i18n.number(Number(metadata.computed.lengthKm), { maximumFractionDigits: 2 })
+                : Number(metadata.computed.lengthKm).toLocaleString("it-IT", { maximumFractionDigits: 2 }),
+            "km"
+        );
+
+        const ascent = Number.isFinite(metadata.sourceMetrics.ascentM)
+            ? metadata.sourceMetrics.ascentM
+            : Number(metadata.computed.ascentM);
+        const descent = Number.isFinite(metadata.sourceMetrics.descentM)
+            ? metadata.sourceMetrics.descentM
+            : Number(metadata.computed.descentM);
+        if (Number.isFinite(ascent)) {
+            addStat(`+${i18n ? i18n.number(ascent, { maximumFractionDigits: 0 }) : Math.round(ascent)} m`, t("Dislivello"));
+        }
+        if (Number.isFinite(descent)) {
+            addStat(`−${i18n ? i18n.number(descent, { maximumFractionDigits: 0 }) : Math.round(descent)} m`, t("Discesa"));
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "map-place-popup-actions";
+        const link = document.createElement("a");
+        link.className = "btn btn-primary map-place-popup-button";
+        link.href = conLingua(`sentieri/${encodeURIComponent(metadata.id)}.html`);
+        link.textContent = t("Apri scheda percorso");
+        link.setAttribute("aria-label", t("Dettagli di {nome}", { nome: t(metadata.name) }));
+        actions.append(link);
+        const meta = document.createElement("small");
         const typeLabel = [metadata.sourceMetrics.type, metadata.sourceMetrics.bikeType]
             .filter((value) => typeof value === "string" && value)
             .map((value) => t(value))
             .join(" · ");
-        meta.textContent = `${difficultyLabel} · ${typeLabel} · ${t(metadata.sourceMetrics.status)}`;
-        content.append(heading, type, actions, meta);
+        meta.textContent = `${typeLabel} · ${t(metadata.sourceMetrics.status)}`;
+        content.append(stats, actions, meta);
         return content;
     }
 
@@ -953,7 +1330,14 @@
         let content;
         let key = null;
         let anchor = event.lngLat;
-        if (trail) {
+        if (layerId === signalLayerId) {
+            content = signalPopup(feature);
+            key = `signal:${feature.properties?.id || "unknown"}`;
+            const coordinates = feature.geometry?.coordinates;
+            if (Array.isArray(coordinates) && coordinates.length >= 2) {
+                anchor = [coordinates[0], coordinates[1]];
+            }
+        } else if (trail) {
             content = trailPopup(trail);
             key = `trail:${trail.metadata.id}`;
         } else {
@@ -961,11 +1345,7 @@
             const details = poiCategories[category];
             const title = feature.properties?.nome;
             if (!details || typeof title !== "string" || title.length === 0) return;
-            const description = typeof feature.properties.descrizione === "string" ?
-                t(feature.properties.descrizione) : t(details.label);
-            content = popupElement(title, description, null, null, t(details.label));
-            content.classList.add("map-place-popup-poi");
-            content.style.setProperty("--poi-color", details.color);
+            content = poiPopup(feature);
             key = `poi:${category}:${title}`;
             const coordinates = feature.geometry?.coordinates;
             if (Array.isArray(coordinates) && coordinates.length >= 2) {
@@ -1066,6 +1446,96 @@
         }
     }
 
+    function slugifyPoiName(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "") || "luogo";
+    }
+
+    function poiFeatureId(feature) {
+        const properties = feature?.properties || {};
+        return typeof properties.id === "string" && properties.id
+            ? properties.id
+            : slugifyPoiName(properties.nome);
+    }
+
+    function focusRequestedPoi() {
+        const requested = new URLSearchParams(window.location.search).get("poi");
+        if (!requested) return;
+        const feature = poiData.features.find((item) =>
+            poiFeatureId(item) === requested
+        );
+        if (!feature) return;
+        const category = feature.properties?.categoria;
+        const coordinates = feature.geometry?.coordinates;
+        if (!category || !Array.isArray(coordinates) || coordinates.length < 2) return;
+
+        enableSearchLayer(category);
+        map.easeTo({ center: coordinates, zoom: 15, duration: 500 });
+        map.once("idle", () => {
+            clearTrailSelection();
+            createMapPopup(
+                coordinates,
+                poiPopup(feature),
+                `poi:${category}:${feature.properties.nome}`
+            );
+        });
+    }
+
+    async function loadMobileCoverage() {
+        try {
+            const result = await fetchJSON("data/segnale.geojson");
+            const collection = result.data;
+            if (collection?.type !== "FeatureCollection" || !Array.isArray(collection.features)) {
+                throw new Error("Il GeoJSON della copertura mobile non è una FeatureCollection valida.");
+            }
+
+            const visibleFeatures = [];
+            for (const feature of collection.features) {
+                const properties = feature?.properties || {};
+                const coordinates = feature?.geometry?.coordinates;
+                if (feature?.type !== "Feature" || feature.geometry?.type !== "Point" ||
+                    !Array.isArray(coordinates) || coordinates.length < 2 ||
+                    !Number.isFinite(coordinates[0]) || !Number.isFinite(coordinates[1])) {
+                    throw new Error("Il GeoJSON contiene un punto copertura non valido.");
+                }
+                if (!["assente", "scarsa", "buona"].includes(properties.qualita)) {
+                    throw new Error("Qualità copertura mobile non valida.");
+                }
+                if (!["TIM", "Vodafone", "WindTre", "Iliad", "altro"].includes(properties.operatore)) {
+                    throw new Error("Operatore copertura mobile non valido.");
+                }
+                if (typeof properties.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(properties.id)) {
+                    throw new Error("Id copertura mobile non valido.");
+                }
+                if (typeof properties.data_test !== "string" ||
+                    !/^\d{4}-\d{2}-\d{2}$/.test(properties.data_test)) {
+                    throw new Error("Data test copertura mobile non valida.");
+                }
+                if (properties.note !== undefined && typeof properties.note !== "string") {
+                    throw new Error("Note copertura mobile non valide.");
+                }
+                visibleFeatures.push(feature);
+            }
+
+            signalData = {
+                type: "FeatureCollection",
+                features: visibleFeatures
+            };
+            const source = map.getSource(signalSourceId);
+            if (source) source.setData(signalData);
+            updateCounts();
+        } catch (error) {
+            console.error("Impossibile caricare la copertura mobile:", error);
+            signalData = { type: "FeatureCollection", features: [] };
+            updateCounts();
+            if (mapStatus) mapStatus.textContent = t("Copertura mobile non disponibile.");
+        }
+    }
+
     async function loadPointsOfInterest() {
         try {
             const result = await fetchJSON("data/poi.geojson");
@@ -1074,6 +1544,7 @@
                 throw new Error("Il GeoJSON dei punti d’interesse non è una FeatureCollection valida.");
             }
 
+            const visibleFeatures = [];
             for (const feature of collection.features) {
                 const coordinates = feature?.geometry?.coordinates;
                 if (feature?.type !== "Feature" || feature.geometry?.type !== "Point" ||
@@ -1083,9 +1554,53 @@
                     typeof feature.properties.nome !== "string" || feature.properties.nome.length === 0) {
                     throw new Error("Il GeoJSON contiene un punto d’interesse non valido.");
                 }
+                const properties = feature.properties;
+                if (properties.sezione !== undefined &&
+                    properties.sezione !== "luoghi" && properties.sezione !== "servizi") {
+                    throw new Error("Il GeoJSON contiene una sezione POI non valida.");
+                }
+                if (properties.id !== undefined &&
+                    (typeof properties.id !== "string" ||
+                        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(properties.id))) {
+                    throw new Error("Il GeoJSON contiene un id POI non valido.");
+                }
+                if (properties.url !== undefined &&
+                    (typeof properties.url !== "string" || !/^https?:\/\/[^/\s]+/i.test(properties.url))) {
+                    throw new Error("Il GeoJSON contiene un url POI non valido.");
+                }
+                if (properties.ultima_verifica !== undefined &&
+                    (typeof properties.ultima_verifica !== "string" ||
+                        !/^\d{4}-\d{2}-\d{2}$/.test(properties.ultima_verifica))) {
+                    throw new Error("Il GeoJSON contiene una data di verifica non valida.");
+                }
+                if (properties.orari !== undefined && typeof properties.orari !== "string") {
+                    throw new Error("Il campo orari deve essere un testo.");
+                }
+                if (properties.categoria === "acqua" && properties.potabile !== undefined &&
+                    properties.potabile !== null && typeof properties.potabile !== "boolean") {
+                    throw new Error("Il campo potabile deve essere vero, falso o null.");
+                }
+                if (properties.categoria !== "acqua" && properties.potabile !== undefined) {
+                    throw new Error("Il campo potabile è ammesso solo con categoria 'acqua'.");
+                }
+                if (properties.categoria !== "ristoro" && properties.consenso_titolare !== undefined) {
+                    throw new Error("Il campo consenso_titolare è ammesso solo con categoria 'ristoro'.");
+                }
+                if (properties.categoria === "ristoro" &&
+                    properties.consenso_titolare !== undefined &&
+                    typeof properties.consenso_titolare !== "boolean") {
+                    throw new Error("Il campo consenso_titolare deve essere true oppure false.");
+                }
+                if (properties.categoria === "ristoro" && properties.consenso_titolare !== true) {
+                    continue;
+                }
+                visibleFeatures.push(feature);
             }
 
-            poiData = collection;
+            poiData = {
+                type: "FeatureCollection",
+                features: visibleFeatures
+            };
             const source = map.getSource("map-poi");
             if (source) source.setData(poiData);
             updateCounts();
@@ -1152,13 +1667,23 @@
         ensureTrailSelectionLayers();
         ensureTrailLabelLayer();
         addPoiLayers();
+        addSignalLayer();
         if (selectedTrailId) applyTrailSelection();
         else if (trails.length) updateTrailLabels();
         if (terrain3dInput.checked) applyTerrain3d();
         if (!dataLoadingStarted) {
             dataLoadingStarted = true;
-            Promise.all([loadTrails(), loadPointsOfInterest()]).then(() => {
+            Promise.all([loadTrails(), loadPointsOfInterest(), loadMobileCoverage()]).then(() => {
                 searchButton.disabled = false;
+                focusRequestedPoi();
+                const requestedLayer = new URLSearchParams(window.location.search).get("layer");
+                if (requestedLayer === "segnale") {
+                    visibility.segnale = true;
+                    const signalFilter = filters.querySelector('input[data-layer="segnale"]');
+                    if (signalFilter) signalFilter.checked = true;
+                    updateVisibility("segnale");
+                    updateMenuSummary();
+                }
             });
         }
         if (initialBounds) map.fitBounds(initialBounds, { padding: 48, maxZoom: 15, duration: 0 });
@@ -1303,7 +1828,9 @@
             clearTrailSelection();
             if (result.category) enableSearchLayer(result.category);
             map.easeTo({ center: result.coordinates, zoom: 15 });
-            const content = popupElement(result.name, result.detail);
+            const content = result.feature
+                ? poiPopup(result.feature)
+                : popupElement(result.name, result.detail);
             searchPopup = new maplibregl.Popup({ offset: 12, maxWidth: "320px" }).setDOMContent(content);
             if (result.category) {
                 searchPopup.setLngLat(result.coordinates).addTo(map);
@@ -1348,7 +1875,8 @@
                 categoria: t(poiCategories[feature.properties.categoria].label)
             }),
             category: feature.properties.categoria,
-            coordinates: feature.geometry.coordinates
+            coordinates: feature.geometry.coordinates,
+            feature
         }));
         return [...trailResults, ...poiResults];
     }
@@ -1875,6 +2403,8 @@
         if (!offlineHint) return;
         offlineHint.classList.remove("is-visible");
         offlineHint.setAttribute("aria-hidden", "true");
+        const progress = offlineHint.querySelector(".map-hint-progress");
+        if (progress) progress.replaceWith(progress.cloneNode(false));
     }
 
     function showOfflineHint(messaggio, { azione = true } = {}) {
@@ -1882,11 +2412,13 @@
         hideGestureHint();
         hideWakeLockHint();
         offlineHintText.textContent = messaggio;
-        if (offlineHintOff) offlineHintOff.hidden = !azione;
+        const progress = offlineHint.querySelector(".map-hint-progress");
+        if (progress) progress.replaceWith(progress.cloneNode(false));
+        void offlineHint.offsetWidth;
         offlineHint.classList.add("is-visible");
         offlineHint.setAttribute("aria-hidden", "false");
         clearTimeout(offlineHintTimeout);
-        offlineHintTimeout = setTimeout(hideOfflineHint, 7000);
+        offlineHintTimeout = setTimeout(hideOfflineHint, 5000);
     }
 
     function svuotaStatoRicerca() {
@@ -1905,7 +2437,7 @@
         }
         hideOfflineHint();
         impostaOfflineOccupato(true);
-        reportLocationMessage(t("Salvataggio della mappa visibile per l’uso offline…"));
+        showOfflineHint(t("Salvataggio mappa offline…"));
         const worker = await registraServiceWorkerMappa();
         if (!worker) {
             impostaOfflineOccupato(false);
@@ -1938,8 +2470,7 @@
         worker?.postMessage({ type: "MAGONA_MAP_DISABLE" });
         impostaStatoOffline(false);
         impostaOfflineOccupato(false);
-        const messaggio = t("Mappa offline disattivata: la cache della mappa è stata svuotata.");
-        reportLocationMessage(messaggio, false, true);
+        const messaggio = t("Mappa offline disattivata.");
         svuotaStatoRicerca();
         showOfflineHint(messaggio, { azione: false });
     }
@@ -1951,7 +2482,7 @@
             const totale = Number(dati.total) || 0;
             const fatte = Number(dati.done) || 0;
             const percentuale = totale ? Math.min(100, Math.round((fatte / totale) * 100)) : 0;
-            reportLocationMessage(t("Salvataggio della mappa per l’uso offline… {percentuale}%", {
+            showOfflineHint(t("Salvataggio offline: {percentuale}%", {
                 percentuale: numeroLocale(percentuale)
             }));
             return;
@@ -1963,14 +2494,8 @@
         if (salvate > 0) {
             impostaStatoOffline(true);
             const messaggio = fallite > 0
-                ? t("Mappa salvata solo in parte: {salvate} tessere su {totali}. Controlla la connessione e riprova.", {
-                    salvate: numeroLocale(salvate),
-                    totali: numeroLocale(Number(dati.total) || 0)
-                })
-                : t("Mappa visibile salvata per l’uso offline: {numero} tessere in cache. Puoi consultarla senza connessione.", {
-                    numero: numeroLocale(Number(dati.cached) || salvate)
-                });
-            reportLocationMessage(messaggio, fallite > 0, true);
+                ? t("Mappa offline salvata in parte.")
+                : t("Mappa offline salvata.");
             svuotaStatoRicerca();
             showOfflineHint(messaggio);
         } else {
@@ -2044,13 +2569,20 @@
         if (!wakeLockHint) return;
         wakeLockHint.classList.remove("is-visible");
         wakeLockHint.setAttribute("aria-hidden", "true");
+        const progress = wakeLockHint.querySelector(".map-hint-progress");
+        if (progress) progress.classList.remove("is-running");
     }
 
-    function showWakeLockHint() {
+    function showWakeLockHint(messaggio = "Schermo sempre acceso attivo.") {
         if (!wakeLockHint || !wakeLockHintText) return;
         hideGestureHint();
         hideOfflineHint();
-        wakeLockHintText.textContent = t("Schermo sempre acceso attivo. Resta attivo finché la pagina è visibile: se cambi app o blocchi il telefono, si sospende.");
+        wakeLockHintText.textContent = t(messaggio);
+        const progress = wakeLockHint.querySelector(".map-hint-progress");
+        if (progress) {
+            progress.replaceWith(progress.cloneNode(false));
+        }
+        void wakeLockHint.offsetWidth;
         wakeLockHint.classList.add("is-visible");
         wakeLockHint.setAttribute("aria-hidden", "false");
         clearTimeout(wakeLockHintTimeout);
@@ -2071,7 +2603,7 @@
             });
             impostaStatoSveglia(true);
             if (mostraAnnuncio) showWakeLockHint();
-            else reportLocationMessage(t("Schermo sempre acceso attivo."));
+            else hideWakeLockHint();
         } catch (error) {
             console.error("Impossibile mantenere lo schermo acceso.", error);
             wakeLockSentinel = null;
@@ -2082,7 +2614,7 @@
         }
     }
 
-    async function rilasciaSveglia() {
+    async function rilasciaSveglia(mostraAnnuncio = false) {
         wakeLockWanted = false;
         hideWakeLockHint();
         if (wakeLockSentinel) {
@@ -2094,6 +2626,7 @@
             wakeLockSentinel = null;
         }
         impostaStatoSveglia(false);
+        if (mostraAnnuncio) showWakeLockHint("Schermo sempre acceso disattivato.");
     }
 
     if (wakeLockButton) {
@@ -2104,8 +2637,7 @@
         } else {
             wakeLockButton.addEventListener("click", () => {
                 if (wakeLockWanted) {
-                    rilasciaSveglia();
-                    reportLocationMessage(t("Schermo sempre acceso disattivato."));
+                    rilasciaSveglia(true);
                 } else {
                     wakeLockWanted = true;
                     richiediSveglia(true);
@@ -2114,8 +2646,7 @@
             if (wakeLockHintOff) {
                 wakeLockHintOff.addEventListener("click", () => {
                     if (wakeLockWanted) {
-                        rilasciaSveglia();
-                        reportLocationMessage(t("Schermo sempre acceso disattivato."));
+                        rilasciaSveglia(true);
                     } else {
                         hideWakeLockHint();
                     }

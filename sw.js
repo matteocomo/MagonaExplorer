@@ -4,18 +4,23 @@
 // Il service worker conserva solo risorse della mappa e i file necessari alla
 // pagina; non intercetta né memorizza la ricerca luoghi o i dati meteo.
 
-const CACHE_VERSION = "magona-map-v1"; // Deve coincidere con mapCacheName in js/map-engine.js.
+const CACHE_VERSION = "magona-map-v2"; // Deve coincidere con mapCacheName in js/map-engine.js.
 const CACHE_PREFIX = "magona-map-";
 const OFFLINE_MARKER = "__magona_map_offline__";
 const APP_SHELL = [
     "./mappa.html",
+    "./luoghi.html",
+    "./servizi.html",
     "./css/home.css",
     "./css/mappa.css",
     "./js/site.js",
     "./js/i18n.js",
+    "./js/luoghi.js",
+    "./js/servizi.js",
     "./js/map-engine.js",
     "./i18n/en.js",
     "./data/poi.geojson",
+    "./data/segnale.geojson",
     "./data/trails/index.json"
 ];
 const MAP_HOSTS = new Set([

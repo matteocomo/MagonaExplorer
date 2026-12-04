@@ -12,10 +12,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Magona Explorer">
     <link rel="manifest" href="assets/favicon/site.webmanifest">
-    <link rel="stylesheet" href="css/home.css?v=i18n-1">
-    <script src="i18n/en.js?v=i18n-1" defer></script>
-    <script src="js/i18n.js?v=i18n-1" defer></script>
-    <script src="js/site.js?v=i18n-1" defer></script>
+    <link rel="stylesheet" href="css/home.css?v=release-20261205">
+    <script src="i18n/en.js?v=release-20261205" defer></script>
+    <script src="js/i18n.js?v=release-20261205" defer></script>
+    <script src="js/site.js?v=release-20261205" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -49,10 +49,11 @@
             </div>
             <nav aria-label="Sezioni del sito">
                 <ul class="site-menu-links">
-                    <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"></path></svg><span>Home</span></a></li>
+                    <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9"></path></svg><span>Home</span></a></li>
                     <li><a href="mappa.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15"></path></svg><span>Mappa</span></a></li>
                     <li><a href="sentieri.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 9 6l4 8 2-4 6 9H3ZM7 19l3-5"></path></svg><span>Sentieri</span></a></li>
                     <li><a href="meteo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18ZM8 21h.01M12 21h.01M16 21h.01"></path></svg><span>Meteo</span></a></li>
+                    <li><a href="luoghi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.3 7-12a7 7 0 1 0-14 0c0 6.7 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.3"></circle></svg><span>Luoghi</span></a></li>
                     <li><a href="servizi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="m6 17 4-7 4 7H6Zm8 0 3-8h-2M9 10h3"></path></svg><span>Servizi</span></a></li>
                     <li><a href="regolamento.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM14 3v5h5M8 13h8M8 17h5"></path></svg><span>Regolamento</span></a></li>
                 </ul>
@@ -67,41 +68,140 @@
             <h1 id="reg-title">Regolamento e sicurezza</h1>
             <p class="legal-intro">Sintesi informativa non ufficiale per chi pedala nella Macchia della Magona. Ultimo aggiornamento: 25 novembre 2026.</p>
 
-            <div class="legal-content">
-                <div class="legal-callout">
-                    <p><strong>Pagina in aggiornamento.</strong> Non contiene un elenco completo di norme, divieti o ordinanze e non sostituisce i testi ufficiali. In caso di contrasto prevalgono sempre le indicazioni del Comune di Bibbona, della Regione Toscana, dell’ente gestore dell’area protetta e la segnaletica sul posto.</p>
+            <div class="legal-layout">
+                <aside class="legal-toc" aria-labelledby="reg-toc-title">
+                    <h2 class="legal-toc-title" id="reg-toc-title">Indice</h2>
+                    <nav aria-label="Indice delle sezioni">
+                        <ul>
+                            <li><a href="#comportamento-precedenze">Comportamento e precedenze</a></li>
+                            <li><a href="#ambiente-rifiuti">Ambiente e rifiuti</a></li>
+                            <li><a href="#caccia">Caccia</a></li>
+                            <li><a href="#incendi">Incendi</a></li>
+                            <li><a href="#condizioni-stagionalita">Condizioni e stagionalità</a></li>
+                            <li><a href="#emergenze">Emergenze</a></li>
+                            <li><a href="#senza-segnale">Senza segnale</a></li>
+                            <li><a href="#fonti">Fonti ufficiali</a></li>
+                            <li><a href="#disclaimer">Disclaimer</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="legal-content">
+                    <div class="legal-callout">
+                        <p><strong>Pagina in aggiornamento.</strong> Non contiene un elenco completo di norme, divieti o ordinanze e non sostituisce i testi ufficiali. In caso di contrasto prevalgono sempre le indicazioni del Comune di Bibbona, della Regione Toscana, dell’ente gestore dell’area protetta e la segnaletica sul posto.</p>
+                    </div>
+
+                    <section class="reg-rule-section" aria-labelledby="comportamento-precedenze">
+                        <h2 id="comportamento-precedenze">Comportamento e precedenze</h2>
+                        <ul>
+                            <li>Pianifica il percorso e valuta distanza, dislivello, meteo e condizioni del terreno; le condizioni possono cambiare durante la giornata.</li>
+                            <li>Porta con te acqua sufficiente, telefono carico, kit di riparazione e protezioni; valuta la presenza di copertura mobile.</li>
+                            <li>Rispetta pedoni, cavalli, altri ciclisti e la fauna; dai sempre la precedenza a chi è più lento o vulnerabile.</li>
+                            <li>Comunica a qualcuno itinerario e orario previsto di rientro.</li>
+                        </ul>
+                        <p>La Macchia della Magona è un’area naturale protetta. Le modalità di accesso, i divieti, le eventuali chiusure e le regole per le attività sportive possono cambiare nel tempo. Prima di partire verifica le disposizioni vigenti presso il Comune di Bibbona e l’ente gestore dell’area; non considerare questa pagina come un’autorizzazione o una certificazione di accesso.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>DA VERIFICARE — Comune di Bibbona, ente gestore dell’area e segnaletica sul posto.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="ambiente-rifiuti">
+                        <h2 id="ambiente-rifiuti">Ambiente e rifiuti</h2>
+                        <ul>
+                            <li>Non uscire dai sentieri e non tagliare curve.</li>
+                            <li>Non danneggiare il bosco, la vegetazione, la fauna o la segnaletica.</li>
+                            <li>Non lasciare rifiuti e porta a valle tutto ciò che hai portato.</li>
+                        </ul>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>DA VERIFICARE — regole dell’area protetta, ordinanze locali e segnaletica sul posto.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="caccia">
+                        <h2 id="caccia">Caccia</h2>
+                        <p>I periodi di caccia e le limitazioni temporanee sono stabiliti dalle autorità competenti e possono cambiare. Il sito non pubblica calendari o divieti senza una fonte ufficiale verificata: informati presso la Regione Toscana, il Comune e l’ente gestore, e rispetta la segnaletica presente sul posto.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Regione Toscana, Comune di Bibbona e ente gestore dell’area — calendario o ordinanza specifica: DA VERIFICARE.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="incendi">
+                        <h2 id="incendi">Incendi</h2>
+                        <p>Rispetta le disposizioni regionali in materia di incendi boschivi e le eventuali ordinanze locali. Non accendere fuochi e segnala subito incendi o situazioni di pericolo. In caso di emergenza chiama il <a href="tel:112">112</a>, indicando con precisione la posizione.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Regione Toscana e ordinanze locali — divieti specifici: DA VERIFICARE.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="condizioni-stagionalita">
+                        <h2 id="condizioni-stagionalita">Condizioni e stagionalità</h2>
+                        <ul>
+                            <li><strong>Fango:</strong> evita di percorrere i sentieri quando sono molto bagnati se il fondo può essere rovinato.</li>
+                            <li><strong>Caldo:</strong> pianifica acqua, protezione solare e orari adatti alle condizioni previste.</li>
+                            <li><strong>Lavori forestali:</strong> presta attenzione a tagli boschivi, mezzi, chiusure temporanee e segnaletica sul posto.</li>
+                            <li><strong>Temporali e ghiaccio:</strong> valuta il rischio prima della partenza e modifica il percorso se le condizioni cambiano.</li>
+                        </ul>
+                        <p>Il meteo e l’indice del terreno del sito sono stime indicative, non rilevazioni sul campo. Pioggia, drenaggio, lavori e stagione possono cambiare la situazione da un sentiero all’altro.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Meteo e elaborazione del sito; segnaletica, lavori e chiusure: DA VERIFICARE sul posto.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="emergenze">
+                        <h2 id="emergenze">Emergenze</h2>
+                        <p>In caso di emergenza chiama il <a href="tel:112">112</a>. Comunica attività svolta, numero di persone, feriti, punti di riferimento e posizione precisa.</p>
+                        <p>Per comunicare la posizione usa la geolocalizzazione del telefono: nelle impostazioni o nel browser apri i dati GPS e comunica coordinate latitudine e longitudine all’operatore. Mantieni visibile il punto sulla mappa finché l’operatore conferma i riferimenti.</p>
+                        <p>In assenza di segnale resta fermo in un punto sicuro e visibile, riprova se possibile più tardi e segnala un punto di riferimento vicino. Se hai salvato in anticipo la mappa offline, puoi consultarla anche senza rete: meteo e ricerca luoghi potrebbero restare indisponibili.</p>
+                        <p>Prima della partenza puoi verificare il livello <a href="mappa.html?layer=segnale">Copertura mobile</a>, quando saranno disponibili dati verificati.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Numero unico europeo 112; dati e aree di copertura mobile: DA VERIFICARE.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="senza-segnale">
+                        <h2 id="senza-segnale">Senza segnale</h2>
+                        <p>Prima di uscire controlla la mappa offline, scarica o salva l’area visibile e conserva una copia alternativa del percorso. Senza segnale non affidarti alle funzioni che richiedono rete: <a href="mappa.html?layer=segnale">attiva il livello Copertura mobile</a> per consultare i punti testati, quando disponibili.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Funzionalità del sito e rilevazioni operative: DA VERIFICARE.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="fonti">
+                        <h2 id="fonti">Fonti ufficiali</h2>
+                        <p>Per le regole vincolanti fanno fede esclusivamente gli atti ufficiali. Link utili:</p>
+                        <ul>
+                            <li><a href="https://www.comune.bibbona.li.it/" target="_blank" rel="noopener noreferrer">Comune di Bibbona — sito istituzionale</a>;</li>
+                            <li><a href="https://www.regione.toscana.it/" target="_blank" rel="noopener noreferrer">Regione Toscana — ambiente, foreste, protezione civile</a>;</li>
+                            <li><a href="tel:112">Numero unico europeo di emergenza — 112</a>.</li>
+                        </ul>
+                        <p>Per l’ente gestore dell’area protetta e per gli uffici competenti, chiedi informazioni al Comune di Bibbona.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Elenco dei portali istituzionali riportati sopra.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>DA VERIFICARE</dd></div>
+                        </dl>
+                    </section>
+
+                    <section class="reg-rule-section" aria-labelledby="disclaimer">
+                        <h2 id="disclaimer">Disclaimer</h2>
+                        <p>Questa sintesi è informativa e non costituisce parere legale. Le informazioni del sito possono essere incomplete, non aggiornate o contenere errori e non sostituiscono segnaletica sul posto, ordinanze, divieti o indicazioni dell’ente gestore. In caso di contrasto prevalgono sempre fonti ufficiali e segnaletica.</p>
+                        <p>Ogni uscita resta sotto la responsabilità di chi la intraprende; il sito non assume responsabilità per danni o incidenti.</p>
+                        <dl class="reg-rule-meta">
+                            <div><dt>Fonte</dt><dd>Sintesi indipendente del sito; contenuti ufficiali: DA VERIFICARE.</dd></div>
+                            <div><dt>Ultimo aggiornamento</dt><dd>25 novembre 2026</dd></div>
+                        </dl>
+                    </section>
+
+                    <h2 id="segnalazioni">Segnalazioni</h2>
+                    <p>Per segnalare un errore, un sentiero interrotto o una situazione di pericolo scrivi ai <a href="privacy.html#segnalazioni">contatti</a> indicati nella pagina Note legali e privacy.</p>
+                    <p class="legal-meta">Questa sintesi è informativa e non costituisce parere legale. Ultimo aggiornamento: 25 novembre 2026.</p>
                 </div>
-
-                <h2>Prima di partire</h2>
-                <ul>
-                    <li>Pianifica il percorso e valuta distanza, dislivello, meteo e condizioni del terreno; le condizioni possono cambiare durante la giornata.</li>
-                    <li>Porta con te acqua sufficiente, telefono carico, kit di riparazione e protezioni; valuta la presenza di copertura mobile.</li>
-                    <li>Rispetta pedoni, cavalli, altri ciclisti e la fauna; dai sempre la precedenza a chi è più lento o vulnerabile.</li>
-                    <li>Non uscire dai sentieri, non tagliare curve e non danneggiare il bosco; evita di percorrere i sentieri quando sono molto bagnati se il fondo può essere rovinato.</li>
-                    <li>Comunica a qualcuno itinerario e orario previsto di rientro.</li>
-                </ul>
-
-                <h2>Accesso e area protetta</h2>
-                <p>La Macchia della Magona è un’area naturale protetta. Le modalità di accesso, i divieti, le eventuali chiusure e le regole per le attività sportive possono cambiare nel tempo. Prima di partire verifica le disposizioni vigenti presso il Comune di Bibbona e l’ente gestore dell’area; non considerare questa pagina come un’autorizzazione o una certificazione di accesso.</p>
-
-                <h2>Caccia e periodi sensibili</h2>
-                <p>I periodi di caccia e le limitazioni temporanee sono stabiliti dalle autorità competenti e possono cambiare. Il sito non pubblica calendari o divieti senza una fonte ufficiale verificata: informati presso la Regione Toscana, il Comune e l’ente gestore, e rispetta la segnaletica presente sul posto.</p>
-
-                <h2>Incendi e emergenze</h2>
-                <p>Rispetta le disposizioni regionali in materia di incendi boschivi e le eventuali ordinanze locali. Non accendere fuochi e segnala subito incendi o situazioni di pericolo. In caso di emergenza chiama il <a href="tel:112">112</a>, indicando con precisione la posizione.</p>
-
-                <h2>Fonti ufficiali</h2>
-                <p>Per le regole vincolanti fanno fede esclusivamente gli atti ufficiali. Link utili:</p>
-                <ul>
-                    <li><a href="https://www.comune.bibbona.li.it/" target="_blank" rel="noopener noreferrer">Comune di Bibbona — sito istituzionale</a>;</li>
-                    <li><a href="https://www.regione.toscana.it/" target="_blank" rel="noopener noreferrer">Regione Toscana — ambiente, foreste, protezione civile</a>;</li>
-                    <li><a href="tel:112">Numero unico europeo di emergenza — 112</a>.</li>
-                </ul>
-                <p>Per l’ente gestore dell’area protetta e per gli uffici competenti, chiedi informazioni al Comune di Bibbona.</p>
-
-                <h2>Segnalazioni</h2>
-                <p>Per segnalare un errore, un sentiero interrotto o una situazione di pericolo scrivi a <a href="privacy.html#segnalazioni">contatti</a> indicati nella pagina Note legali e privacy.</p>
-                <p class="legal-meta">Questa sintesi è informativa e non costituisce parere legale. Ultimo aggiornamento: 25 novembre 2026.</p>
             </div>
         </section>
     </main>
@@ -120,6 +220,7 @@
                         <li><a href="mappa.html">Mappa</a></li>
                         <li><a href="sentieri.html">Sentieri</a></li>
                         <li><a href="meteo.html">Meteo</a></li>
+                        <li><a href="luoghi.html">Luoghi</a></li>
                         <li><a href="servizi.html">Servizi</a></li>
                         <li><a href="regolamento.html" aria-current="page">Regolamento</a></li>
                         <li><a href="privacy.html">Note legali e privacy</a></li>

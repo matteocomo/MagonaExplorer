@@ -12,12 +12,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Magona Explorer">
     <link rel="manifest" href="assets/favicon/site.webmanifest">
-    <link rel="stylesheet" href="css/home.css?v=i18n-1">
-    <link rel="stylesheet" href="css/mappa.css">
-    <script src="i18n/en.js?v=i18n-1" defer></script>
-    <script src="js/i18n.js?v=i18n-1" defer></script>
-    <script src="js/site.js?v=i18n-1" defer></script>
-    <script type="module" src="js/map-engine.js?v=i18n-1"></script>
+    <link rel="stylesheet" href="css/home.css?v=release-20261205">
+    <link rel="stylesheet" href="css/mappa.css?v=release-20261205">
+    <script src="i18n/en.js?v=release-20261205" defer></script>
+    <script src="js/i18n.js?v=release-20261205" defer></script>
+    <script src="js/site.js?v=release-20261205" defer></script>
+    <script type="module" src="js/map-engine.js?v=release-20261205"></script>
 </head>
 <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -48,10 +48,11 @@
             </div>
             <nav aria-label="Sezioni del sito">
                 <ul class="site-menu-links">
-                    <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"></path></svg><span>Home</span></a></li>
+                    <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5 9v11h14V9"></path></svg><span>Home</span></a></li>
                     <li><a href="mappa.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15"></path></svg><span>Mappa</span></a></li>
                     <li><a href="sentieri.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19 9 6l4 8 2-4 6 9H3ZM7 19l3-5"></path></svg><span>Sentieri</span></a></li>
                     <li><a href="meteo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18ZM8 21h.01M12 21h.01M16 21h.01"></path></svg><span>Meteo</span></a></li>
+                    <li><a href="luoghi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s7-5.3 7-12a7 7 0 1 0-14 0c0 6.7 7 12 7 12Z"></path><circle cx="12" cy="9" r="2.3"></circle></svg><span>Luoghi</span></a></li>
                     <li><a href="servizi.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="3"></circle><circle cx="18" cy="17" r="3"></circle><path d="m6 17 4-7 4 7H6Zm8 0 3-8h-2M9 10h3"></path></svg><span>Servizi</span></a></li>
                     <li><a href="regolamento.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM14 3v5h5M8 13h8M8 17h5"></path></svg><span>Regolamento</span></a></li>
                 </ul>
@@ -83,7 +84,7 @@
                             <details class="map-menu" id="map-menu">
                                 <summary>
                                     <span>Aspetto e informazioni</span>
-                                    <span class="map-menu-current" id="map-menu-current">Liberty · 4 livelli attivi</span>
+                                    <span class="map-menu-current" id="map-menu-current">Liberty · 9 livelli attivi</span>
                                 </summary>
                                 <div class="map-menu-content">
                                     <fieldset class="map-style-controls" id="map-style" disabled>
@@ -110,6 +111,11 @@
                                         <label><input type="checkbox" data-layer="acqua" checked><span class="map-swatch water" aria-hidden="true"></span><span>Punti acqua</span><span class="layer-count" id="count-acqua">—</span></label>
                                         <label><input type="checkbox" data-layer="parcheggio" checked><span class="map-swatch parking" aria-hidden="true"></span><span>Parcheggi</span><span class="layer-count" id="count-parcheggio">—</span></label>
                                         <label><input type="checkbox" data-layer="interesse" checked><span class="map-swatch interest" aria-hidden="true"></span><span>Punti d’interesse</span><span class="layer-count" id="count-interesse">—</span></label>
+                                        <label><input type="checkbox" data-layer="natura" checked><span class="map-swatch nature" aria-hidden="true"></span><span>Natura</span><span class="layer-count" id="count-natura">—</span></label>
+                                        <label><input type="checkbox" data-layer="borgo" checked><span class="map-swatch village" aria-hidden="true"></span><span>Borghi</span><span class="layer-count" id="count-borgo">—</span></label>
+                                        <label><input type="checkbox" data-layer="barbecue" checked><span class="map-swatch barbecue" aria-hidden="true"></span><span>Barbecue</span><span class="layer-count" id="count-barbecue">—</span></label>
+                                        <label><input type="checkbox" data-layer="ristoro" checked><span class="map-swatch refreshment" aria-hidden="true"></span><span>Ristorazione</span><span class="layer-count" id="count-ristoro">—</span></label>
+                                        <label><input type="checkbox" data-layer="segnale" checked><span class="map-swatch signal" aria-hidden="true"></span><span>Copertura mobile</span><span class="layer-count" id="count-segnale">—</span></label>
                                     </fieldset>
                                     <button class="btn map-reset" type="button" id="map-reset" disabled>Ritorna alla vista iniziale</button>
                                 </div>
@@ -134,21 +140,13 @@
                         <div class="map-gesture-hint map-wakelock-hint" id="map-wakelock-hint" aria-hidden="true">
                             <div class="map-gesture-hint-card" role="status" aria-live="polite">
                                 <p class="map-gesture-hint-text" id="map-wakelock-hint-text"></p>
-                                <button class="map-gesture-hint-action" type="button" id="map-wakelock-hint-off">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v9M6.3 5.7a8 8 0 1 0 11.4 0"></path></svg>
-                                    <span>Disattiva schermo sempre acceso</span>
-                                </button>
-                                <button class="map-gesture-hint-close" type="button" id="map-wakelock-hint-close" aria-label="Chiudi l’avviso">&times;</button>
+                                <span class="map-hint-progress" aria-hidden="true"></span>
                             </div>
                         </div>
                         <div class="map-gesture-hint map-offline-hint" id="map-offline-hint" aria-hidden="true">
                             <div class="map-gesture-hint-card" role="status" aria-live="polite">
                                 <p class="map-gesture-hint-text" id="map-offline-hint-text"></p>
-                                <button class="map-gesture-hint-action" type="button" id="map-offline-hint-off">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11M8 10l4 4 4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
-                                    <span>Disattiva mappa offline</span>
-                                </button>
-                                <button class="map-gesture-hint-close" type="button" id="map-offline-hint-close" aria-label="Chiudi l’avviso">&times;</button>
+                                <span class="map-hint-progress" aria-hidden="true"></span>
                             </div>
                         </div>
                         <button class="map-expand" type="button" id="map-expand" aria-label="Espandi mappa" aria-expanded="false" aria-pressed="false" aria-controls="map-frame" title="Espandi la mappa senza nascondere la barra del browser">
@@ -178,6 +176,11 @@
                         <span data-legend="acqua"><span class="map-swatch water" aria-hidden="true"></span>Punti acqua</span>
                         <span data-legend="parcheggio"><span class="map-swatch parking" aria-hidden="true"></span>Parcheggi</span>
                         <span data-legend="interesse"><span class="map-swatch interest" aria-hidden="true"></span>Punti d’interesse</span>
+                        <span data-legend="natura"><span class="map-swatch nature" aria-hidden="true"></span>Natura</span>
+                        <span data-legend="borgo"><span class="map-swatch village" aria-hidden="true"></span>Borghi</span>
+                        <span data-legend="barbecue"><span class="map-swatch barbecue" aria-hidden="true"></span>Barbecue</span>
+                        <span data-legend="ristoro"><span class="map-swatch refreshment" aria-hidden="true"></span>Ristorazione</span>
+                        <span data-legend="segnale"><span class="map-swatch signal" aria-hidden="true"></span>Copertura mobile</span>
                         <span id="map-legend-empty" hidden>Nessun livello attivo</span>
                     </div>
                 </section>
@@ -221,9 +224,10 @@
                     <h2>Esplora</h2>
                     <ul>
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="mappa.html">Mappa</a></li>
+                        <li><a href="mappa.html" aria-current="page">Mappa</a></li>
                         <li><a href="sentieri.html">Sentieri</a></li>
                         <li><a href="meteo.html">Meteo</a></li>
+                        <li><a href="luoghi.html">Luoghi</a></li>
                         <li><a href="servizi.html">Servizi</a></li>
                         <li><a href="regolamento.html">Regolamento</a></li>
                         <li><a href="privacy.html">Note legali e privacy</a></li>

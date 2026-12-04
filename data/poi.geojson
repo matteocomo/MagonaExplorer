@@ -89,7 +89,8 @@
       "type": "Feature",
       "properties": {
         "nome": "Fonte dell'Aquila",
-        "categoria": "interesse",
+        "categoria": "acqua",
+        "potabile": false,
         "descrizione": "Fontana monumentale presso il parcheggio Fonte dell'Aquila, a circa 1,6 km dal Percorso 9. Acqua non potabile secondo OpenStreetMap.",
         "fonte": "OpenStreetMap (ODbL)",
         "osm": "node/1289146393"
