@@ -46,7 +46,17 @@ NAME_OVERRIDES = {
     "percorso-7-bis": "Percorso 7 Bis",
     "percorso-8": "Percorso 8",
     "percorso-9": "Percorso 9",
+    "percorso-9-b": "Percorso 9B",
     "percorso-10": "Percorso 10 - Il Terminino - Golazze Aperte",
+    "percorso-10-bis": "Percorso 10 Bis",
+    "percorso-11-b": "Percorso 11B",
+    "percorso-16--immaginetta-golazze-aperte-452805": "Percorso 16 - Immaginetta - Golazze Aperte",
+    "percorso-17": "Percorso 17",
+    "22-619280": "Sentiero 22",
+    "23-554780": "Sentiero 23",
+    "39": "Sentiero 39",
+    "il-santo": "Il Santo",
+    "la--pruno-455018": "La Pruno",
 }
 
 LENGTH_METHOD = "Somma delle distanze geodetiche fra punti consecutivi (Haversine), senza semplificazione."
@@ -68,10 +78,10 @@ def trail_id_from_filename(filename):
 
 
 def sort_key(trail_id):
-    match = re.match(r"^percorso-(\d+)(-bis|-b)?$", trail_id or "")
+    match = re.match(r"^percorso-(\d+)(?:-(bis|b))?(?:-|$)", trail_id or "")
     if not match:
         return (10**9, trail_id or "")
-    suffix_order = {"-b": 1, "-bis": 2}.get(match.group(2), 0)
+    suffix_order = {"b": 1, "bis": 2}.get(match.group(2), 0)
     return (int(match.group(1)), suffix_order)
 
 
@@ -92,7 +102,7 @@ def trail_name_from_gpx(root):
         if not name:
             continue
         name = re.sub(r"\s*\|\s*[^|]+$", "", name)
-        name = re.sub(r"\s+(?:Multi Trail|Mountain Biking Trail)\s*-\s*Bibbona\s*$", "", name, flags=re.I)
+        name = re.sub(r"\s+(?:Multi(?:-Use)? Trail|Mountain Biking Trail)\s*-\s*Bibbona\s*$", "", name, flags=re.I)
         name = name.replace('"', "").strip()
         name = re.sub(
             r"^(Percorso \d+) (b|bis)$",

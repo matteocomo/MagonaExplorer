@@ -1,0 +1,30 @@
+{
+  "id": "percorso-9-b",
+  "name": "Percorso 9B",
+  "area": "Macchia della Magona, Bibbona (LI)",
+  "description": "Traccia ricavata dal file GPX. Il file non contiene descrizione, quote altimetriche o dati di verifica sul terreno; nessun collegamento è stato aggiunto alla geometria.",
+  "computed": {
+    "pointCount": 42,
+    "segmentCount": 1,
+    "lengthKm": 0.71,
+    "lengthMethod": "Somma delle distanze geodetiche fra punti consecutivi (Haversine), senza semplificazione.",
+    "ascentM": null,
+    "descentM": null,
+    "elevationMethod": "Non calcolabile: il file GPX non contiene quote altimetriche."
+  },
+  "sourceMetrics": {
+    "status": "da verificare",
+    "lengthKm": null,
+    "ascentM": null,
+    "descentM": null,
+    "difficulty": "Non indicata",
+    "type": "MTB"
+  },
+  "surface": null,
+  "lastVerified": null,
+  "source": {
+    "name": "Traccia GPX",
+    "url": "../../sentieri/percorso-9-b.gpx"
+  },
+  "endpointNote": "Il marcatore verde indica il primo punto e quello rosso l'ultimo punto ordinato nel GPX; non sono waypoint o accessi ufficiali."
+}

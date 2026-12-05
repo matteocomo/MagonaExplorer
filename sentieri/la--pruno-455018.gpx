@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>La Pruno</name>
+	</metadata>
+	<trk>
+		<name>La Pruno</name>
+		<trkseg>
+			<trkpt lat="43.24986" lon="10.67288"/>
+			<trkpt lat="43.24965" lon="10.67277"/>
+			<trkpt lat="43.24963" lon="10.67257"/>
+			<trkpt lat="43.2496" lon="10.67252"/>
+			<trkpt lat="43.24944" lon="10.6725"/>
+			<trkpt lat="43.2493" lon="10.67193"/>
+			<trkpt lat="43.24919" lon="10.67187"/>
+			<trkpt lat="43.24907" lon="10.67189"/>
+			<trkpt lat="43.24894" lon="10.67189"/>
+			<trkpt lat="43.24888" lon="10.6718"/>
+			<trkpt lat="43.2489" lon="10.67163"/>
+			<trkpt lat="43.2489" lon="10.67152"/>
+			<trkpt lat="43.24888" lon="10.67146"/>
+			<trkpt lat="43.24878" lon="10.67143"/>
+			<trkpt lat="43.24867" lon="10.67146"/>
+			<trkpt lat="43.24843" lon="10.67159"/>
+			<trkpt lat="43.24831" lon="10.67175"/>
+			<trkpt lat="43.24813" lon="10.67184"/>
+			<trkpt lat="43.24796" lon="10.67208"/>
+			<trkpt lat="43.24781" lon="10.67216"/>
+			<trkpt lat="43.24749" lon="10.67246"/>
+			<trkpt lat="43.24739" lon="10.67252"/>
+			<trkpt lat="43.24727" lon="10.67254"/>
+			<trkpt lat="43.24706" lon="10.67202"/>
+			<trkpt lat="43.2469" lon="10.67174"/>
+			<trkpt lat="43.24663" lon="10.67098"/>
+			<trkpt lat="43.24638" lon="10.67045"/>
+			<trkpt lat="43.24618" lon="10.67016"/>
+			<trkpt lat="43.24607" lon="10.66988"/>
+			<trkpt lat="43.24579" lon="10.6696"/>
+			<trkpt lat="43.24553" lon="10.66941"/>
+			<trkpt lat="43.24529" lon="10.66862"/>
+			<trkpt lat="43.24526" lon="10.66842"/>
+			<trkpt lat="43.24516" lon="10.6681"/>
+			<trkpt lat="43.24516" lon="10.66788"/>
+			<trkpt lat="43.24521" lon="10.66757"/>
+			<trkpt lat="43.2452" lon="10.66736"/>
+		</trkseg>
+	</trk>
+</gpx>

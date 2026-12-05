@@ -7,6 +7,11 @@
     const i18n = window.MagonaI18n;
     const trailList = document.getElementById("trail-list");
     const status = document.getElementById("trail-list-status");
+    const overview = document.getElementById("trail-overview");
+    const totalCount = document.getElementById("trail-total-count");
+    const totalDistance = document.getElementById("trail-total-distance");
+    const totalAscent = document.getElementById("trail-total-ascent");
+    const ascentNote = document.getElementById("trail-ascent-note");
     const searchForm = document.getElementById("trail-search-form");
     const searchInput = document.getElementById("trail-search");
     const SVG_NS = "http://www.w3.org/2000/svg";
@@ -217,6 +222,27 @@
         body.append(actions);
         card.append(body);
         trailList.append(card);
+        return {
+            lengthKm: metadata.computed.lengthKm,
+            ascentM: metadata.sourceMetrics.ascentM
+        };
+    }
+
+    function aggiornaRiepilogo(misure) {
+        const distanze = misure.map((misura) => misura.lengthKm).filter(Number.isFinite);
+        const dislivelli = misure.map((misura) => misura.ascentM).filter(Number.isFinite);
+        const formatta = (valore, opzioni) => i18n
+            ? i18n.number(valore, opzioni)
+            : valore.toLocaleString("it-IT", opzioni);
+
+        totalCount.textContent = formatta(misure.length);
+        totalDistance.textContent = `${formatta(distanze.reduce((totale, km) => totale + km, 0), { maximumFractionDigits: 2 })} km`;
+        totalAscent.textContent = `${formatta(dislivelli.reduce((totale, metri) => totale + metri, 0))} m`;
+        ascentNote.textContent = t("Dato parziale: valori disponibili per {numero} percorsi su {totale}.", {
+            numero: dislivelli.length,
+            totale: misure.length
+        });
+        overview.hidden = false;
     }
 
     function normalizzaRicerca(valore) {
@@ -262,15 +288,17 @@
                 throw new Error("L'indice dei sentieri è vuoto o non valido.");
             }
             const failures = [];
+            const misure = [];
             for (const entry of entries) {
                 try {
-                    await loadTrailCard(entry, indexResult.url);
+                    misure.push(await loadTrailCard(entry, indexResult.url));
                 } catch (error) {
                     console.error(`Impossibile caricare ${entry?.id || "un sentiero"}.`, error);
                     failures.push(entry?.id || "sentiero");
                 }
             }
             if (trailList.children.length === 0) throw new Error("Nessuna scheda valida è stata caricata.");
+            aggiornaRiepilogo(misure);
             status.textContent = failures.length ?
                 t("Schede caricate con errori nei dati: {elenco}.", { elenco: failures.join(", ") }) :
                 trailList.children.length === 1 ? t("È disponibile 1 percorso.") :

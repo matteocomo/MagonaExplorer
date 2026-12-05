@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Il Santo</name>
+	</metadata>
+	<trk>
+		<name>Il Santo</name>
+		<trkseg>
+			<trkpt lat="43.26774" lon="10.64335"/>
+			<trkpt lat="43.26797" lon="10.64283"/>
+			<trkpt lat="43.26801" lon="10.64248"/>
+			<trkpt lat="43.268" lon="10.64225"/>
+			<trkpt lat="43.26785" lon="10.64157"/>
+			<trkpt lat="43.26794" lon="10.64126"/>
+			<trkpt lat="43.26802" lon="10.64109"/>
+			<trkpt lat="43.26802" lon="10.64098"/>
+			<trkpt lat="43.26796" lon="10.64061"/>
+			<trkpt lat="43.26781" lon="10.64015"/>
+			<trkpt lat="43.2678" lon="10.6397"/>
+			<trkpt lat="43.26782" lon="10.63963"/>
+			<trkpt lat="43.2678" lon="10.63944"/>
+			<trkpt lat="43.26784" lon="10.6392"/>
+			<trkpt lat="43.2679" lon="10.63908"/>
+			<trkpt lat="43.26794" lon="10.63885"/>
+			<trkpt lat="43.26805" lon="10.6387"/>
+			<trkpt lat="43.26819" lon="10.63856"/>
+			<trkpt lat="43.26829" lon="10.63836"/>
+			<trkpt lat="43.26829" lon="10.63818"/>
+			<trkpt lat="43.26822" lon="10.63779"/>
+			<trkpt lat="43.26831" lon="10.63746"/>
+			<trkpt lat="43.26829" lon="10.63729"/>
+			<trkpt lat="43.26822" lon="10.63707"/>
+			<trkpt lat="43.26827" lon="10.6367"/>
+			<trkpt lat="43.26847" lon="10.63605"/>
+			<trkpt lat="43.26864" lon="10.63562"/>
+			<trkpt lat="43.26884" lon="10.63498"/>
+			<trkpt lat="43.26889" lon="10.63486"/>
+			<trkpt lat="43.269" lon="10.6347"/>
+			<trkpt lat="43.26904" lon="10.63456"/>
+			<trkpt lat="43.26895" lon="10.634"/>
+			<trkpt lat="43.26887" lon="10.6338"/>
+			<trkpt lat="43.26872" lon="10.63371"/>
+			<trkpt lat="43.26869" lon="10.63359"/>
+			<trkpt lat="43.26885" lon="10.63333"/>
+			<trkpt lat="43.26887" lon="10.63263"/>
+			<trkpt lat="43.26874" lon="10.63144"/>
+			<trkpt lat="43.26866" lon="10.63003"/>
+			<trkpt lat="43.2685" lon="10.62982"/>
+			<trkpt lat="43.2682" lon="10.62967"/>
+			<trkpt lat="43.26815" lon="10.62959"/>
+			<trkpt lat="43.26811" lon="10.62934"/>
+			<trkpt lat="43.26804" lon="10.62922"/>
+			<trkpt lat="43.26768" lon="10.62888"/>
+			<trkpt lat="43.26731" lon="10.6284"/>
+			<trkpt lat="43.26724" lon="10.62833"/>
+			<trkpt lat="43.26719" lon="10.62833"/>
+			<trkpt lat="43.26711" lon="10.62841"/>
+			<trkpt lat="43.26703" lon="10.62856"/>
+			<trkpt lat="43.26691" lon="10.62871"/>
+			<trkpt lat="43.26669" lon="10.62887"/>
+			<trkpt lat="43.26664" lon="10.62889"/>
+			<trkpt lat="43.26652" lon="10.62888"/>
+			<trkpt lat="43.26632" lon="10.62872"/>
+			<trkpt lat="43.26622" lon="10.62871"/>
+			<trkpt lat="43.26602" lon="10.62881"/>
+			<trkpt lat="43.26594" lon="10.62881"/>
+			<trkpt lat="43.26587" lon="10.6287"/>
+			<trkpt lat="43.26579" lon="10.62836"/>
+			<trkpt lat="43.2657" lon="10.62813"/>
+			<trkpt lat="43.26556" lon="10.62797"/>
+			<trkpt lat="43.26534" lon="10.62783"/>
+			<trkpt lat="43.26529" lon="10.62772"/>
+		</trkseg>
+	</trk>
+</gpx>

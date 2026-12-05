@@ -77,6 +77,14 @@
                 </form>
             </div>
             <p class="trail-list-intro">Consulta le schede dei percorsi e verifica sempre le condizioni e le disposizioni ufficiali prima di partire.</p>
+            <section class="trail-overview" id="trail-overview" aria-label="Riepilogo dei sentieri" hidden>
+                <dl class="trail-overview-stats">
+                    <div><dt>Percorsi totali</dt><dd id="trail-total-count">—</dd></div>
+                    <div><dt>Km totali</dt><dd id="trail-total-distance">—</dd></div>
+                    <div><dt>Dislivello positivo disponibile</dt><dd id="trail-total-ascent">—</dd></div>
+                </dl>
+                <p id="trail-ascent-note"></p>
+            </section>
             <p class="map-status" id="trail-list-status" aria-live="polite">Caricamento dei sentieri…</p>
             <div class="trail-card-grid" id="trail-list"></div>
         </section>

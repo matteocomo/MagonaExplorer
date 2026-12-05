@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Sentiero 22</name>
+	</metadata>
+	<trk>
+		<name>Sentiero 22</name>
+		<trkseg>
+			<trkpt lat="43.24739" lon="10.67252"/>
+			<trkpt lat="43.24739" lon="10.67329"/>
+			<trkpt lat="43.24735" lon="10.6735"/>
+			<trkpt lat="43.24737" lon="10.67358"/>
+			<trkpt lat="43.24735" lon="10.67429"/>
+			<trkpt lat="43.2474" lon="10.67457"/>
+			<trkpt lat="43.24748" lon="10.6748"/>
+			<trkpt lat="43.24749" lon="10.67491"/>
+			<trkpt lat="43.24754" lon="10.67506"/>
+			<trkpt lat="43.24757" lon="10.67513"/>
+			<trkpt lat="43.24772" lon="10.67528"/>
+			<trkpt lat="43.24775" lon="10.67536"/>
+			<trkpt lat="43.24776" lon="10.67579"/>
+			<trkpt lat="43.24774" lon="10.67596"/>
+			<trkpt lat="43.24774" lon="10.67622"/>
+			<trkpt lat="43.2477" lon="10.67639"/>
+			<trkpt lat="43.2476" lon="10.67648"/>
+			<trkpt lat="43.24759" lon="10.67668"/>
+			<trkpt lat="43.24761" lon="10.67674"/>
+			<trkpt lat="43.2479" lon="10.67716"/>
+			<trkpt lat="43.24794" lon="10.67731"/>
+			<trkpt lat="43.24815" lon="10.67736"/>
+			<trkpt lat="43.24818" lon="10.67742"/>
+			<trkpt lat="43.24824" lon="10.67743"/>
+			<trkpt lat="43.24831" lon="10.67753"/>
+			<trkpt lat="43.24857" lon="10.67811"/>
+			<trkpt lat="43.24878" lon="10.67829"/>
+		</trkseg>
+	</trk>
+</gpx>

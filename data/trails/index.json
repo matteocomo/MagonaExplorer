@@ -66,14 +66,29 @@
       "metadata": "percorso-9.json"
     },
     {
+      "id": "percorso-9-b",
+      "geojson": "percorso-9-b.geojson",
+      "metadata": "percorso-9-b.json"
+    },
+    {
       "id": "percorso-10",
       "geojson": "percorso-10.geojson",
       "metadata": "percorso-10.json"
     },
     {
+      "id": "percorso-10-bis",
+      "geojson": "percorso-10-bis.geojson",
+      "metadata": "percorso-10-bis.json"
+    },
+    {
       "id": "percorso-11",
       "geojson": "percorso-11.geojson",
       "metadata": "percorso-11.json"
+    },
+    {
+      "id": "percorso-11-b",
+      "geojson": "percorso-11-b.geojson",
+      "metadata": "percorso-11-b.json"
     },
     {
       "id": "percorso-12",
@@ -94,6 +109,31 @@
       "id": "percorso-14",
       "geojson": "percorso-14.geojson",
       "metadata": "percorso-14.json"
+    },
+    {
+      "id": "percorso-16--immaginetta-golazze-aperte-452805",
+      "geojson": "percorso-16--immaginetta-golazze-aperte-452805.geojson",
+      "metadata": "percorso-16--immaginetta-golazze-aperte-452805.json"
+    },
+    {
+      "id": "percorso-17",
+      "geojson": "percorso-17.geojson",
+      "metadata": "percorso-17.json"
+    },
+    {
+      "id": "22-619280",
+      "geojson": "22-619280.geojson",
+      "metadata": "22-619280.json"
+    },
+    {
+      "id": "23-554780",
+      "geojson": "23-554780.geojson",
+      "metadata": "23-554780.json"
+    },
+    {
+      "id": "39",
+      "geojson": "39.geojson",
+      "metadata": "39.json"
     },
     {
       "id": "bibbona-campo-di-sasso",
@@ -134,6 +174,16 @@
       "id": "golazze-aperte-riserva-caselli",
       "geojson": "golazze-aperte-riserva-caselli.geojson",
       "metadata": "golazze-aperte-riserva-caselli.json"
+    },
+    {
+      "id": "il-santo",
+      "geojson": "il-santo.geojson",
+      "metadata": "il-santo.json"
+    },
+    {
+      "id": "la--pruno-455018",
+      "geojson": "la--pruno-455018.geojson",
+      "metadata": "la--pruno-455018.json"
     },
     {
       "id": "laghetto-tenuta-caselli",

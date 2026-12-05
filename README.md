@@ -2,7 +2,7 @@
 
 **La guida pratica alla Macchia della Magona, da consultare prima e durante l’uscita in mountain bike.**
 
-🌐 **Sito online:** https://matteocomo.github.io/MagonaExplorer/
+🌐 **Sito online:** https://magonaexplorer.it
 📦 **Repository:** https://github.com/matteocomo/MagonaExplorer
 
 Magona Explorer è uno strumento gratuito, senza account e senza app da installare: apri il sito dal browser, anche da smartphone, e trovi in un unico posto mappa dei sentieri, schede dei percorsi, meteo, stato del terreno, punti utili e regole di sicurezza.

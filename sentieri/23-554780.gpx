@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" creator="Magona Explorer">
+	<metadata>
+		<name>Sentiero 23</name>
+	</metadata>
+	<trk>
+		<name>Sentiero 23</name>
+		<trkseg>
+			<trkpt lat="43.25074" lon="10.67119"/>
+			<trkpt lat="43.25074" lon="10.67108"/>
+			<trkpt lat="43.25068" lon="10.67094"/>
+			<trkpt lat="43.25071" lon="10.67083"/>
+			<trkpt lat="43.2506" lon="10.67058"/>
+			<trkpt lat="43.25061" lon="10.6702"/>
+			<trkpt lat="43.25069" lon="10.67002"/>
+			<trkpt lat="43.25069" lon="10.66993"/>
+			<trkpt lat="43.25062" lon="10.66975"/>
+			<trkpt lat="43.25064" lon="10.66963"/>
+			<trkpt lat="43.25061" lon="10.66938"/>
+			<trkpt lat="43.25051" lon="10.66925"/>
+			<trkpt lat="43.2505" lon="10.6692"/>
+			<trkpt lat="43.25061" lon="10.66891"/>
+			<trkpt lat="43.25064" lon="10.66865"/>
+			<trkpt lat="43.25074" lon="10.66832"/>
+			<trkpt lat="43.25077" lon="10.6681"/>
+			<trkpt lat="43.25081" lon="10.668"/>
+			<trkpt lat="43.2508" lon="10.66782"/>
+			<trkpt lat="43.25088" lon="10.66751"/>
+			<trkpt lat="43.25099" lon="10.66735"/>
+			<trkpt lat="43.25118" lon="10.66687"/>
+			<trkpt lat="43.25126" lon="10.66673"/>
+			<trkpt lat="43.25149" lon="10.66641"/>
+			<trkpt lat="43.25155" lon="10.66617"/>
+			<trkpt lat="43.25169" lon="10.66608"/>
+			<trkpt lat="43.25186" lon="10.66605"/>
+			<trkpt lat="43.25188" lon="10.66603"/>
+			<trkpt lat="43.25203" lon="10.66598"/>
+			<trkpt lat="43.25231" lon="10.66575"/>
+			<trkpt lat="43.25238" lon="10.66552"/>
+			<trkpt lat="43.25248" lon="10.66528"/>
+			<trkpt lat="43.25262" lon="10.66509"/>
+			<trkpt lat="43.25273" lon="10.66509"/>
+			<trkpt lat="43.2528" lon="10.66504"/>
+			<trkpt lat="43.25286" lon="10.66496"/>
+			<trkpt lat="43.25294" lon="10.66492"/>
+			<trkpt lat="43.25318" lon="10.66471"/>
+			<trkpt lat="43.25335" lon="10.66462"/>
+			<trkpt lat="43.2534" lon="10.66457"/>
+			<trkpt lat="43.25351" lon="10.66455"/>
+			<trkpt lat="43.25361" lon="10.66449"/>
+			<trkpt lat="43.25365" lon="10.66443"/>
+			<trkpt lat="43.2537" lon="10.6644"/>
+		</trkseg>
+	</trk>
+</gpx>
