@@ -70,6 +70,10 @@
 .map-style-controls input { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; accent-color: var(--color-link); }
 .map-style-controls input:focus-visible { outline: 3px solid #e8ab3c; outline-offset: 3px; }
 .map-style-controls small { display: block; color: #586a5c; font-size: 0.75rem; }
+.map-style-option-magona { background: linear-gradient(135deg, #eef5e8, #fff6df); border: 1px solid #b7cda8; box-shadow: inset 3px 0 0 #315d3b; }
+.map-style-option-magona:hover { background: linear-gradient(135deg, #e7f1e0, #fff0c9); }
+.map-style-option-magona strong { display: flex; align-items: center; gap: 0.4rem; }
+.map-demo-badge { display: inline-flex; align-items: center; min-height: 1.15rem; padding: 0.08rem 0.35rem; color: #fff8e7; background: #a85d25; border: 1px solid rgba(95, 42, 12, 0.35); border-radius: 999px; box-shadow: 0 1px 2px rgba(49, 31, 18, 0.18); font-size: 0.56rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1; }
 .map-style-controls:disabled label { cursor: wait; opacity: 0.65; }
 .map-terrain-controls { display: grid; gap: 0.35rem; padding: 0.85rem 0 1rem; border: 0; border-bottom: 1px solid #e3ebe0; }
 .map-terrain-controls legend { margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700; }

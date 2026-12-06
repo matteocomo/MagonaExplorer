@@ -11,6 +11,8 @@
     <link rel="shortcut icon" href="assets/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Magona Explorer">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="assets/favicon/site.webmanifest">
     <link rel="stylesheet" href="css/home.css?v=release-20261205">
     <link rel="stylesheet" href="css/mappa.css?v=release-20261205">
@@ -84,12 +86,13 @@
                             <details class="map-menu" id="map-menu">
                                 <summary>
                                     <span>Aspetto e informazioni</span>
-                                    <span class="map-menu-current" id="map-menu-current">Liberty · 9 livelli attivi</span>
+                                    <span class="map-menu-current" id="map-menu-current">Magona · 9 livelli attivi</span>
                                 </summary>
                                 <div class="map-menu-content">
                                     <fieldset class="map-style-controls" id="map-style" disabled>
                                         <legend>Stile della mappa</legend>
-                                        <label><input type="radio" name="map-style" value="liberty" checked><span><strong>Liberty</strong><small>La mappa standard</small></span></label>
+                                        <label class="map-style-option-magona"><input type="radio" name="map-style" value="magona" checked><span><strong>Magona <span class="map-demo-badge" data-i18n-ignore>DEMO</span></strong><small>Grafica MTB, bosco e rilievo</small></span></label>
+                                        <label><input type="radio" name="map-style" value="liberty"><span><strong>Liberty</strong><small>La mappa standard</small></span></label>
                                         <label><input type="radio" name="map-style" value="positron"><span><strong>Positron</strong><small>Una mappa più chiara</small></span></label>
                                         <label><input type="radio" name="map-style" value="satellite"><span><strong>Satellite</strong><small>Immagini aeree con strade ed etichette</small></span></label>
                                     </fieldset>

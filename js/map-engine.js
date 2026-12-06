@@ -120,11 +120,17 @@
         ]
     };
     const styles = {
+        magona: "https://tiles.openfreemap.org/styles/liberty",
         liberty: "https://tiles.openfreemap.org/styles/liberty",
         positron: "https://tiles.openfreemap.org/styles/positron",
         satellite: satelliteStyle
     };
-    const styleNames = { liberty: "Liberty", positron: "Positron", satellite: "Satellite" };
+    const styleNames = {
+        magona: "Magona",
+        liberty: "Liberty",
+        positron: "Positron",
+        satellite: "Satellite"
+    };
     const terrainSourceId = "terrain-dem";
     const terrainHillshadeLayerId = "terrain-hillshade";
     const terrainBounds = [10.48, 43.14, 10.80, 43.40];
@@ -159,7 +165,7 @@
     };
     const guideSteps = [
         "Cerca un sentiero, un comune o un luogo usando il campo di ricerca.",
-        "Apri “Aspetto e informazioni” per scegliere la mappa di base (Liberty, Positron o Satellite), attivare il rilievo 3D e mostrare o nascondere i livelli.",
+        "Apri “Aspetto e informazioni” per scegliere la mappa di base (Magona, Liberty, Positron o Satellite), attivare il rilievo 3D e mostrare o nascondere i livelli.",
         "Tocca o clicca un sentiero: la traccia resta evidenziata. Fuori dallo schermo intero lo zoom richiede Ctrl/⌘ o due dita; in schermo intero è libero.",
         "Usa i pulsanti sulla sinistra per salvare la mappa visibile e per tenere lo schermo acceso durante l’escursione."
     ];
@@ -176,7 +182,7 @@
     };
 
     let map;
-    let currentStyle = "liberty";
+    let currentStyle = "magona";
     let guideStep = 0;
     let styleReady = false;
     let dataLoadingStarted = false;
@@ -856,6 +862,193 @@
     function removeTerrainLayers() {
         if (map.getLayer(terrainHillshadeLayerId)) map.removeLayer(terrainHillshadeLayerId);
         if (map.getSource(terrainSourceId)) map.removeSource(terrainSourceId);
+    }
+
+    function applyMagonaStyle() {
+        if (currentStyle !== "magona" || !styleReady) return;
+
+        const paintOverrides = {
+            "background": { "background-color": "#e9e2cf" },
+            "park": { "fill-color": "#9fc27d", "fill-opacity": 0.62, "fill-outline-color": "#426a38" },
+            "park_outline": { "line-color": "#527c47", "line-opacity": 0.5 },
+            "landuse_residential": { "fill-color": "#d8d0bf", "fill-opacity": 0.72 },
+            "landcover_wood": { "fill-color": "#719b5e", "fill-opacity": 0.68, "fill-outline-color": "#5c864d" },
+            "landcover_grass": { "fill-color": "#b4c98d", "fill-opacity": 0.64, "fill-outline-color": "#99b273" },
+            "landcover_wetland": { "fill-color": "#83ad93", "fill-opacity": 0.55, "fill-outline-color": "#56826b" },
+            "landcover_sand": { "fill-color": "#d6ba72", "fill-opacity": 0.68 },
+            "waterway_tunnel": { "line-color": "#4d91a0", "line-opacity": 0.55 },
+            "waterway_river": { "line-color": "#3d8798" },
+            "waterway_other": { "line-color": "#579bac" },
+            "water": { "fill-color": "#76b2bd", "fill-opacity": 0.82 },
+            "building": { "fill-color": "#927f68", "fill-opacity": 0.45 },
+            "building-3d": { "fill-extrusion-color": "#927f68", "fill-extrusion-opacity": 0.72 },
+            "road_area_pattern": { "fill-color": "#e5ddcd", "fill-opacity": 0.78 },
+            "boundary_3": { "line-color": "#745b3f", "line-opacity": 0.46 },
+            "boundary_2": { "line-color": "#745b3f", "line-opacity": 0.38 }
+        };
+
+        const colorGroups = [
+            [["road_path_pedestrian", "tunnel_path_pedestrian", "bridge_path_pedestrian"],
+                { "line-color": "#a94d1c", "line-opacity": 0.92, "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 0.85, 15, 2, 18, 3.6], "line-dasharray": [1.5, 1] }],
+            [["bridge_path_pedestrian_casing", "road_service_track_casing", "tunnel_service_track_casing", "bridge_service_track_casing"],
+                { "line-color": "#f7f1df", "line-opacity": 0.96 }],
+            [["road_service_track", "tunnel_service_track", "bridge_service_track"],
+                { "line-color": "#b97838", "line-opacity": 0.9, "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 0.75, 15.5, 1.5, 18, 3] }],
+            [["road_minor", "tunnel_minor", "bridge_street"],
+                { "line-color": "#f3eee2", "line-opacity": 0.88 }],
+            [["road_link", "road_secondary_tertiary", "road_trunk_primary", "tunnel_link", "tunnel_secondary_tertiary", "tunnel_trunk_primary", "bridge_link", "bridge_secondary_tertiary", "bridge_trunk_primary"],
+                { "line-color": "#d8a250" }],
+            [["road_motorway", "road_motorway_link", "tunnel_motorway", "tunnel_motorway_link", "bridge_motorway", "bridge_motorway_link"],
+                { "line-color": "#ba7040" }],
+            [["road_minor_casing", "road_link_casing", "road_secondary_tertiary_casing", "road_trunk_primary_casing", "tunnel_link_casing", "tunnel_street_casing", "tunnel_secondary_tertiary_casing", "tunnel_trunk_primary_casing", "bridge_link_casing", "bridge_street_casing", "bridge_secondary_tertiary_casing", "bridge_trunk_primary_casing"],
+                { "line-color": "#80705d", "line-opacity": 0.72 }]
+        ];
+
+        for (const [layerId, paint] of Object.entries(paintOverrides)) {
+            if (!map.getLayer(layerId)) continue;
+            for (const [property, value] of Object.entries(paint)) {
+                map.setPaintProperty(layerId, property, value);
+            }
+        }
+        for (const [layerIds, paint] of colorGroups) {
+            for (const layerId of layerIds) {
+                if (!map.getLayer(layerId)) continue;
+                for (const [property, value] of Object.entries(paint)) {
+                    map.setPaintProperty(layerId, property, value);
+                }
+            }
+        }
+
+        for (const layerId of ["road_path_pedestrian", "tunnel_path_pedestrian", "bridge_path_pedestrian"]) {
+            if (map.getLayer(layerId)) map.setLayerZoomRange(layerId, 12.5, 24);
+        }
+        for (const layerId of ["highway-name-path", "highway-name-minor"]) {
+            if (map.getLayer(layerId)) map.setLayerZoomRange(layerId, layerId.endsWith("-path") ? 14 : 14.5, 24);
+        }
+
+        const detailBefore = map.getLayer("road_path_pedestrian") ? "road_path_pedestrian" : undefined;
+        if (!map.getLayer("magona-bike-access-casing")) {
+            const common = {
+                source: "openmaptiles",
+                "source-layer": "transportation",
+                minzoom: 12.5,
+                filter: [
+                    "all",
+                    ["match", ["get", "class"], ["path", "track"], true, false],
+                    ["match", ["get", "bicycle"], ["yes", "designated", "permissive"], true, false]
+                ],
+                layout: { "line-cap": "round", "line-join": "round" }
+            };
+            map.addLayer({
+                ...common,
+                id: "magona-bike-access-casing",
+                type: "line",
+                paint: {
+                    "line-color": "#fff9e9",
+                    "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 2, 15, 3.4, 18, 6],
+                    "line-opacity": 0.82
+                }
+            }, detailBefore);
+            map.addLayer({
+                ...common,
+                id: "magona-bike-access",
+                type: "line",
+                paint: {
+                    "line-color": "#d78624",
+                    "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 1, 15, 2, 18, 3.6],
+                    "line-opacity": 0.9,
+                    "line-dasharray": [4, 1.4]
+                }
+            }, detailBefore);
+        }
+
+        if (!map.getLayer("magona-mtb-scale-casing")) {
+            const mtbFilter = [
+                "all",
+                ["match", ["get", "class"], ["path", "track"], true, false],
+                ["has", "mtb_scale"]
+            ];
+            map.addLayer({
+                id: "magona-mtb-scale-casing",
+                type: "line",
+                source: "openmaptiles",
+                "source-layer": "transportation",
+                minzoom: 12.5,
+                filter: mtbFilter,
+                layout: { "line-cap": "round", "line-join": "round" },
+                paint: {
+                    "line-color": "#fff9e9",
+                    "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 2.8, 15, 4.2, 18, 7],
+                    "line-opacity": 0.9
+                }
+            }, detailBefore);
+            map.addLayer({
+                id: "magona-mtb-scale",
+                type: "line",
+                source: "openmaptiles",
+                "source-layer": "transportation",
+                minzoom: 12.5,
+                filter: mtbFilter,
+                layout: { "line-cap": "round", "line-join": "round" },
+                paint: {
+                    "line-color": [
+                        "match", ["get", "mtb_scale"],
+                        "0", "#4f8a3f",
+                        "1", "#397a9c",
+                        "2", "#b84a35",
+                        "3", "#4a3b46",
+                        "4", "#342d31",
+                        "5", "#221f20",
+                        "#8a632f"
+                    ],
+                    "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 1.3, 15, 2.4, 18, 4.2],
+                    "line-opacity": 0.98
+                }
+            }, detailBefore);
+        }
+
+        if (!map.getLayer("magona-mountain-details") && map.getStyle()?.glyphs) {
+            map.addLayer({
+                id: "magona-mountain-details",
+                type: "symbol",
+                source: "openmaptiles",
+                "source-layer": "mountain_peak",
+                minzoom: 11.5,
+                filter: ["any", [">=", ["get", "rank"], 4], ["has", "name"]],
+                layout: {
+                    "text-field": [
+                        "format",
+                        ["coalesce", ["get", "name:it"], ["get", "name"], ""],
+                        { "font-scale": 1, "text-font": ["literal", ["Noto Sans Bold"]] },
+                        ["case", ["has", "ele"], ["concat", "\n", ["to-string", ["get", "ele"]], " m"], ""],
+                        { "font-scale": 0.82, "text-font": ["literal", ["Noto Sans Regular"]] }
+                    ],
+                    "text-size": ["interpolate", ["linear"], ["zoom"], 11.5, 10, 14, 12],
+                    "text-max-width": 8,
+                    "text-padding": 4,
+                    "text-allow-overlap": false,
+                    "symbol-sort-key": ["-", ["get", "rank"]]
+                },
+                paint: {
+                    "text-color": "#503f2f",
+                    "text-halo-color": "#fff7e2",
+                    "text-halo-width": 1.5,
+                    "text-halo-blur": 0.3
+                }
+            });
+        }
+
+        for (const layer of map.getStyle().layers) {
+            if (layer.type !== "symbol") continue;
+            if (layer.id.startsWith("poi_")) {
+                map.setPaintProperty(layer.id, "icon-opacity", 0.58);
+                map.setPaintProperty(layer.id, "text-opacity", 0.7);
+            } else if (layer.id.startsWith("label_") || layer.id.startsWith("highway-name")) {
+                map.setPaintProperty(layer.id, "text-color", layer.id.startsWith("highway-name") ? "#493d2f" : "#273b31");
+                map.setPaintProperty(layer.id, "text-halo-color", "#fff9e9");
+                map.setPaintProperty(layer.id, "text-halo-width", 1.8);
+            }
+        }
     }
 
     function disableTerrain(full = false) {
@@ -1614,7 +1807,7 @@
 
     map = new maplibregl.Map({
         container: mapElement,
-        style: styles.liberty,
+        style: styles.magona,
         center: [10.584, 43.235],
         zoom: 12,
         minZoom: 10,
@@ -1663,6 +1856,7 @@
         interactiveLayerIds.length = 0;
         Object.keys(poiLayerIds).forEach((category) => delete poiLayerIds[category]);
 
+        applyMagonaStyle();
         trails.forEach(addTrailLayers);
         ensureTrailSelectionLayers();
         ensureTrailLabelLayer();

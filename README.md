@@ -27,7 +27,7 @@ La home offre un riepilogo del meteo in Magona e i collegamenti principali:
 
 ### Mappa
 - **Cerca** un sentiero, un punto d’interesse, un comune o un luogo con il campo di ricerca.
-- **Scegli la mappa di base** da *Aspetto e informazioni*: Liberty (standard), Positron (più chiara) o Satellite (immagini aeree con strade ed etichette).
+- **Scegli la mappa di base** da *Aspetto e informazioni*: Magona (grafica personalizzata DEMO per MTB, con bosco, vie, accessi bici, scala MTB e dettagli altimetrici), Liberty (standard), Positron (più chiara) o Satellite (immagini aeree con strade ed etichette).
 - **Attiva il rilievo 3D** per vedere il terreno in rilievo; è disponibile solo nell’area della Magona e dintorni.
 - **Mostra o nascondi i livelli**: sentieri, punti acqua, parcheggi, punti d’interesse.
 - Attiva **Copertura mobile** per consultare test di segnale separati dai POI. Il file è inizialmente vuoto e i punti, quando aggiunti, indicano qualità, operatore, data e frase “Indicativo, può variare”.
